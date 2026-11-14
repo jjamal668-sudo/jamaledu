@@ -11,13 +11,27 @@
 
   /* ===== المقياس ===== */
   var SC = 1;
+  /* الشاشات القصيرة (الجوال أفقيًا): شريط علوي رفيع للتاريخ واسم المنصة، والمسرح تحته.
+     إذا لم يبقَ تحت المسرح مكان لشريط التنقل، يختفي الشريط وأزرار الزاوية بعد ثوانٍ من السكون ويظهران بأي لمسة. */
+  var root = document.documentElement, idleT = 0;
   function fit(){
     var w = window.innerWidth, h = window.innerHeight;
-    SC = Math.min(w / 1600, h / 900);
-    stage.style.position = 'absolute'; stage.style.left = '50%'; stage.style.top = '50%';
+    var short = h <= 520, top = short ? 30 : 0;
+    SC = Math.min(w / 1600, (h - top) / 900);
+    var spare = (h - top - 900 * SC) / 2;
+    root.classList.toggle('short', short);
+    root.classList.toggle('autohide', spare < 64);
+    root.classList.toggle('portrait-phone', h > w && w < 600);
+    stage.style.position = 'absolute'; stage.style.left = '50%'; stage.style.top = (top + (h - top) / 2) + 'px';
     stage.style.transform = 'translate(-50%,-50%) scale(' + SC.toFixed(4) + ')';
     FX.size();
+    wake();
   }
+  function wake(){
+    root.classList.remove('idle'); clearTimeout(idleT);
+    idleT = setTimeout(function(){ if(root.classList.contains('autohide')) root.classList.add('idle'); }, 2800);
+  }
+  ['pointerdown','pointermove','keydown','touchstart'].forEach(function(ev){ window.addEventListener(ev, wake, { passive:true }); });
 
   /* ===== الخلفيات ===== */
   var BG = {

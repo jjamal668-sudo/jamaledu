@@ -91,7 +91,7 @@ button{font-family:inherit}
 .seg i b{position:absolute;inset:0;background:var(--c,var(--gold));transform-origin:100% 50%;transform:scaleX(var(--p,0));transition:transform .6s var(--ease)}
 .seg span{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
 .seg.cur span{color:#FFF6E4}
-@media (max-width:820px){.seg span{display:none}.date span{display:none}}
+@media (max-width:820px){.seg span{display:none}}
 .tap{position:fixed;top:70px;bottom:70px;width:34%;z-index:5}
 .tap.n{left:0}.tap.p{right:0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:15}
@@ -271,3 +271,21 @@ button{font-family:inherit}
 .s-learned .learn3{top:520px}
 .leaf{width:320px}
 .fr.on[data-a=left],.fr.on[data-a=right],.live .in[data-a=left],.live .in[data-a=right]{transform:none}
+
+/* ===== ملاءمة الجوال والآيباد والكمبيوتر ===== */
+.hud.tl,.bar{transition:opacity .45s ease}
+.autohide.idle .hud.tl,.autohide.idle .bar{opacity:0;pointer-events:none}
+.short .hud.tr{top:max(4px,env(safe-area-inset-top))}
+.short .date{display:flex;gap:10px;align-items:center;padding:3px 12px;border-radius:10px}
+.short .date b{font-size:12px}.short .date span{font-size:11px}
+.short .hud.tl{top:auto;bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px))}
+.short .hb{width:38px;height:38px;border-radius:12px}
+.short .nav button{width:36px;height:36px}.short .nav .cnt{font-size:13px;min-width:56px}
+.short .tap{top:40px;bottom:40px}
+.rot{display:none}
+.portrait-phone .rot{display:flex}
+.rot{position:fixed;z-index:40;left:50%;top:max(70px,calc(env(safe-area-inset-top) + 64px));transform:translateX(-50%);direction:rtl;align-items:center;gap:12px;width:min(340px,calc(100vw - 32px));padding:12px 14px;border-radius:16px;background:rgba(251,243,226,.97);color:var(--ink);box-shadow:0 14px 30px -14px rgba(0,0,0,.7);font-weight:800;font-size:14px;line-height:1.5}
+.rot svg{flex:none;width:34px;height:34px;stroke:#B9741A;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:rotHint 2.4s ease-in-out infinite}
+.rot button{margin-inline-start:auto;flex:none;border:0;border-radius:10px;background:#1A3352;color:#F7EEDC;font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
+.rot.x{display:none!important}
+@keyframes rotHint{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
