@@ -663,7 +663,7 @@ html #view-home .hx .hx-ask svg{ width:18px; height:18px; flex:none; stroke:#1A1
 #view-home .hx-ask .sm{ display:none; }
 @media (max-width:389px){ #view-home .hx-ask .lg{ display:none; } #view-home .hx-ask .sm{ display:inline; } #view-home .hx-ask{ padding:0 13px; } }
 @media (min-width:1061px){ #view-home .hx{ padding:46px 52px 44px; border-radius:36px; margin-top:10px; } #view-home .hx-art{ left:3%; max-width:46%; height:112%; } html #view-home .hx .gp-field{ height:62px; } #view-home .hx-ask{ height:46px; padding:0 20px; font-size:.95rem; } #view-home .hx-hi{ font-size:.95rem; } }
-#view-home .hx-wc{ object-fit:contain; animation:hxBreath 22s ease-in-out infinite alternate; }
+#view-home .hx-wc{ object-fit:contain; animation:hxBreath 22s ease-in-out infinite alternate; -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 58%,transparent 97%); mask-image:linear-gradient(to right,transparent 0,#000 16%,#000 58%,transparent 97%); }
 @keyframes hxBreath{ from{ scale:1; } to{ scale:1.045; } }
 @media (prefers-reduced-motion:reduce){ #view-home .hx-wc, #view-home .hx, #view-home .hx-ring, #view-home .hx-stars circle, #view-home .hx-dhow{ animation:none; } }
 /* على الجوال والآيباد: الترويسة تندمج داخل اللوحة في الرئيسية */
@@ -1913,7 +1913,7 @@ html[data-theme="dark"] #view-home .ask-cta i{ color:#F5B72E; }
     <section id="view-home" class="view active"><div class="gp-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <section class="hx" aria-label="مقدمة">
         <div class="hx-bg" aria-hidden="true">
-          <img class="hx-art hx-wc" src="img/hero/hero-wc.webp" srcset="img/hero/hero-wc-900.webp 900w, img/hero/hero-wc.webp 1500w" sizes="(max-width:1060px) 60vw, 46vw" width="1500" height="1000" alt="" decoding="async" fetchpriority="high">
+          <img class="hx-art hx-wc" src="img/hero/hero-wc.webp" srcset="img/hero/hero-wc-900.webp 900w, img/hero/hero-wc.webp 1510w" sizes="(max-width:1060px) 60vw, 46vw" width="1510" height="1155" alt="" decoding="async" fetchpriority="high">
         </div>
         <div class="hx-tx">
           <span class="hx-hi"><i aria-hidden="true"></i><span id="hxHi">أهلًا بك</span></span>
