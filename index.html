@@ -663,11 +663,11 @@ html #view-home .hx .hx-ask svg{ width:18px; height:18px; flex:none; stroke:#1A1
 #view-home .hx-ask .sm{ display:none; }
 @media (max-width:389px){ #view-home .hx-ask .lg{ display:none; } #view-home .hx-ask .sm{ display:inline; } #view-home .hx-ask{ padding:0 13px; } }
 @media (min-width:1061px){ #view-home .hx{ padding:46px 52px 44px; border-radius:36px; margin-top:10px; } #view-home .hx-art{ left:3%; max-width:46%; height:112%; } html #view-home .hx .gp-field{ height:62px; } #view-home .hx-ask{ height:46px; padding:0 20px; font-size:.95rem; } #view-home .hx-hi{ font-size:.95rem; } }
-#view-home .hx-wc{ animation:hxBreath 24s ease-in-out infinite alternate; transform-origin:0 50%; }
-html body #view-home .hx-bg .hx-wc{ left:0 !important; right:auto !important; top:0 !important; bottom:0 !important; height:100% !important; width:58% !important; max-width:none !important; transform:none !important; opacity:1 !important; object-fit:cover; object-position:18% 62%; -webkit-mask-image:linear-gradient(to right,#000 52%,transparent 100%); mask-image:linear-gradient(to right,#000 52%,transparent 100%); }
-@media (max-width:700px){ html body #view-home .hx-bg .hx-wc{ width:52% !important; opacity:.7 !important; object-position:22% 45%; -webkit-mask-image:linear-gradient(to right,#000 35%,transparent 100%),linear-gradient(to bottom,#000 55%,transparent 92%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right,#000 35%,transparent 100%),linear-gradient(to bottom,#000 55%,transparent 92%); mask-composite:intersect; } }
-@keyframes hxBreath{ from{ scale:1; } to{ scale:1.045; } }
-@media (prefers-reduced-motion:reduce){ #view-home .hx-wc, #view-home .hx, #view-home .hx-ring, #view-home .hx-stars circle, #view-home .hx-dhow{ animation:none; } }
+#view-home .hx-glow{ transform-origin:122px 118px; animation:hxGlow 7s ease-in-out infinite; }
+#view-home .hx-w1{ animation:hxWave 4.5s linear infinite; } #view-home .hx-w2{ animation:hxWave 7s linear infinite reverse; }
+@keyframes hxGlow{ 0%,100%{ opacity:.65; transform:scale(.96); } 50%{ opacity:1; transform:scale(1.04); } }
+@keyframes hxWave{ from{ transform:translateX(0); } to{ transform:translateX(20px); } }
+@media (prefers-reduced-motion:reduce){ #view-home .hx-glow, #view-home .hx-w1, #view-home .hx-w2, #view-home .hx, #view-home .hx-ring, #view-home .hx-stars circle, #view-home .hx-dhow{ animation:none; } }
 /* على الجوال والآيباد: الترويسة تندمج داخل اللوحة في الرئيسية */
 @supports selector(:has(*)){ @media (max-width:1060px){
   body:has(#view-home.active) header.site{ position:relative; top:auto; z-index:8; background:none !important; border:0 !important; border-image:none !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; margin-bottom:0; }
@@ -1915,7 +1915,14 @@ html[data-theme="dark"] #view-home .ask-cta i{ color:#F5B72E; }
     <section id="view-home" class="view active"><div class="gp-aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <section class="hx" aria-label="مقدمة">
         <div class="hx-bg" aria-hidden="true">
-          <img class="hx-art hx-wc" src="img/hero/hero-wc.webp" srcset="img/hero/hero-wc-900.webp 1000w, img/hero/hero-wc.webp 1645w" sizes="64vw" width="1645" height="960" alt="" decoding="async" fetchpriority="high">
+          <svg class="hx-art" viewBox="0 0 320 210" fill="none" stroke="#F5B72E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="hxGlowG"><stop offset="0" stop-color="#F5B72E" stop-opacity=".55"/><stop offset=".45" stop-color="#F5B72E" stop-opacity=".18"/><stop offset="1" stop-color="#F5B72E" stop-opacity="0"/></radialGradient><clipPath id="hxSea"><rect x="8" y="193" width="304" height="17"/></clipPath></defs><circle class="hx-glow" cx="122" cy="118" r="96" fill="url(#hxGlowG)" stroke="none"/>
+            <g class="hx-ring"><circle cx="122" cy="104" r="84" stroke-dasharray="2 9" opacity=".55"/><circle cx="122" cy="104" r="62" opacity=".18"/><path d="M122 12v12M122 184v12M30 104h12M202 104h12" opacity=".6"/></g>
+            <g class="hx-stars" fill="#F5B72E" stroke="none"><circle cx="52" cy="40" r="1.6"/><circle cx="196" cy="30" r="1.3"/><circle cx="232" cy="66" r="1.7"/><circle cx="28" cy="92" r="1.2"/><circle cx="268" cy="34" r="1.2"/><path d="M286 78a11 11 0 1 1-9-17 8.5 8.5 0 0 0 9 17z" opacity=".9"/></g>
+            <g><path d="M80 192L84.5 96 89 192" /><path d="M112 192L122 30 132 192" fill="rgba(245,183,46,.10)"/><ellipse cx="122" cy="128" rx="27" ry="22" fill="rgba(16,27,51,.92)"/><ellipse cx="122" cy="128" rx="27" ry="22" fill="rgba(245,183,46,.16)"/><path d="M96 124q26 9 52 0M99 138q23 7 46 0M110 108q-7 20 0 40M134 108q7 20 0 40" opacity=".6"/><ellipse cx="122" cy="82" rx="13.5" ry="11" fill="rgba(16,27,51,.92)"/><ellipse cx="122" cy="82" rx="13.5" ry="11" fill="rgba(245,183,46,.16)"/><path d="M109 80q13 5 26 0" opacity=".6"/>
+            <path d="M160 192L167 66 174 192" fill="rgba(245,183,46,.08)"/><ellipse cx="167" cy="134" rx="19" ry="16" fill="rgba(16,27,51,.92)"/><ellipse cx="167" cy="134" rx="19" ry="16" fill="rgba(245,183,46,.16)"/><path d="M149 131q18 7 36 0M152 142q15 5 30 0" opacity=".6"/></g>
+            <g class="hx-dhow"><path d="M212 170q34 13 78 -3l-9 17q-30 9 -58 0z" fill="rgba(245,183,46,.16)"/><path d="M248 172V112"/><path d="M250 114q34 12 36 50l-36 5z" fill="rgba(245,183,46,.12)"/><path d="M246 120q-20 14 -24 44l24 4z" opacity=".7"/></g>
+            <path d="M8 192h304" opacity=".5"/><g clip-path="url(#hxSea)"><path class="hx-w1" d="M-26 200q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" opacity=".55"/><path class="hx-w2" d="M-26 206q10-4 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" opacity=".28"/></g>
+          </svg>
         </div>
         <div class="hx-tx">
           <span class="hx-hi"><i aria-hidden="true"></i><span id="hxHi">أهلًا بك</span></span>
