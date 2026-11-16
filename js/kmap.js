@@ -40,7 +40,7 @@ var CSS = [
 '.km-border{fill:none;stroke:#c0242f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 11}',
 '.km-border2{fill:none;stroke:#c0242f;stroke-width:3;stroke-linejoin:round;opacity:0}',
 '.km-nb{font:800 44px Cairo,Tajawal,sans-serif;fill:#8a7550;opacity:.75;text-anchor:middle}',
-'.km-sealb{font:800 54px Cairo,Tajawal,sans-serif;fill:#3b6f86;opacity:.65;text-anchor:middle;letter-spacing:2px}',
+'.km-sealb{font:800 54px Cairo,Tajawal,sans-serif;fill:#3b6f86;opacity:.65;text-anchor:middle;letter-spacing:0;direction:rtl;unicode-bidi:normal}',
 '.km-kwb{font:900 62px Cairo,Tajawal,sans-serif;fill:#6d5a2c;opacity:.22;text-anchor:middle}',
 '.km-lb{font:800 36px Cairo,Tajawal,sans-serif;fill:var(--km-ink);paint-order:stroke;stroke:var(--km-halo);stroke-width:8px;stroke-linejoin:round;pointer-events:none;transition:opacity .35s ease, transform .35s ease}',
 '.km.nolabels .km-lb{opacity:0}',
@@ -200,7 +200,7 @@ function KMap(host, opts){
   S('path', { d:G.sea, 'class':'km-sea' }, root);
   S('path', { d:G.bub, 'class':'km-kw' }, root);
   S('path', { d:G.fal, 'class':'km-kw' }, root);
-  var sl = S('text', { x:1290, y:770, 'class':'km-sealb' }, root); sl.textContent = 'الخليج العربي';
+  var sl = S('text', { x:1290, y:770, 'class':'km-sealb', direction:'rtl' }, root); sl.textContent = 'الخليج العربي';
   // اتجاه انحدار السطح
   var slope = this.slope = S('g', { 'class':'km-slope' }, root);
   S('path', { d:'M200 640 Q440 600 700 640', 'class':'fl' }, slope);
@@ -415,7 +415,7 @@ function KWind(host, opts){
   var kb = S('text', { x:640, y:610, 'class':'km-kwb', style:'font-size:72px;opacity:.45' }, root); kb.textContent = 'دولة الكويت';
   S('path', { d:G.sea, 'class':'km-sea' }, root);
   S('path', { d:G.bub, 'class':'km-kw' }, root); S('path', { d:G.fal, 'class':'km-kw' }, root);
-  var sl = S('text', { x:1300, y:610, 'class':'km-sealb' }, root); sl.textContent = 'الخليج العربي';
+  var sl = S('text', { x:1300, y:610, 'class':'km-sealb', direction:'rtl' }, root); sl.textContent = 'الخليج العربي';
   S('path', { d:G.border, 'class':'km-border', style:'opacity:.9' }, root);
   // بوصلة
   var cp = S('g', { transform:'translate(150 800)' }, root);
