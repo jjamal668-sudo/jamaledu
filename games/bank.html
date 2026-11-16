@@ -906,12 +906,12 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
   function lose(p,a){ a=Math.min(a,S.money[p]); S.money[p]-=a; coins(cen(teamEl(p)),bankPt(),Math.round(a/25)); snd('pay'); bump(p,false); return a; }
   function transfer(a,b,amt){ amt=Math.min(amt,S.money[a]); S.money[a]-=amt; S.money[b]+=amt; coins(cen(teamEl(a)),cen(teamEl(b)),Math.round(amt/20)); snd('pay'); setTimeout(function(){ snd('cash'); },520); bump(a,false); bump(b,true); return amt; }
   function ownsSet(p,set){ for(var i=0;i<NT;i++){ if(TILES[i].t==='p'&&TILES[i].set===set&&S.own[i]!==p){ return false; } } return true; }
-  function rentOf(i){ var t=TILES[i], r=Math.round(t.price*.25)*(1+(S.lvl[i]||0)); if(ownsSet(S.own[i],t.set)){ r*=2; } return r; }
+  function rentOf(i){ var t=TILES[i], r=Math.round(t.price*.4)*(1+(S.lvl[i]||0)); if(ownsSet(S.own[i],t.set)){ r*=2; } return r; }
   function wealth(p){ var w=S.money[p]; for(var i=0;i<NT;i++){ if(S.own[i]===p){ w+=TILES[i].price+(S.lvl[i]||0)*TILES[i].price/2; } } return w; }
   function drawTile(i){ var d=$('tile'+i), o=S.own[i]; d.classList.toggle('owned',o!=null); if(o!=null){ d.style.setProperty('--oc',COL[o]); d.querySelector('.prc').textContent='إيجار '+ar(rentOf(i)); d.querySelector('.lv').textContent=['','🏠','🏰'][S.lvl[i]||0]; } }
   function drawTiles(){ for(var i=0;i<NT;i++){ if(TILES[i].t==='p'){ drawTile(i); } } }
   function drawTeams(){ var s=$('side'); if(!s.children.length){ for(var k=0;k<S.n;k++){ var d=el('div','bk-team'); d.id='team'+k; d.style.setProperty('--tc',COL[k]); d.innerHTML='<div class="tn"><i>'+pieceSvg(S.pc[k])+'</i><span></span></div><div class="mn"></div><div class="pp"></div>'; s.appendChild(d); }
-      s.appendChild(el('div','bk-legend','<b>الإيجار</b> ربع السعر، ويزيد مع 🏠 و🏰، ويتضاعف لمن يملك اللون كاملًا · <b>المرور بالانطلاق</b> = ٢٠٠ دينار')); }
+      s.appendChild(el('div','bk-legend','<b>الإيجار</b> ٤٠٪ من سعر الأرض، ويزيد مع 🏠 و🏰، ويتضاعف لمن يملك اللون كاملًا · <b>المرور بالانطلاق</b> = ٢٠٠ دينار')); }
     for(var p=0;p<S.n;p++){ var t=teamEl(p); t.classList.toggle('on',p===S.turn); t.querySelector('.tn span').textContent=S.names[p]+(S.jail[p]?'  🔒':''); t.classList.toggle('jailed',!!S.jail[p]); t.querySelector('.mn').innerHTML=ar(S.money[p])+'<small>دينار</small>';
       var h=''; for(var i=0;i<NT;i++){ if(S.own[i]===p){ h+='<span style="--sc:'+SETS[TILES[i].set].c+'" title="'+TILES[i].name+'"></span>'; } } t.querySelector('.pp').innerHTML=h||'<em>لا أراضي بعد</em>'; }
     for(var q=0;q<S.n;q++){ $('tok'+q).classList.toggle('on',q===S.turn); } }
