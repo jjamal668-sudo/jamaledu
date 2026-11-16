@@ -621,6 +621,15 @@ html[data-theme="dark"] .bk-fb.good{ color:#7FE0B5; } html[data-theme="dark"] .b
 .bk-legend{ grid-column:1/-1; font-size:.8rem; color:var(--jm-mut); font-weight:700; line-height:1.9; padding:10px 14px; border-radius:16px; border:1.5px dashed var(--jm-edge2); }
 .bk-legend b{ color:var(--jm-ink); }
 @media (prefers-reduced-motion:reduce){ .bk-roll,.bk-clock.last{ animation:none; } .bk-dice{ transition-duration:.2s; } }
+
+.srcwrap{ display:grid; gap:8px; margin-bottom:6px; }
+.srcwrap{ grid-template-columns:minmax(0,1fr); }
+.srcrow{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 12px; border-radius:16px; background:var(--jm-card); border:1.5px solid var(--jm-edge2); }
+.srcrow .sw2{ width:14px; height:34px; border-radius:6px; flex:none; }
+.srcrow .st{ flex:1 1 150px; min-width:0; display:flex; flex-direction:column; } .srcrow .st b{ font-family:'Cairo',Tajawal,sans-serif; font-weight:900; font-size:.95rem; } .srcrow .st small{ font-size:.75rem; color:var(--jm-mut); font-weight:700; }
+.srcrow select{ flex:1 1 200px; min-width:0; max-width:100%; min-height:42px; border-radius:12px; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font:inherit; font-weight:700; font-size:.88rem; padding:0 10px; }
+html[data-theme="dark"] .srcrow select{ background:#101823; }
+.bk-team.jailed{ background:repeating-linear-gradient(90deg,var(--jm-card) 0 16px,color-mix(in srgb,var(--jm-ink) 7%,var(--jm-card)) 16px 20px) !important; }
 </style>
 </head>
 <body>
@@ -644,9 +653,11 @@ html[data-theme="dark"] .bk-fb.good{ color:#7FE0B5; } html[data-theme="dark"] .b
     <div class="seg scope" id="segS"><button type="button" data-v="all">الفصل كامل</button><button type="button" data-v="unit">وحدة</button><button type="button" data-v="pick">دروس محددة</button></div>
     <div class="uchips" id="uChips"></div>
     <div class="lessons" id="lessonList"></div>
-    <div class="step"><span class="n">٤</span>مدة اللعبة</div>
+    <div class="step"><span class="n">٤</span>أسئلة كل لون من الأراضي <small style="font-weight:700;opacity:.7">(اختياري)</small></div>
+    <div class="srcwrap" id="srcWrap"></div>
+    <div class="step"><span class="n">٥</span>مدة اللعبة</div>
     <div class="seg" id="segD"><button type="button" data-v="10">١٠ دقائق</button><button type="button" data-v="15">١٥ دقيقة</button><button type="button" data-v="25">٢٥ دقيقة</button><button type="button" data-v="0">مفتوحة</button></div>
-    <div class="step"><span class="n">٥</span>مؤقت الإجابة</div>
+    <div class="step"><span class="n">٦</span>مؤقت الإجابة</div>
     <div class="seg" id="segT"><button type="button" data-v="0">بدون مؤقت</button><button type="button" data-v="15">١٥ ثانية</button><button type="button" data-v="30">٣٠ ثانية</button></div>
     <p class="pool" id="poolInfo"></p>
     <button class="btn" id="btnStart" type="button">افتح البنك وابدأ ←</button>
@@ -662,10 +673,13 @@ html[data-theme="dark"] .bk-fb.good{ color:#7FE0B5; } html[data-theme="dark"] .b
 </div>
 <div class="gmodal hidden" id="modal"><div class="box"><h3>كيف نلعب؟</h3><ol>
 <li>كل فريق يبدأ بـ <b>١٠٠٠ دينار</b>، ويرمي النرد في دوره فتتحرك قطعته على اللوحة.</li>
+<li>يمكن للمعلم قبل اللعب أن يحدد <b>درسًا أو وحدة لكل لون</b> من الأراضي، فتأتي أسئلة تلك الأراضي منه.</li>
 <li><b>أرض بلا مالك:</b> يُطرح سؤال، فإن أجاب الفريق صحيحًا يحق له شراؤها.</li>
 <li><b>أرض يملكها فريق آخر:</b> يدفع الإيجار، إلا إذا أجاب عن «سؤال الإعفاء» إجابة صحيحة.</li>
 <li><b>أرضك أنت:</b> أجب صحيحًا لتبني عليها (🏠 ثم 🏰) فيزيد إيجارها. ومن يملك كل أراضي اللون نفسه يتضاعف إيجاره.</li>
 <li><b>فرصة</b> و<b>حدث من تاريخ الكويت:</b> بطاقات تمنح أو تأخذ نقودًا أو تحرّك القطعة.</li>
+<li><b>الضرائب</b> (الجمارك ورسوم الميناء) تُدفع مباشرة بلا سؤال.</li>
+<li><b>اذهب إلى السجن</b>: تنتقل القطعة إلى السجن ويفوت الفريق دوره القادم.</li>
 <li>المرور بخانة <b>الانطلاق</b> يمنح ٢٠٠ دينار.</li>
 <li>عند انتهاء الوقت تُكمل الفرق الدورة، والفائز هو <b>الأغنى</b>: النقود + قيمة الأراضي والمباني.</li>
 </ol><button class="btn" id="modalOk" type="button">فهمت</button></div></div>
@@ -691,6 +705,7 @@ var SOUNDS={
   turn:function(c,t){ tn(c,660,t,.12,'triangle',.1); tn(c,880,t+.1,.17,'triangle',.1); },
   start:function(c,t){ [392,523,659,784,1047].forEach(function(f,i){ tn(c,f,t+i*.09,.22,'triangle',.12); }); },
   win:function(c,t){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tn(c,f,t+i*.13,.34,'triangle',.14); }); [262,330,392].forEach(function(f){ tn(c,f,t+.92,.9,'sine',.07); }); },
+  jail:function(c,t){ nz(c,t,.08,.7,900); tn(c,140,t,.25,'square',.08,70); nz(c,t+.22,.08,.6,700); tn(c,110,t+.22,.35,'square',.07,55); },
   storm:function(c,t){ nz(c,t,.9,.5,300); tn(c,90,t,.8,'sawtooth',.05,60); }
 };
 function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ return; } try{ SOUNDS[name](c,c.currentTime+0.005,k); }catch(e){} }
@@ -755,6 +770,17 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
     else if(scope==='unit'){ var u=unitsList()[0]; LESSONS.forEach(function(l){ sel[l.id]=unitOf(l)===u; }); }
     else { openU=unitsList()[0]; }
     drawSetup(); snd('sel'); };
+  /* ---------- مصدر أسئلة كل لون ---------- */
+  var SRC=['','','',''];
+  try{ var ss=JSON.parse(localStorage.getItem(KEY+'src')||'null'); if(ss&&ss.length===4){ SRC=ss; } }catch(e){}
+  function srcPool(v){ if(!v){ return null; } var p=BANK.questions.filter(function(q){ return /^u\d$/.test(v)?q.lesson.indexOf(v)===0:q.lesson===v; }); return p.length>=3?p:null; }
+  function srcOptions(cur){ var h='<option value="">نفس اختيار الخطوة ٣</option>', byU={};
+    BANK.lessons.forEach(function(l){ if(l.general){ return; } var u=Number(l.key.charAt(1)); (byU[u]=byU[u]||[]).push(l); });
+    Object.keys(byU).forEach(function(u){ h+='<optgroup label="'+UN[u]+'"><option value="u'+u+'"'+(cur==='u'+u?' selected':'')+'>'+UN[u]+' كاملة</option>'; byU[u].forEach(function(l){ h+='<option value="'+l.key+'"'+(cur===l.key?' selected':'')+'>'+esc(l.title)+'</option>'; }); h+='</optgroup>'; });
+    return h; }
+  function drawSrc(){ var w=$('srcWrap'); if(!w){ return; } w.innerHTML=''; SETS.forEach(function(s,k){ var names=TILES.filter(function(t){ return t.t==='p'&&t.set===k; }).map(function(t){ return t.name; }).join('، ');
+      var r=el('label','srcrow','<span class="sw2" style="background:'+s.c+'"></span><span class="st"><b>'+s.n+'</b><small>'+names+'</small></span>'); var sl=el('select'); sl.innerHTML=srcOptions(SRC[k]); sl.onchange=function(){ SRC[k]=sl.value; try{ localStorage.setItem(KEY+'src',JSON.stringify(SRC)); }catch(e){} snd('sel'); };
+      r.appendChild(sl); w.appendChild(r); }); }
   function lessonTitle(k){ for(var i=0;i<BANK.lessons.length;i++){ if(BANK.lessons[i].key===k){ return BANK.lessons[i].title; } } return ''; }
   function prep(q){ var idx=q.opts.map(function(_,i){ return i; }), sh=q.type==='tf'?idx:shuffle(idx); return {id:q.id,type:q.type,q:q.q,lesson:q.lesson,d:q.d,hints:q.hints||null,opts:sh.map(function(i){ return q.opts[i]; }),a:sh.indexOf(q.a)}; }
 
@@ -766,21 +792,26 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
     {t:'go',name:'الانطلاق',ic:'🚩'},
     P('جزيرة قاروه',100,0,'أصغر الجزر الكويتية'), P('جزيرة كبر',100,0,'من جزر الكويت التسع'),
     {t:'ch',name:'فرصة',ic:'❓'},
-    P('أم المرادم',120,0,'من جزر الكويت التسع'), P('جزيرة مسكان',120,0,'من جزر الكويت التسع'),
-    {t:'rest',name:'الديوانية',ic:'☕'},
-    P('سهل الدبدبة',160,1,'من سهول الكويت المنبسطة'), P('وادي الباطن',160,1,'يمتد بمحاذاة الحدود الغربية'),
+    P('أم المرادم',120,0,'من جزر الكويت التسع'),
+    {t:'tax',name:'ضريبة الجمارك',ic:'💰',amt:100},
+    {t:'jail',name:'السجن',ic:'🔒'},
+    P('سهل الدبدبة',160,1,'من سهول الكويت المنبسطة'),
     {t:'hs',name:'حدث تاريخي',ic:'📜'},
-    P('جال الزور',180,1,'حافة صخرية شمال غرب جون الكويت'), P('تلال برقان',180,1,'من التلال الجنوبية'),
+    P('وادي الباطن',160,1,'يمتد بمحاذاة الحدود الغربية'), P('جال الزور',180,1,'حافة صخرية شمال غرب جون الكويت'),
     {t:'gold',name:'السؤال الذهبي',ic:'⭐'},
-    P('كاظمة',220,2,'منطقة لها أهميتها في تاريخ المنطقة'), P('الصبية',220,2,'فيها آثار حضارة العُبيد'),
+    {t:'rest',name:'الديوانية',ic:'☕'},
+    P('كاظمة',220,2,'منطقة لها أهميتها في تاريخ المنطقة'),
     {t:'ch',name:'فرصة',ic:'❓'},
-    P('الجهراء',240,2,'وقعت فيها معركة الجهراء عام ١٩٢٠م'), P('القرين',240,2,'الاسم القديم الذي استقر فيه العتوب'),
+    P('الصبية',220,2,'فيها آثار حضارة العُبيد'), P('القرين',240,2,'الاسم القديم الذي استقر فيه العتوب'),
     {t:'storm',name:'عاصفة غبار',ic:'🌪️'},
-    P('منفذ العبدلي',280,3,'منفذ بري بين الكويت والعراق'), P('جزيرة فيلكا',300,3,'كانت مأهولة بالسكان وفيها آثار'),
+    {t:'gojail',name:'اذهب إلى السجن',ic:'👮'},
+    P('جزيرة فيلكا',280,3,'كانت مأهولة بالسكان وفيها آثار'),
     {t:'hs',name:'حدث تاريخي',ic:'📜'},
-    P('ميناء الشويخ',320,3,'ميناء تجاري قريب من مدينة الكويت'), P('جزيرة بوبيان',350,3,'أكبر الجزر الكويتية مساحة')
+    P('ميناء الشويخ',320,3,'ميناء تجاري قريب من مدينة الكويت'),
+    {t:'tax',name:'رسوم الميناء',ic:'⚓',amt:150},
+    P('جزيرة بوبيان',350,3,'أكبر الجزر الكويتية مساحة')
   ];
-  var NT=TILES.length;
+  var NT=TILES.length, JAIL=6;
   var CHANCE=[
     {x:'هدية من المعلم على حسن المشاركة',e:'خذ ١٠٠ دينار',f:function(p,done){ gain(p,100); done(); }},
     {x:'رياح مواتية تدفع قطعتك للأمام',e:'تقدّم ٣ خانات',f:function(p,done){ walk(p,3,function(){ land(p,done); }); }},
@@ -788,6 +819,7 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
     {x:'رسوم صيانة للأراضي',e:'ادفع ٥٠ دينارًا',f:function(p,done){ lose(p,50); done(); }},
     {x:'كل فريق يهديك تقديرًا لاجتهادك',e:'خذ ٥٠ دينارًا من كل فريق',f:function(p,done){ for(var i=0;i<S.n;i++){ if(i!==p){ transfer(i,p,50); } } done(); }},
     {x:'السؤال المضاعف',e:'أجب صحيحًا واربح ٢٠٠ دينار',f:function(p,done){ ask(p,'hard','السؤال المضاعف','الجائزة ٢٠٠ دينار',function(ok){ if(ok){ gain(p,200); say('<b>'+esc(S.names[p])+'</b> ربح ٢٠٠ دينار من السؤال المضاعف'); } done(); }); }},
+    {x:'خالفت أنظمة البنك',e:'اذهب إلى السجن مباشرة ويفوتك دور',f:function(p,done){ toJail(p,done); }},
     {x:'تعطّلت القافلة في الطريق',e:'ارجع خانتين',f:function(p,done){ walk(p,-2,function(){ land(p,done); }); }}
   ];
   var HIST=[
@@ -797,7 +829,7 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
     {x:'موسم ناجح في الغوص على اللؤلؤ',e:'خذ ١٥٠ دينارًا',f:function(p,done){ gain(p,150); done(); }},
     {x:'رحلة رابحة في التجارة البحرية',e:'خذ ١٠٠ دينار',f:function(p,done){ gain(p,100); done(); }},
     {x:'١٨٩٩م: وقّع الشيخ مبارك الصباح اتفاقية الحماية مع بريطانيا',e:'خذ ١٠٠ دينار',f:function(p,done){ gain(p,100); done(); }},
-    {x:'استقر العتوب في القرين (الكويت حاليًا)',e:'انتقل إلى خانة القرين',f:function(p,done){ jump(p,17,false,function(){ land(p,done); }); }},
+    {x:'استقر العتوب في القرين (الكويت حاليًا)',e:'انتقل إلى خانة القرين',f:function(p,done){ jump(p,16,false,function(){ land(p,done); }); }},
     {x:'جزيرة بوبيان أكبر الجزر الكويتية، وفيها يُنفَّذ مشروع ميناء مبارك الكبير',e:'انتقل إلى جزيرة بوبيان',f:function(p,done){ jump(p,23,false,function(){ land(p,done); }); }}
   ];
   function rc(i){ if(i<=6){ return [7,7-i]; } if(i<=12){ return [7-(i-6),1]; } if(i<=18){ return [1,1+(i-12)]; } return [1+(i-18),7]; }
@@ -850,7 +882,7 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
   function drawTiles(){ for(var i=0;i<NT;i++){ if(TILES[i].t==='p'){ drawTile(i); } } }
   function drawTeams(){ var s=$('side'); if(!s.children.length){ for(var k=0;k<S.n;k++){ var d=el('div','bk-team'); d.id='team'+k; d.style.setProperty('--tc',COL[k]); d.innerHTML='<div class="tn"><i>'+ar(k+1)+'</i><span></span></div><div class="mn"></div><div class="pp"></div>'; s.appendChild(d); }
       s.appendChild(el('div','bk-legend','<b>الإيجار</b> ربع السعر، ويزيد مع 🏠 و🏰، ويتضاعف لمن يملك اللون كاملًا · <b>المرور بالانطلاق</b> = ٢٠٠ دينار')); }
-    for(var p=0;p<S.n;p++){ var t=teamEl(p); t.classList.toggle('on',p===S.turn); t.querySelector('.tn span').textContent=S.names[p]; t.querySelector('.mn').innerHTML=ar(S.money[p])+'<small>دينار</small>';
+    for(var p=0;p<S.n;p++){ var t=teamEl(p); t.classList.toggle('on',p===S.turn); t.querySelector('.tn span').textContent=S.names[p]+(S.jail[p]?'  🔒':''); t.classList.toggle('jailed',!!S.jail[p]); t.querySelector('.mn').innerHTML=ar(S.money[p])+'<small>دينار</small>';
       var h=''; for(var i=0;i<NT;i++){ if(S.own[i]===p){ h+='<span style="--sc:'+SETS[TILES[i].set].c+'" title="'+TILES[i].name+'"></span>'; } } t.querySelector('.pp').innerHTML=h||'<em>لا أراضي بعد</em>'; }
     for(var q=0;q<S.n;q++){ $('tok'+q).classList.toggle('on',q===S.turn); } }
   function say(h){ $('msg').innerHTML=h; }
@@ -867,14 +899,19 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
     var db=$('dicebox'); db.classList.remove('shake'); void db.offsetWidth; db.classList.add('shake');
     $('dice').style.transform='rotateX('+(f[0]+spin)+'deg) rotateY('+(f[1]+spin)+'deg)'; say('…');
     setTimeout(function(){ if(!S){ return; } say('<b>'+esc(S.names[S.turn])+'</b> يتقدّم <b>'+ar(n)+'</b> '+(n===1?'خانة':(n===2?'خانتين':'خانات'))); var p=S.turn; walk(p,n,function(){ land(p,endTurn); }); },1150); }
-  function endTurn(){ if(!S){ return; } placeAll(); drawTiles(); drawTeams(); var nx=(S.turn+1)%S.n;
+  function endTurn(){ if(!S){ return; } placeAll(); drawTiles(); drawTeams(); var nx=(S.turn+1)%S.n, skipped=[];
     if(S.over&&nx===0){ finish(); return; }
+    while(S.jail[nx]&&skipped.length<S.n){ S.jail[nx]=0; skipped.push(S.names[nx]); nx=(nx+1)%S.n; if(S.over&&nx===0){ finish(); return; } }
+    if(skipped.length){ snd('jail'); toast('🔒 '+skipped.join(' و ')+' في السجن — يفوته الدور'); say('<b>'+skipped.map(esc).join(' و ')+'</b> في السجن، فانتقل الدور'); drawTeams(); }
     S.turn=nx; S.busy=false; drawTurn(); snd('turn'); }
   function drawTurn(){ var t=$('turn'); t.textContent='دور: '+S.names[S.turn]; t.style.setProperty('--tc',COL[S.turn]); $('roll').disabled=false; drawTeams(); }
 
   /* ================= الوقوف على الخانات ================= */
   function land(p,done){ var i=S.pos[p], t=TILES[i], nm='<b>'+esc(S.names[p])+'</b>';
     if(t.t==='go'){ say(nm+' في خانة الانطلاق'); return done(); }
+    if(t.t==='tax'){ var pd=lose(p,t.amt); say(nm+' دفع <b>'+ar(pd)+'</b> دينارًا '+t.name); toast(t.ic+' '+t.name+': −'+ar(pd)+' دينار'); flash(i); return setTimeout(done,1100); }
+    if(t.t==='jail'){ say(nm+' يزور السجن… زيارة فقط 🔒'); return setTimeout(done,800); }
+    if(t.t==='gojail'){ return toJail(p,done); }
     if(t.t==='rest'){ say(nm+' يستريح في الديوانية ☕'); return setTimeout(done,700); }
     if(t.t==='ch'){ return drawCard(p,false,done); }
     if(t.t==='hs'){ return drawCard(p,true,done); }
@@ -887,18 +924,19 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
         if(!ok){ say(nm+' لم يُصب، وبقيت <b>'+t.name+'</b> بلا مالك'); return done(); }
         S.own[i]=p; S.lvl[i]=0; lose(p,t.price); setTimeout(function(){ snd('build'); },350); drawTile(i); flash(i); var full=ownsSet(p,t.set);
         if(full){ var c=cen($('board')); confetti(c[0],c[1],90); toast('🎉 '+S.names[p]+' امتلك كل «'+SETS[t.set].n+'» — الإيجار يتضاعف'); drawTiles(); }
-        say(nm+' اشترى <b>'+t.name+'</b> بـ <b>'+ar(t.price)+'</b> دينارًا'); done(); });
+        say(nm+' اشترى <b>'+t.name+'</b> بـ <b>'+ar(t.price)+'</b> دينارًا'); done(); },t.set);
     }
     if(o===p){ var lv=S.lvl[i]||0, cost=t.price/2;
       if(lv>=2){ say(nm+' في أرضه <b>'+t.name+'</b> 🏰'); return setTimeout(done,800); }
       if(S.money[p]<cost){ say(nm+' في أرضه <b>'+t.name+'</b> (نقوده لا تكفي للبناء)'); return setTimeout(done,900); }
       return ask(p,'any','🔨 البناء في '+t.name,'أجب صحيحًا لتبني '+(lv?'🏰 قلعة':'🏠 بيتًا')+' بـ '+ar(cost)+' دينارًا فيزيد الإيجار',function(ok){
-        if(ok){ S.lvl[i]=lv+1; lose(p,cost); setTimeout(function(){ snd('build'); },350); drawTile(i); flash(i); say(nm+' بنى '+(lv?'🏰':'🏠')+' في <b>'+t.name+'</b> — الإيجار الآن <b>'+ar(rentOf(i))+'</b>'); } else { say(nm+' لم يُصب، فلم يبنِ في <b>'+t.name+'</b>'); } done(); });
+        if(ok){ S.lvl[i]=lv+1; lose(p,cost); setTimeout(function(){ snd('build'); },350); drawTile(i); flash(i); say(nm+' بنى '+(lv?'🏰':'🏠')+' في <b>'+t.name+'</b> — الإيجار الآن <b>'+ar(rentOf(i))+'</b>'); } else { say(nm+' لم يُصب، فلم يبنِ في <b>'+t.name+'</b>'); } done(); },t.set);
     }
     var rent=rentOf(i);
     return ask(p,'hard','🛡️ سؤال الإعفاء — '+t.name,'الأرض ملك «'+S.names[o]+'» · أجب صحيحًا لتُعفى من إيجار '+ar(rent)+' دينارًا',function(ok){
-      if(ok){ say(nm+' أجاب صحيحًا فأُعفي من الإيجار'); } else { var a=transfer(p,o,rent); say(nm+' دفع <b>'+ar(a)+'</b> دينارًا إيجارًا إلى <b>'+esc(S.names[o])+'</b>'); } done(); });
+      if(ok){ say(nm+' أجاب صحيحًا فأُعفي من الإيجار'); } else { var a=transfer(p,o,rent); say(nm+' دفع <b>'+ar(a)+'</b> دينارًا إيجارًا إلى <b>'+esc(S.names[o])+'</b>'); } done(); },t.set);
   }
+  function toJail(p,done){ snd('jail'); S.jail[p]=1; say('<b>'+esc(S.names[p])+'</b> ذهب إلى السجن 🔒 ويفوته الدور القادم'); toast('👮 '+S.names[p]+' إلى السجن'); setTimeout(function(){ S.pos[p]=JAIL; placeAll(); hot(JAIL); flash(JAIL); drawTeams(); setTimeout(done,900); },700); }
   function flash(i){ var d=$('tile'+i); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); }
 
   /* ================= البطاقات ================= */
@@ -908,14 +946,14 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
     b.onclick=function(){ ov.remove(); say('<b>'+esc(S.names[p])+'</b>: '+esc(c.x)+' — '+esc(c.e)); c.f(p,done); }; }
 
   /* ================= الأسئلة ================= */
-  function pickQ(kind){ var pool=S.pool.filter(function(q){ return !S.used[q.id]; }); if(pool.length<3){ S.used={}; pool=S.pool.slice(); }
+  function pickQ(kind,set){ var base=(set!=null&&S.src[set])?S.src[set]:S.pool; var pool=base.filter(function(q){ return !S.used[q.id]; }); if(pool.length<3){ base.forEach(function(q){ delete S.used[q.id]; }); pool=base.slice(); }
     if(kind==='hard'){ pool.sort(function(a,b){ return b.d-a.d; }); pool=pool.slice(0,Math.max(3,Math.ceil(pool.length*.4))); }
     var q=pool[Math.floor(Math.random()*pool.length)]; S.used[q.id]=1; return prep(q); }
   var qTimer=null;
-  function ask(p,kind,title,sub,cb){ var q=pickQ(kind), ov=el('div','bk-ov'), answered=false, left=cfg.timer; snd('turn');
+  function ask(p,kind,title,sub,cb,set){ var q=pickQ(kind,set), ov=el('div','bk-ov'), answered=false, left=cfg.timer; snd('turn');
     function render(){ ov.innerHTML='<div class="bk-q"><div class="bk-qh" style="--tc:'+COL[p]+'"><div class="k">'+esc(title)+'<small>'+esc(S.names[p])+' · '+esc(sub)+'</small></div>'+(cfg.timer?'<div class="tm" id="qtm">'+ar(left)+'</div>':'')+'</div><div class="bk-qb"><div class="lt">'+esc(lessonTitle(q.lesson))+'</div><h2>'+esc(q.q)+'</h2>'+(q.hints?'<ul>'+q.hints.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'')+'<div class="bk-opts"></div><div class="bk-fb hidden"></div><div class="bk-qtools"><button type="button" id="qSwap">⤼ تبديل السؤال</button></div></div></div>';
       var ow=ov.querySelector('.bk-opts'); q.opts.forEach(function(o,i){ var b=el('button','bk-opt','<span class="l">'+LET[i]+'</span><span>'+esc(o)+'</span>'); b.type='button'; b.onclick=function(){ choose(i); }; ow.appendChild(b); });
-      ov.querySelector('#qSwap').onclick=function(){ if(answered){ return; } q=pickQ(kind); left=cfg.timer; render(); snd('sel'); }; }
+      ov.querySelector('#qSwap').onclick=function(){ if(answered){ return; } q=pickQ(kind,set); left=cfg.timer; render(); snd('sel'); }; }
     function stop(){ if(qTimer){ clearInterval(qTimer); qTimer=null; } }
     function choose(i){ if(answered){ return; } answered=true; stop(); var ok=i===q.a, bs=ov.querySelectorAll('.bk-opt'); [].forEach.call(bs,function(b,j){ b.disabled=true; if(j===q.a){ b.classList.add('yes'); } else if(j===i){ b.classList.add('no'); } });
       ov.querySelector('.bk-qtools').classList.add('hidden'); var fb=ov.querySelector('.bk-fb'); fb.className='bk-fb '+(ok?'good':'bad');
@@ -931,7 +969,7 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
   function startGame(){
     var names=[], seen={}; for(var i=0;i<cfg.n;i++){ var x=(cfg.names[i]||DEF[i]).trim()||DEF[i], k=x, c=1; while(seen[k]){ c++; k=x+' '+ar(c); } seen[k]=1; names.push(k); cfg.names[i]=k; } saveCfg();
     var pool=poolOf(); if(pool.length<8){ return; }
-    S={n:cfg.n,names:names,pos:[],money:[],own:{},lvl:{},turn:0,busy:false,over:false,used:{},pool:pool,chance:shuffle(CHANCE),hist:shuffle(HIST),endAt:cfg.dur?Date.now()+cfg.dur*60000:0};
+    S={n:cfg.n,names:names,pos:[],money:[],own:{},lvl:{},turn:0,busy:false,over:false,used:{},pool:pool,chance:shuffle(CHANCE),hist:shuffle(HIST),jail:{},src:SRC.map(function(v){ return srcPool(v); }),endAt:cfg.dur?Date.now()+cfg.dur*60000:0};
     for(i=0;i<S.n;i++){ S.pos.push(0); S.money.push(START); }
     $('side').innerHTML=''; $('ovHost').innerHTML=''; show('vPlay'); buildBoard(); drawTeams(); drawTurn(); say('كل فريق يبدأ بـ <b>'+ar(START)+'</b> دينار. ارمِ النرد!'); snd('start'); tickClock(); if(clockH){ clearInterval(clockH); } clockH=setInterval(tickClock,1000);
   }
@@ -948,7 +986,7 @@ function snd(name,k){ if(!SND.on){ return; } var c=ac(); if(!c||!SOUNDS[name]){ 
   $('btnEnd').onclick=function(){ if(S&&confirm('إنهاء اللعبة الآن وإعلان النتيجة؟')){ finish(); } };
   document.addEventListener('keydown',function(e){ if(!S||(e.key!==' '&&e.key!=='Enter')){ return; } if(document.activeElement&&document.activeElement.tagName==='BUTTON'){ return; } if(!$('ovHost').children.length&&!S.busy){ e.preventDefault(); roll(); } });
   window.BK={state:function(){ return S; },roll:roll,tiles:TILES,finish:function(){ if(S){ finish(); } }};
-  buildLessons(); drawNames(); drawSetup(); drawSound();
+  buildLessons(); drawNames(); drawSetup(); drawSrc(); drawSound();
 })();
 </script>
 <script>
