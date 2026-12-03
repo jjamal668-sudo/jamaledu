@@ -21,7 +21,7 @@ html[data-theme="dark"] .app > header.top, html[data-theme="dark"] .page > heade
 .app > header.top h1, .page > header h1, .wrap > header h1{ font-family:'Noto Kufi Arabic','Cairo',Tajawal,sans-serif !important; font-weight:700 !important; color:#FBF6EA !important; -webkit-text-fill-color:#FBF6EA !important; background:none !important; letter-spacing:0 !important; }
 .app > header.top p, .page > header p, .wrap > header p, .wrap > header .legend span{ color:rgba(251,246,234,.72) !important; -webkit-text-fill-color:rgba(251,246,234,.72) !important; }
 .app > header.top .mark{ background:transparent !important; color:#E6C77E !important; border:1.5px solid var(--mu-gold) !important; border-radius:50% !important; box-shadow:inset 0 0 0 4px rgba(201,161,74,.14) !important; }
-.app > header.top .help, .page > header .back, .page > header a, .page > header button, .page > header .tg{
+html body .app > header.top .help, html body .app > header.top button, .page > header .back, .page > header a, .page > header button, .page > header .tg{
   background:transparent !important; color:#E6C77E !important; -webkit-text-fill-color:#E6C77E !important; border:1px solid rgba(230,199,126,.45) !important; box-shadow:none !important; }
 .app > header.top .help:hover, .page > header .back:hover{ background:rgba(230,199,126,.12) !important; }
 .app > .backrow a{ color:var(--mu-gold) !important; }
@@ -47,3 +47,16 @@ input::placeholder, textarea::placeholder{ color:#7A7265 !important; opacity:1; 
 html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder{ color:#A49C88 !important; }
 html[data-theme="dark"] .placeholder{ background:var(--mu-card) !important; color:#D3CBB8 !important; border-color:var(--jm-edge2) !important; }
 html[data-theme="dark"] .source-note{ color:#A49C88 !important; }
+.mu-ib{ display:inline-flex !important; align-items:center; justify-content:center; gap:7px; }
+.mu-ib .mu-i{ width:18px; height:18px; flex:none; }
+.tabs .tab.mu-ib .mu-i{ width:19px; height:19px; }
+/* الدائرة البيانية قبل الكشف */
+#blank-group{ cursor:pointer; transform-origin:200px 200px; transform-box:view-box; animation:muPulse 2.8s ease-in-out infinite; }
+#blank-group circle{ fill:url(#muPieG) var(--mu-navy) !important; fill:var(--mu-navy) !important; stroke:var(--mu-gold); stroke-width:3; stroke-dasharray:4 9; stroke-linecap:round; }
+#blank-group .center-hint{ fill:#E6C77E !important; font-family:'Noto Kufi Arabic',Tajawal,sans-serif !important; font-weight:700; }
+#blank-group:hover circle{ stroke-dasharray:none; }
+@keyframes muPulse{ 50%{ transform:scale(1.025); } }
+@media (prefers-reduced-motion:reduce){ #blank-group{ animation:none; } }
+.jm-tg{ background:var(--mu-navy) !important; color:#E6C77E !important; border:1px solid rgba(201,161,74,.5) !important; }
+html[data-theme="dark"] .info-card{ background:var(--mu-card) !important; border-color:var(--jm-edge2) !important; }
+html[data-theme="dark"] .info-card .placeholder{ background:transparent !important; }
