@@ -1,0 +1,49 @@
+/* ===== المتحف الرقمي — طبقة موحّدة للألعاب والمهارات ===== */
+:root{
+  --mu-navy:#0E1A33; --mu-navy2:#17284F; --mu-gold:#C9A14A; --mu-gold2:#E6C77E; --mu-paper:#F1ECE1; --mu-card:#FBF8F1; --mu-ink:#14213D; --mu-mut:#6A6352; --mu-frame:rgba(201,161,74,.38);
+  --jm-paper:#F1ECE1; --jm-card:#FBF8F1; --jm-ink:#14213D; --jm-mut:#6A6352; --jm-gold:#C9A14A; --jm-edge:rgba(20,33,61,.12); --jm-edge2:rgba(20,33,61,.2); --bg:#F1ECE1;
+}
+html[data-theme="dark"]{
+  --mu-paper:#0A1120; --mu-card:#121C30; --mu-ink:#EFE8D8; --mu-mut:#A49C88; --mu-gold:#D9B66A; --mu-frame:rgba(217,182,106,.32);
+  --jm-paper:#0A1120; --jm-card:#121C30; --jm-ink:#EFE8D8; --jm-mut:#A49C88; --jm-gold:#D9B66A; --jm-edge:rgba(239,232,216,.13); --jm-edge2:rgba(239,232,216,.22); --bg:#0A1120;
+}
+html, html body, html[data-theme="dark"] body{ background:var(--mu-paper) !important; background-image:none !important; }
+body::before, body::after{ background:none !important; }
+.gp-aurora{ display:none !important; }
+
+/* ---------- رأس الصفحة: شريط كحلي بخط ذهبي ---------- */
+.app > header.top, .page > header, .wrap > header{
+  position:relative; color:#FBF6EA !important; background:radial-gradient(420px 200px at 100% 0%,rgba(201,161,74,.18),transparent 70%), linear-gradient(165deg,var(--mu-navy2),var(--mu-navy)) !important;
+  padding:16px 20px 18px !important; margin:8px 0 24px !important; border:0 !important; border-radius:14px !important;
+  box-shadow:inset 0 -3px 0 var(--mu-gold), 0 22px 40px -26px rgba(14,26,51,.8) !important;
+}
+html[data-theme="dark"] .app > header.top, html[data-theme="dark"] .page > header, html[data-theme="dark"] .wrap > header{ box-shadow:inset 0 -3px 0 var(--mu-gold), inset 0 0 0 1px rgba(217,182,106,.25) !important; }
+.app > header.top h1, .page > header h1, .wrap > header h1{ font-family:'Noto Kufi Arabic','Cairo',Tajawal,sans-serif !important; font-weight:700 !important; color:#FBF6EA !important; -webkit-text-fill-color:#FBF6EA !important; background:none !important; letter-spacing:0 !important; }
+.app > header.top p, .page > header p, .wrap > header p, .wrap > header .legend span{ color:rgba(251,246,234,.72) !important; -webkit-text-fill-color:rgba(251,246,234,.72) !important; }
+.app > header.top .mark{ background:transparent !important; color:#E6C77E !important; border:1.5px solid var(--mu-gold) !important; border-radius:50% !important; box-shadow:inset 0 0 0 4px rgba(201,161,74,.14) !important; }
+.app > header.top .help, .page > header .back, .page > header a, .page > header button, .page > header .tg{
+  background:transparent !important; color:#E6C77E !important; -webkit-text-fill-color:#E6C77E !important; border:1px solid rgba(230,199,126,.45) !important; box-shadow:none !important; }
+.app > header.top .help:hover, .page > header .back:hover{ background:rgba(230,199,126,.12) !important; }
+.app > .backrow a{ color:var(--mu-gold) !important; }
+
+/* ---------- العناوين والأزرار والتبويبات ---------- */
+h2, h3, .cairo{ font-family:'Noto Kufi Arabic','Cairo',Tajawal,sans-serif; letter-spacing:0; }
+.btn:not(.ghost):not(.bk-roll){ background:var(--mu-gold) !important; color:var(--mu-navy) !important; -webkit-text-fill-color:var(--mu-navy) !important; box-shadow:0 14px 26px -16px rgba(201,161,74,.9) !important; }
+.btn.ghost{ border-color:var(--mu-frame) !important; color:var(--mu-ink) !important; }
+.tabs .tab{ border-radius:8px !important; }
+.tabs .tab.on, .tab.on{ background:var(--mu-navy) !important; border-color:var(--mu-navy) !important; color:#E6C77E !important; -webkit-text-fill-color:#E6C77E !important; box-shadow:inset 0 -3px 0 var(--mu-gold) !important; }
+html[data-theme="dark"] .tabs .tab.on, html[data-theme="dark"] .tab.on{ background:var(--mu-gold) !important; border-color:var(--mu-gold) !important; color:var(--mu-navy) !important; -webkit-text-fill-color:var(--mu-navy) !important; box-shadow:none !important; }
+.seg button.on{ background:var(--mu-gold) !important; color:var(--mu-navy) !important; }
+.step .n{ background:var(--mu-navy) !important; color:#E6C77E !important; }
+html[data-theme="dark"] .step .n{ background:var(--mu-gold) !important; color:var(--mu-navy) !important; }
+
+/* ---------- البطاقات: إطار ذهبي رفيع ---------- */
+.app .card, .page .card, .wrap .card{ border-radius:8px !important; border:1px solid var(--jm-edge) !important; box-shadow:inset 0 0 0 5px var(--mu-card), inset 0 0 0 6px var(--mu-frame), 0 22px 44px -32px rgba(20,33,61,.5) !important; }
+html[data-theme="dark"] .app .card, html[data-theme="dark"] .page .card{ box-shadow:inset 0 0 0 5px var(--mu-card), inset 0 0 0 6px var(--mu-frame), 0 22px 44px -26px rgba(0,0,0,.8) !important; }
+.foot{ color:var(--mu-mut) !important; }
+.app > .backrow a{ color:#7E5B16 !important; }
+html[data-theme="dark"] .app > .backrow a{ color:#E3C47D !important; }
+input::placeholder, textarea::placeholder{ color:#7A7265 !important; opacity:1; }
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder{ color:#A49C88 !important; }
+html[data-theme="dark"] .placeholder{ background:var(--mu-card) !important; color:#D3CBB8 !important; border-color:var(--jm-edge2) !important; }
+html[data-theme="dark"] .source-note{ color:#A49C88 !important; }
