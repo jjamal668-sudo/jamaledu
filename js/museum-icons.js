@@ -49,3 +49,6 @@
   }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',go); } else { go(); }
 })();
+/* نقل زر العودة إلى داخل لوحة الرأس */
+(function(){ function mv(){ var r=document.querySelector('.app > .backrow'), h=document.querySelector('.app > header.top'); if(!r||!h||r.classList.contains('hidden')){ return; } var a=r.querySelector('a'); if(!a){ return; } a.classList.add('help','mu-back'); h.appendChild(a); r.style.display='none'; }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',mv); } else { mv(); } })();
