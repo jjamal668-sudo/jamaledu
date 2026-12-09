@@ -1,0 +1,63 @@
+/* ===== جلد الهوية الجديدة لصفحتي «اختبر نفسك» و«اقتراحات وشكاوى» (app.html) ===== */
+html:root,html[data-theme="light"]{
+  --f-d:var(--f) !important; --f-b:var(--f) !important;
+  --paper:#FFFFFF !important; --paper-2:#F5F5F7 !important; --card:#FFFFFF !important; --card-2:#F5F5F7 !important;
+  --ink:#1D1D1F !important; --ink-2:#3A3A3C !important; --mut:#5F5F66 !important; --line:rgba(0,0,0,.1) !important;
+  --teal:#3B82F6 !important; --teal-d:#2563EB !important; --gold:#FFB547 !important; --gold-d:#B45309 !important;
+  --c-quiz:#4F6BF0 !important; --c-quiz-i:#3B54D6 !important;
+  --shadow:0 24px 50px -32px rgba(30,40,80,.45) !important; --dots:none !important;
+}
+html[data-theme="dark"][data-theme]{
+  --paper:#07080C !important; --paper-2:#0F1118 !important; --card:#161924 !important; --card-2:#1C1F2B !important;
+  --ink:#F5F5F7 !important; --ink-2:#D4D4D8 !important; --mut:#A1A1AA !important; --line:rgba(255,255,255,.12) !important;
+  --teal:#8AA4FF !important; --teal-d:#A9BCFF !important; --gold:#FFB547 !important; --gold-d:#FFC970 !important;
+  --c-quiz:#8AA4FF !important; --c-quiz-i:#A9BCFF !important;
+  --shadow:0 24px 50px -28px rgba(0,0,0,.9) !important;
+}
+html body{ background:var(--paper) !important; background-image:none !important; font-family:var(--f) !important; }
+html body *:not(svg):not(svg *){ font-family:var(--f) !important; letter-spacing:0 !important; }
+
+/* الإطار القديم مخفي؛ الإطار الجديد مكانه */
+header.site,.jm-topbar,#muTabs,footer.site,.back-btn,#view-home,#view-presentations,#view-skills,#view-games{ display:none !important; }
+body > main{ padding-top:calc(58px + env(safe-area-inset-top,0px)) !important; }
+
+/* رأس الصفحة: نص كبير بلا شريط ملوّن */
+.pband{ background:none !important; color:var(--ink) !important; padding-top:56px !important; padding-bottom:22px !important; margin-bottom:8px !important; }
+.pband::before,.pband::after{ display:none !important; }
+.pband .pg-ic{ display:none !important; }
+.pband .pg-head{ display:block !important; }
+.pband .pg-eye{ display:inline-block !important; font-weight:600 !important; font-size:1rem !important; background:var(--g-quiz); -webkit-background-clip:text; background-clip:text; color:transparent !important; -webkit-text-fill-color:transparent !important; }
+.pband .pg-eye::before,.pband .pg-eye::after{ display:none !important; }
+.pband h2{ font-size:clamp(2.6rem,8vw,5.6rem) !important; font-weight:700 !important; line-height:1.08 !important; color:var(--ink) !important; -webkit-text-fill-color:currentColor !important; background:none !important; margin:6px 0 10px !important; }
+.pband p{ color:var(--mut) !important; font-size:clamp(1.02rem,2vw,1.2rem) !important; line-height:1.8 !important; max-width:600px; }
+#view-contact .pband .pg-eye{ background:var(--g-brand); -webkit-background-clip:text; background-clip:text; }
+
+/* عناصر الاختبار */
+.qz-step b,.qz-h3{ font-weight:700 !important; }
+.qz-n{ background:var(--g-quiz) !important; color:#fff !important; border:0 !important; box-shadow:none !important; }
+.qz-pills button,.qz-seg button,.qz-uchips button,.qz-l,.ct-chip span{ border-radius:99px !important; }
+.qz-go,.ct-send,.qz-next,.qz-btn.pri{ background:var(--ink) !important; color:var(--paper) !important; border:0 !important; border-radius:99px !important; box-shadow:none !important; font-weight:600 !important; }
+.qz-go:disabled{ opacity:.35 !important; }
+.qz-cta{ border-radius:22px !important; box-shadow:var(--shadow), 0 0 0 1px var(--line) !important; background:var(--card) !important; border:0 !important; }
+.qz-card,.ct-card,.qz-insight{ border-radius:26px !important; border:0 !important; box-shadow:var(--shadow), 0 0 0 1px var(--line) !important; background:var(--card) !important; }
+.qz-bar{ background:var(--line) !important; border-radius:9px !important; } .qz-bar i{ background:var(--g-quiz) !important; border-radius:9px !important; }
+.ct-card input,.ct-card textarea{ border-radius:14px !important; background:var(--paper-2) !important; border:1px solid var(--line) !important; color:var(--ink) !important; font-size:16px !important; }
+.ct-mail a{ color:var(--teal) !important; }
+
+/* تصحيحات الأولوية */
+html body::before,html body::after{ display:none !important; }
+html body .pband{ width:auto !important; margin-inline:0 !important; padding-inline:0 !important; }
+html body #view-contact .pband,html body #view-contact .ct-card,html body #view-contact .ct-mail{ max-width:760px; margin-inline:auto !important; }
+html body .pband h2{ color:var(--ink) !important; -webkit-text-fill-color:var(--ink) !important; font-size:clamp(2.6rem,8vw,5.2rem) !important; line-height:1.1 !important; }
+html body .pband p{ color:var(--mut) !important; }
+html body #view-quiz #qz-go,html body #ctSend,html body #qz-next{ background:var(--ink) !important; color:var(--paper) !important; border-radius:99px !important; box-shadow:none !important; font-weight:600 !important; }
+html body #view-quiz #qz-go:disabled{ opacity:.35 !important; }
+#view-quiz#view-quiz .pband h2,#view-contact#view-contact .pband h2{ color:var(--ink) !important; -webkit-text-fill-color:var(--ink) !important; }
+#qz-go#qz-go#qz-go,#qz-next#qz-next#qz-next,#ctSend#ctSend#ctSend{ background:var(--ink) !important; color:var(--paper) !important; -webkit-text-fill-color:var(--paper) !important; border:0 !important; border-radius:99px !important; box-shadow:none !important; }
+#qz-go#qz-go#qz-go:disabled{ opacity:.35 !important; }
+#view-quiz#view-quiz .qz-card{ outline:0 !important; border:0 !important; }
+#view-quiz#view-quiz .qz-card::before,#view-quiz#view-quiz .qz-card::after{ display:none !important; }
+#view-quiz#view-quiz .pband,#view-contact#view-contact .pband{ margin-top:0 !important; }
+#view-quiz#view-quiz .pband p,#view-contact#view-contact .pband p{ color:var(--mut) !important; -webkit-text-fill-color:var(--mut) !important; }
+#view-quiz#view-quiz .qz-card,#view-quiz#view-quiz .qz-cta,#view-contact#view-contact .ct-card{ box-shadow:var(--shadow), 0 0 0 1px var(--line) !important; }
+#view-quiz#view-quiz .pband h2,#view-contact#view-contact .pband h2{ font-size:clamp(2.6rem,8vw,5.2rem) !important; line-height:1.1 !important; }

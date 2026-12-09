@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المهارات — منصة جمال التعليمية</title>
+<meta name="description" content="خرائط تفاعلية ومجسمات ومهارات إحصائية وقضايا في منصة جمال التعليمية.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--HEAD--><meta name="theme-color" content="#07080C">
+<script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/v2.css"><!--/HEAD-->
+<link rel="stylesheet" href="css/page.css">
+<style>
+.filt{ display:flex; flex-wrap:wrap; gap:8px; margin-top:30px; }
+.fc{ min-height:44px; padding:9px 18px; border-radius:99px; border:1px solid var(--ln); background:transparent; color:var(--tx2); font-weight:600; font-size:.95rem; cursor:pointer; transition:background .3s, color .3s, border-color .3s; }
+.fc:hover{ color:var(--tx); }
+.fc[aria-pressed="true"]{ background:var(--tx); color:var(--bg); border-color:var(--tx); }
+.fc small{ font-weight:500; opacity:.7; margin-inline-start:4px; }
+.grp{ padding:46px 0 0; }
+.grp h2{ display:flex; align-items:center; gap:14px; font-size:clamp(1.5rem,3.4vw,2.3rem); font-weight:700; margin-bottom:14px; }
+.grp h2 svg{ width:34px; height:34px; flex:none; fill:none; stroke:var(--uc); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.grp h2 small{ font-size:.9rem; font-weight:500; color:var(--tx3); }
+.list{ padding-bottom:110px; }
+.row .tg{ display:inline-flex; align-items:center; gap:8px; }
+.row .tg::before{ content:""; width:8px; height:8px; border-radius:50%; background:var(--uc); }
+</style>
+</head>
+<body data-page="skills">
+<!--NAV--><header class="nav" id="nav"><div class="nav-in"><a class="nav-logo" href="index.html" aria-label="منصة جمال التعليمية — الرئيسية"><i>ج</i><span>منصة جمال التعليمية</span></a><nav class="nav-links" aria-label="الأقسام"><a href="lessons.html">الدروس</a><a href="app.html#quiz">اختبر نفسك</a><a href="skills.html" aria-current="page">المهارات</a><a href="games.html">الألعاب</a></nav><button type="button" class="tbtn" id="tbtn" aria-label="تبديل الوضع"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div></header><!--/NAV-->
+
+<main>
+<section class="phead" style="--g:var(--g-skills); --uc:#12A08A"><div class="wrap">
+  <span class="kick">المهارات والخرائط</span>
+  <h1>المهارات</h1>
+  <p>خرائط تتفاعل معها، ومجسمات ثلاثية الأبعاد، ودوائر بيانية ترسمها، وقضايا تحكم فيها.</p>
+  <div class="filt" id="filt" aria-label="تصفية المهارات"></div>
+</div></section>
+<section class="list"><div class="wrap" id="list"></div></section>
+</main>
+
+<!--FT--><footer class="ft"><div class="ft-in"><span>© ٢٠٢٦ أ. جمال بدر جمال — منصة جمال التعليمية</span><span><a href="app.html#contact">اقتراح أو شكوى</a> · <a href="mailto:jamaledu.kw@gmail.com">jamaledu.kw@gmail.com</a></span></div></footer><!--/FT-->
+<!--TABS--><nav class="tabbar" aria-label="أقسام المنصة"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg>الرئيسية</a><a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/></svg>الدروس</a><a href="app.html#quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>اختبر</a><a href="skills.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>المهارات</a><a href="games.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg>الألعاب</a></nav><!--/TABS-->
+
+<script src="js/v2.js"></script>
+<script src="js/extras.js"></script>
+<script>
+(function(){
+  var AR=function(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  var G=[
+    { id:'m', t:'خرائط تفاعلية', c:'#12A08A', ic:'<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>' },
+    { id:'t', t:'مسارات وتاريخ', c:'#E8961A', ic:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
+    { id:'s', t:'مهارات إحصائية', c:'#3B82F6', ic:'<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8A8.5 8.5 0 0 1 20.2 9H15z"/>' },
+    { id:'q', t:'قضايا وقانون', c:'#8B5CF6', ic:'<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>' }
+  ];
+  var KIND={
+    'skills/landforms_3d.html':['m','مجسّم ثلاثي الأبعاد'], 'skills/surface_map.html':['m','خريطة تفاعلية'], 'skills/winds_map.html':['m','خريطة تفاعلية'],
+    'skills/kuwait_map.html':['m','خريطة تفاعلية'], 'skills/kuwait_map_grid.html':['m','خريطة تفاعلية'], 'skills/archaeo_map.html':['m','خريطة تفاعلية'], 'skills/borders_map.html':['m','خريطة تفاعلية'],
+    'skills/migration_skill.html':['m','خريطة تفاعلية'], 'skills/atoub_film.html':['t','عرض سينمائي'], 'skills/sources_archive.html':['t','فرز ومهام'],
+    'skills/timeline_order.html':['t','تحدٍّ فردي'], 'skills/rulers_tree.html':['t','شجرة تفاعلية'],
+    'skills/pie_population.html':['s','مهارة إحصائية'], 'skills/pie_bubiyan.html':['s','مهارة إحصائية'], 'skills/detective.html':['q','ملفات قضايا']
+  };
+  var S=(window.SKILLS||[]).map(function(s){ var k=KIND[s.u]||['m','مهارة']; return { s:s, g:k[0], kind:k[1] }; });
+  var arrow='<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  var list=document.getElementById('list'), filt=document.getElementById('filt'), cur='all';
+  function render(){
+    list.innerHTML='';
+    G.forEach(function(g){
+      if(cur!=='all' && cur!==g.id){ return; }
+      var items=S.filter(function(x){ return x.g===g.id; }); if(!items.length){ return; }
+      var sec=document.createElement('div'); sec.className='grp fade'; sec.style.setProperty('--uc',g.c);
+      sec.innerHTML='<h2><svg viewBox="0 0 24 24" aria-hidden="true">'+g.ic+'</svg>'+g.t+' <small>'+AR(items.length)+'</small></h2>';
+      var rows=document.createElement('div'); rows.className='rows';
+      items.forEach(function(x){ var a=document.createElement('a'); a.className='row'; a.href=x.s.u; a.innerHTML='<span class="tg">'+esc(x.kind)+'</span><span class="tt">'+esc(x.s.t)+'<span class="ds">'+esc(x.s.d)+'</span></span><span class="ar" aria-hidden="true">'+arrow+'</span>'; rows.appendChild(a); });
+      sec.appendChild(rows); list.appendChild(sec);
+    });
+    [].forEach.call(filt.children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-g')===cur); });
+  }
+  [{id:'all',t:'الكل',n:S.length}].concat(G.map(function(g){ return {id:g.id,t:g.t,n:S.filter(function(x){ return x.g===g.id; }).length}; })).forEach(function(f){
+    var b=document.createElement('button'); b.type='button'; b.className='fc'; b.setAttribute('data-g',f.id); b.innerHTML=f.t+'<small>'+AR(f.n)+'</small>'; b.onclick=function(){ cur=f.id; render(); }; filt.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

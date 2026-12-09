@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""يحدّث الإطار المشترك (الرأس، شريط التنقل، الشريط السفلي، التذييل) في صفحات الهوية الجديدة.
+الاستخدام: python3 tools/chrome.py  (من جذر المستودع)
+كل صفحة تحدد قسمها في <body data-page="...">: home, lessons, quiz, skills, games, contact
+"""
+import re, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'app.html']
+
+LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'app.html#quiz', 'اختبر نفسك'),
+         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
+
+ICONS = {
+ 'home': '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
+ 'lessons': '<path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/>',
+ 'quiz': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/>',
+ 'skills': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ 'games': '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
+}
+TABS = [('home', 'index.html', 'الرئيسية'), ('lessons', 'lessons.html', 'الدروس'), ('quiz', 'app.html#quiz', 'اختبر'),
+        ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
+
+HEAD = '''<meta name="theme-color" content="#07080C">
+<script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/v2.css">'''
+
+SUN = '<svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>'
+MOON = '<svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
+
+
+def nav(cur):
+    links = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if k == cur else '', t) for k, h, t in LINKS)
+    return ('<header class="nav" id="nav"><div class="nav-in">'
+            '<a class="nav-logo" href="index.html" aria-label="منصة جمال التعليمية — الرئيسية"><i>ج</i><span>منصة جمال التعليمية</span></a>'
+            '<nav class="nav-links" aria-label="الأقسام">%s</nav>'
+            '<button type="button" class="tbtn" id="tbtn" aria-label="تبديل الوضع">%s%s</button>'
+            '</div></header>') % (links, SUN, MOON)
+
+
+def tabs(cur):
+    a = ''.join('<a href="%s"%s><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>%s</a>' % (h, ' aria-current="page"' if k == cur else '', ICONS[k], t) for k, h, t in TABS)
+    return '<nav class="tabbar" aria-label="أقسام المنصة">%s</nav>' % a
+
+
+FOOT = ('<footer class="ft"><div class="ft-in"><span>© ٢٠٢٦ أ. جمال بدر جمال — منصة جمال التعليمية</span>'
+        '<span><a href="app.html#contact">اقتراح أو شكوى</a> · <a href="mailto:jamaledu.kw@gmail.com">jamaledu.kw@gmail.com</a></span></div></footer>')
+
+
+def put(t, tag, html):
+    pat = re.compile(r'<!--%s-->.*?<!--/%s-->' % (tag, tag), re.S)
+    if not pat.search(t):
+        raise SystemExit('marker %s missing' % tag)
+    return pat.sub(lambda m: '<!--%s-->%s<!--/%s-->' % (tag, html, tag), t)
+
+
+def apply(text, cur):
+    text = put(text, 'HEAD', HEAD)
+    text = put(text, 'NAV', nav(cur))
+    text = put(text, 'TABS', tabs(cur))
+    text = put(text, 'FT', FOOT)
+    return text
+
+
+if __name__ == '__main__':
+    for p in PAGES:
+        f = ROOT / p
+        t = f.read_text(encoding='utf-8')
+        cur = re.search(r'<body[^>]*data-page="([a-z]+)"', t).group(1)
+        f.write_text(apply(t, cur), encoding='utf-8')
+        print('ok', p)
