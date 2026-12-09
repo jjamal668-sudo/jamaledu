@@ -1,5 +1,5 @@
 /* منصة جمال — عامل الخدمة: يحفظ الصفحات والعروض لتعمل بدون إنترنت */
-var V = 'jm-v1';
+var V = 'jm-v2';
 var CORE = [
   'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
   'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css',
@@ -25,7 +25,12 @@ self.addEventListener('fetch', function(e){
       .catch(function(){ return caches.match(key).then(function(m){ return m || caches.match(u.origin + u.pathname.replace(/\/$/, '/index.html')) .then(function(m2){ return m2 || caches.match('offline.html'); }); }); }));
     return;
   }
-  /* الملفات: المحفوظ فورًا، مع تحديثه في الخلفية */
+  /* ملفات التنسيق والبرمجة: الشبكة أولًا حتى لا يظهر تصميم قديم بعد أي تحديث */
+  if(/\.(css|js|json|webmanifest)$/.test(u.pathname)){
+    e.respondWith(fetch(r).then(function(res){ if(res.ok){ var cp=res.clone(); caches.open(V).then(function(c){ c.put(key,cp); }); } return res; }).catch(function(){ return caches.match(key); }));
+    return;
+  }
+  /* الخطوط والصور: المحفوظ فورًا، مع تحديثه في الخلفية */
   e.respondWith(caches.match(key).then(function(m){
     var net = fetch(r).then(function(res){ if(res.ok){ var cp = res.clone(); caches.open(V).then(function(c){ c.put(key, cp); }); } return res; }).catch(function(){ return m; });
     return m || net;

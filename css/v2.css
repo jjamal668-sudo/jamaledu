@@ -19,7 +19,7 @@
 :root[data-theme="light"],
 :root:not([data-theme="light"]) .inv{
   color-scheme:light;
-  --bg:#FFFFFF; --bg2:#F5F5F7; --bg3:#FFFFFF; --tx:#1D1D1F; --tx2:#5F5F66; --tx3:#7A7A82; --ln:rgba(0,0,0,.09);
+  --bg:#FFFFFF; --bg2:#F5F5F7; --bg3:#FFFFFF; --tx:#1D1D1F; --tx2:#5F5F66; --tx3:#6B6B73; --ln:rgba(0,0,0,.09);
   --glass:rgba(255,255,255,.74); --lg-bg:rgba(255,255,255,.55); --lg-edge:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.35) 40%,rgba(0,0,0,.06) 70%,rgba(255,255,255,.8)); --lg-hi:rgba(255,255,255,.7); --lg-on:rgba(255,255,255,.75); --lg-hov:rgba(0,0,0,.045); --lg-sh:0 14px 36px -16px rgba(30,40,80,.32), 0 2px 6px rgba(30,40,80,.08); --sheet:#FFFFFF; --sh:0 30px 60px -34px rgba(30,40,80,.4); --orb:.5; --blend:multiply;
 }
 :root:not([data-theme="light"]) .inv{ --bg:#F5F5F7; }
