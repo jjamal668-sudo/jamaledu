@@ -52,8 +52,14 @@ def tabs(cur):
     return '<nav class="tabbar" aria-label="أقسام المنصة">%s</nav>' % a
 
 
-FOOT = ('<footer class="ft"><div class="ft-in"><span>© ٢٠٢٦ أ. جمال بدر جمال — منصة جمال التعليمية</span>'
-        '<span class="ft-l"><button type="button" class="shr" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة المنصة</button><a href="contact.html">اقتراح أو شكوى</a><a href="mailto:jamaledu.kw@gmail.com">jamaledu.kw@gmail.com</a></span></div></footer>')
+FOOT = ('<footer class="ft"><div class="ft-in">'
+        '<div class="ft-brand"><a class="ft-logo" href="index.html"><i>ج</i><span>منصة جمال التعليمية</span></a>'
+        '<p>عروض تفاعلية واختبارات ومهارات وألعاب، مبنية على الكتاب المدرسي.</p></div>'
+        '<div class="ft-note" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/></svg>'
+        '<span><b>المنصة مساندة للتعلّم ولا تغني عن الكتاب المدرسي.</b> احرص على مراجعة كتابك دائمًا، فهو المرجع الأساسي للدروس والاختبارات.</span></div>'
+        '<div class="ft-links"><button type="button" class="shr" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة المنصة</button><a href="contact.html">اقتراح أو شكوى</a><a href="mailto:jamaledu.kw@gmail.com" dir="ltr">jamaledu.kw@gmail.com</a></div>'
+        '<div class="ft-copy">© ٢٠٢٦ إعداد أ. جمال بدر جمال</div>'
+        '</div></footer>')
 
 
 def put(t, tag, html):
