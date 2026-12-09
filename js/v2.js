@@ -18,5 +18,12 @@
     if(navigator.share){ navigator.share(d).catch(function(){}); return; }
     if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast('تم نسخ رابط المنصة'); },function(){ toast(url); }); } else { toast(url); }
   });
+  /* الشريط العلوي في الجوال: خلفية عند التمرير، ويختفي عند النزول ويظهر عند الصعود */
+  (function(){ var y=window.scrollY, tk=false, mq=window.matchMedia('(max-width:820px)');
+    function nav(){ return document.getElementById('nav'); }
+    function upd(){ tk=false; var n=nav(); if(!n){ return; } var s=window.scrollY, d=s-y; n.classList.toggle('scrolled',s>8);
+      if(mq.matches){ if(s>120&&d>6){ n.classList.add('hide'); } else if(d<-6||s<120){ n.classList.remove('hide'); } } else { n.classList.remove('hide'); }
+      if(Math.abs(d)>6){ y=s; } }
+    window.addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true}); upd(); })();
   if(document.readyState!=='loading'){ sync(); } else { document.addEventListener('DOMContentLoaded',sync); }
 })();
