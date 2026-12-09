@@ -70,8 +70,18 @@ def pre(html, px):
     return html
 
 
+def og(text):
+    t = re.search(r'<title>([^<]*)</title>', text); d = re.search(r'<meta name="description" content="([^"]*)"', text)
+    t = t.group(1) if t else 'منصة جمال التعليمية'; d = d.group(1) if d else 'عروض تفاعلية واختبارات ومهارات وألعاب في مكان واحد'
+    return ('\n<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="منصة جمال التعليمية">'
+            '<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
+            '<meta property="og:image" content="https://jamaledu.netlify.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            '<meta name="twitter:card" content="summary_large_image">') % (t, d)
+
+
 def apply(text, cur, px=''):
-    text = put(text, 'HEAD', pre(HEAD, px))
+    head = pre(HEAD, px) + ('' if 'og:image' in re.sub(r'<!--HEAD-->.*?<!--/HEAD-->', '', text, flags=re.S) else og(text))
+    text = put(text, 'HEAD', head)
     text = put(text, 'NAV', pre(nav(cur), px))
     text = put(text, 'TABS', pre(tabs(cur), px))
     text = put(text, 'FT', pre(FOOT, px))
