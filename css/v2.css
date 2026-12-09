@@ -77,6 +77,8 @@
 .srch-i .t{ font-weight:600; font-size:1rem; line-height:1.5; }
 .srch-i .t small{ display:block; font-size:.8rem; font-weight:500; color:var(--tx3); }
 .srch-i .s{ font-size:.86rem; color:var(--tx2); line-height:1.7; }
+.srch-ask{ --c:#7C5CF0; margin-top:4px; background:color-mix(in srgb,#8B5CF6 10%,transparent); }
+.srch-ask .k{ background:linear-gradient(120deg,#8B5CF6,#3B82F6) !important; color:#fff !important; }
 .srch-i mark{ background:color-mix(in srgb,var(--c) 26%,transparent); color:inherit; border-radius:4px; padding:0 2px; }
 html.srch-open{ overflow:hidden; }
 @media (prefers-reduced-motion:reduce){ .srch-bg,.srch-pn{ transition:none; } }

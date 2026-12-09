@@ -1,0 +1,17 @@
+/* الخطوط القديمة (تجوال/القاهرة/نوتو كوفي) تُعرض بخط المنصة الجديد */
+@import url("fonts.css");
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-600.woff2) format("woff2"); font-weight:600; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:800 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-600.woff2) format("woff2"); font-weight:600; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:800 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-600.woff2) format("woff2"); font-weight:600; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:800 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }

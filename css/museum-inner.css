@@ -130,3 +130,33 @@ body > .wrap > header{ display:flex !important; align-items:flex-start !importan
 #blank-group .center-hint{ fill:#fff !important; }
 .chart-wrap{ filter:drop-shadow(0 24px 40px rgba(0,0,0,.18)); }
 .legend span, .legend div{ color:var(--v-ink) !important; }
+
+/* ===== لوحات اللعب بالهوية الجديدة ===== */
+/* بنك الكويت */
+.bk-center{ background:radial-gradient(circle at 75% 15%,rgba(255,94,126,.38),transparent 55%), radial-gradient(circle at 20% 90%,rgba(59,130,246,.35),transparent 55%), linear-gradient(160deg,#1A1C28,#0B0C12) !important; color:#F5F5F7 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+.bk-center h1,.bk-center h2,.bk-center b{ color:#fff !important; -webkit-text-fill-color:#fff !important; background:none !important; }
+.bk-roll{ background:#fff !important; color:#1D1D1F !important; -webkit-text-fill-color:#1D1D1F !important; box-shadow:0 10px 26px -10px rgba(255,255,255,.55) !important; }
+.bk-tile{ background:#FFFFFF !important; color:#1D1D1F !important; box-shadow:0 0 0 1px rgba(0,0,0,.06), 0 4px 10px -6px rgba(0,0,0,.25) !important; }
+.bk-tile .prc{ color:#6E6E73 !important; }
+.bk-tile.spc{ background:linear-gradient(160deg,#FFF6E6,#FFE7C7) !important; }
+.bk-tile.corner{ background:linear-gradient(150deg,#FFB547,#FF5E7E) !important; color:#fff !important; }
+.bk-tile.owned{ background:color-mix(in srgb,var(--oc) 18%,#FFFFFF) !important; box-shadow:0 0 0 calc(var(--u)*.45) var(--oc) !important; }
+.bk-tile.hot{ box-shadow:0 0 0 calc(var(--u)*.5) #FF5E7E, 0 calc(var(--u)*2) calc(var(--u)*4) -6px rgba(255,94,126,.8) !important; }
+.bk-tok.on{ box-shadow:0 0 0 calc(var(--u)*.45) #fff, 0 0 0 calc(var(--u)*1) #FF5E7E, 0 calc(var(--u)*1) calc(var(--u)*2.4) rgba(255,94,126,.8) !important; }
+html[data-theme="dark"] .bk-tile{ background:#1C1F2B !important; color:#F5F5F7 !important; box-shadow:0 0 0 1px rgba(255,255,255,.08) !important; }
+html[data-theme="dark"] .bk-tile .prc{ color:#A1A1AA !important; }
+html[data-theme="dark"] .bk-tile.spc{ background:linear-gradient(160deg,#2A2433,#231F2C) !important; }
+html[data-theme="dark"] .bk-tile.corner{ color:#fff !important; }
+html[data-theme="dark"] .bk-tile.owned{ background:color-mix(in srgb,var(--oc) 30%,#1C1F2B) !important; }
+.bk-toast{ background:rgba(22,24,32,.72) !important; color:#fff !important; -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%); box-shadow:inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1px rgba(255,255,255,.15), 0 20px 40px -16px rgba(0,0,0,.6) !important; font-family:var(--f) !important; }
+.bk-team{ border:0 !important; background:var(--v-card) !important; box-shadow:var(--v-sh), 0 0 0 1px var(--v-ln) !important; border-radius:20px !important; }
+.bk-team.on{ box-shadow:0 0 0 3px var(--tc), 0 18px 34px -18px var(--tc) !important; }
+/* الدامة وإكس أو */
+html .board, html .xoboard, html[data-theme="dark"] .board, html[data-theme="dark"] .xoboard{ background:linear-gradient(150deg,#262838,#12131A) !important; box-shadow:0 26px 50px -26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.14) !important; filter:none !important; }
+.game, .app{ --cell:#FFFFFF; }
+html[data-theme="dark"] .game, html[data-theme="dark"] .app{ --cell:#1E2130; }
+.cell .mk.x{ stroke:#E8436D !important; } .cell .mk.o{ stroke:#0E9F8A !important; }
+.cell.pick{ background:color-mix(in srgb,#0E9F8A 14%,var(--cell)) !important; box-shadow:inset 0 0 0 3px rgba(14,159,138,.55) !important; }
+.cell.last:not(.win), .sq.last{ background:color-mix(in srgb,#FFB547 26%,var(--cell)) !important; }
+.cell.win{ background:color-mix(in srgb,#FF5E7E 18%,var(--cell)) !important; box-shadow:inset 0 0 0 4px #FF5E7E !important; }
+.sq.sel{ background:color-mix(in srgb,#0E9F8A 22%,var(--cell)) !important; }

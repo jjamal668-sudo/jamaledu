@@ -1,0 +1,16 @@
+{
+  "name": "منصة جمال التعليمية",
+  "short_name": "منصة جمال",
+  "description": "عروض تفاعلية واختبارات ومهارات وألعاب في مكان واحد",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07080C",
+  "theme_color": "#07080C",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -24,7 +24,7 @@
     (window.UNITS||[]).forEach(function(u){ u.lessons.forEach(function(l){ L[l.url]={k:'درس',sub:u.name+' · '+l.tag,t:l.title}; E.push({u:l.url,k:'درس',c:'#E8436D',t:l.title,sub:u.name+' · '+l.tag,body:l.desc,boost:6}); }); });
     (window.SKILLS||[]).forEach(function(s){ E.push({u:s.u,k:'مهارة',c:'#0E9F8A',t:s.t,sub:'المهارات',body:s.d,boost:6}); });
     (window.GAMES||[]).forEach(function(g){ E.push({u:g.u,k:'لعبة',c:'#F97316',t:g.t,sub:'الألعاب',body:g.d,boost:6}); });
-    (window.JM_INDEX||[]).forEach(function(d){ var l=L[d.u]||{}; E.push({u:d.u,k:'داخل درس',c:'#7C5CF0',t:d.s,sub:l.t||'',body:d.t,boost:0}); });
+    (window.JM_INDEX||[]).forEach(function(d){ var l=L[d.u]||{}; E.push({u:d.u,k:d.k||'داخل درس',c:d.k?'#0E9F8A':'#7C5CF0',t:d.k?'':d.s,sub:d.k?d.s:(l.t||''),body:d.t,boost:0,sk:!!d.k}); });
     E.forEach(function(e){ e.nt=norm(e.t); e.nb=norm(e.body); e.ns=norm(e.sub); });
     QUICK=[{u:'lessons.html',t:'الدروس',k:'قسم',c:'#E8436D'},{u:'quiz.html',t:'اختبر نفسك',k:'قسم',c:'#3B82F6'},{u:'skills.html',t:'المهارات',k:'قسم',c:'#0E9F8A'},{u:'games.html',t:'الألعاب',k:'قسم',c:'#F97316'}];
   }
@@ -46,9 +46,10 @@
   function item(e,html){ return '<a class="srch-i" role="option" href="'+BASE+e.u+'" style="--c:'+e.c+'"><span class="k">'+esc(e.k)+'</span><span class="t">'+esc(e.t)+(e.sub?'<small>'+esc(e.sub)+'</small>':'')+'</span>'+(html?'<span class="s">'+html+'</span>':'')+'</a>'; }
   function render(){
     var raw=q.value, res=search(raw); act=-1;
-    if(res===null){ box.innerHTML='<div class="srch-h">انتقل إلى</div>'+QUICK.map(function(e){ return item(e,''); }).join(''); return; }
-    if(!res.length){ box.innerHTML='<div class="srch-e">لا توجد نتائج لـ «'+esc(raw.trim())+'». جرّب كلمة أخرى من الدرس.</div>'; return; }
-    box.innerHTML=res.map(function(o){ return item(o.e,o.e.k==='داخل درس'?snip(o):''); }).join('');
+    var ASK='<a class="srch-i srch-ask" role="option" href="'+BASE+'ask.html'+(raw.trim()?'#q='+encodeURIComponent(raw.trim()):'')+'"><span class="k">مساعد</span><span class="t">'+(raw.trim()?'اسأل الكتاب: «'+esc(raw.trim())+'»':'اسأل الكتاب')+'<small>جواب من كتابك مع رقم الصفحة والدرس</small></span></a>';
+    if(res===null){ box.innerHTML='<div class="srch-h">انتقل إلى</div>'+QUICK.map(function(e){ return item(e,''); }).join('')+ASK; return; }
+    if(!res.length){ box.innerHTML='<div class="srch-e">ما وجدنا «'+esc(raw.trim())+'» في العناوين. اسأل الكتاب مباشرة:</div>'+ASK; return; }
+    box.innerHTML=res.map(function(o){ var e=o.e; if(e.sk){ e=Object.assign({},e,{t:e.sub,sub:'المهارات'}); } return item(e,(o.e.k==='داخل درس'||o.e.sk)?snip(o):''); }).join('')+ASK;
   }
   function mark(){ var a=box.querySelectorAll('.srch-i'); [].forEach.call(a,function(x,i){ x.classList.toggle('on',i===act); }); if(a[act]){ a[act].scrollIntoView({block:'nearest'}); } }
   function open(){ ov.hidden=false; document.documentElement.classList.add('srch-open'); requestAnimationFrame(function(){ ov.classList.add('in'); }); q.value=''; load(render); setTimeout(function(){ q.focus(); },60); }

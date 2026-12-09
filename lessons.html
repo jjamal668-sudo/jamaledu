@@ -7,6 +7,11 @@
 <meta name="description" content="العروض التفاعلية لكل وحدات المنهج في منصة جمال التعليمية.">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!--HEAD--><meta name="theme-color" content="#07080C">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة جمال">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,7 +19,13 @@
 <script src="js/search.js" defer></script><!--/HEAD-->
 <link rel="stylesheet" href="css/page.css">
 <style>
-.shelf{ margin-top:40px; }
+.shelf{ margin-top:34px; }
+.offl{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:22px; }
+.offb{ display:inline-flex; align-items:center; gap:9px; min-height:46px; padding:10px 18px; border-radius:99px; border:0; cursor:pointer; font-weight:600; font-size:.95rem; color:var(--tx); background:var(--lg-on); box-shadow:inset 0 1px 0 var(--lg-hi), inset 0 0 0 1px var(--ln); position:relative; overflow:hidden; isolation:isolate; }
+.offb::before{ content:""; position:absolute; inset:0; z-index:-1; width:var(--p,0%); background:linear-gradient(110deg,color-mix(in srgb,#FFB547 35%,transparent),color-mix(in srgb,#FF5E7E 35%,transparent)); transition:width .3s; }
+.offb svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.offb.ok{ background:color-mix(in srgb,#16A34A 16%,transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb,#16A34A 45%,transparent); }
+.offl small{ color:var(--tx3); font-size:.85rem; }
 .books{ display:flex; justify-content:center; align-items:flex-end; gap:clamp(10px,1.6vw,18px); height:clamp(300px,34vw,400px); padding:0 4px; }
 .book{ --c:#F5A524; position:relative; flex:1 1 0; max-width:150px; min-width:84px; border:0; cursor:pointer; color:#fff; text-align:center;
   border-radius:10px 10px 6px 6px; background:linear-gradient(90deg,rgba(0,0,0,.26),transparent 18%,transparent 82%,rgba(0,0,0,.26)),var(--c);
@@ -57,6 +68,7 @@
   <span class="kick">العروض التفاعلية</span>
   <h1>الدروس</h1>
   <p>اختر كتاب الوحدة من الرف، وافتح أي درس لتبدأ العرض التفاعلي.</p>
+  <div class="offl"><button type="button" class="offb" id="offb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span id="offt">احفظ العروض للعمل بدون إنترنت</span></button><small id="offs">تُحفظ على هذا الجهاز فقط، وتعمل في الفصل حتى لو انقطع النت.</small></div>
   <div class="shelf"><div class="books" id="books" role="tablist" aria-label="الوحدات"></div><div class="plank"></div></div>
 </div></section>
 
@@ -71,6 +83,7 @@
 
 <script src="js/v2.js"></script>
 <script src="js/units.js"></script>
+<script>window.SKILLS_URLS=["skills.html","skills/rulers_tree.html","skills/winds_map.html","skills/surface_map.html","skills/kuwait_map.html","skills/kuwait_map_grid.html","skills/borders_map.html","skills/archaeo_map.html","skills/migration_skill.html","skills/timeline_order.html","skills/pie_population.html","skills/pie_bubiyan.html","skills/landforms_3d.html"];</script>
 <script>
 (function(){
   var C=['#E8961A','#E8436D','#12A08A','#3B82F6','#8B5CF6'];
@@ -99,6 +112,23 @@
     if(user){ var y=document.getElementById('index').getBoundingClientRect().top; if(y>window.innerHeight*.75){ window.scrollBy({top:y-90,behavior:'smooth'}); } }
   }
   var s=0; try{ s=+localStorage.getItem('v2unit')||0; }catch(e){} if(!U[s]){ s=0; } pick(s,false);
+  /* حفظ العروض للعمل بدون إنترنت */
+  (function(){
+    var b=document.getElementById('offb'), tt=document.getElementById('offt'), sm=document.getElementById('offs');
+    if(!('serviceWorker' in navigator) || !('caches' in window)){ b.parentNode.hidden=true; return; }
+    var L1=["lessons/lesson1/assets/img/kuwait-map.jpg","lessons/lesson1/assets/img/mubarak.jpg","lessons/lesson1/css/presenter.css","lessons/lesson1/css/show.css","lessons/lesson1/css/stage.css","lessons/lesson1/js/comic.js","lessons/lesson1/js/deck.js","lessons/lesson1/js/engine.js","lessons/lesson1/js/lesson.js","lessons/lesson1/js/particles.js","lessons/lesson1/js/show.js"];
+    function urls(){ var a=['index.html','lessons.html','skills.html','quiz.html','offline.html']; (window.UNITS||[]).forEach(function(u){ u.lessons.forEach(function(l){ a.push(l.url); if(l.url==='lessons/lesson1.html'){ a.push('lessons/lesson1/index.html'); } }); });
+      ['solutions/u1u2.html','solutions/u3u4.html','solutions/u5.html'].forEach(function(s){ a.push(s); }); (window.SKILLS_URLS||[]).forEach(function(s){ a.push(s); }); return a.concat(L1); }
+    function done(){ b.classList.add('ok'); b.style.removeProperty('--p'); tt.textContent='العروض محفوظة على هذا الجهاز'; sm.textContent='تعمل الآن بدون إنترنت. اضغط مرة أخرى لتحديثها.'; }
+    try{ if(localStorage.getItem('jmOffline')){ done(); } }catch(e){}
+    navigator.serviceWorker.addEventListener('message',function(e){ var d=e.data||{};
+      if(d.type==='cache-progress'){ var p=Math.round(d.done/d.total*100); b.style.setProperty('--p',p+'%'); tt.textContent='جارٍ الحفظ… '+String(p).replace(/\d/g,function(x){ return '٠١٢٣٤٥٦٧٨٩'[x]; })+'٪'; }
+      if(d.type==='cache-done'){ b.disabled=false; try{ localStorage.setItem('jmOffline','1'); }catch(er){} done(); } });
+    b.addEventListener('click',function(){ b.disabled=true; b.classList.remove('ok'); tt.textContent='جارٍ التجهيز…';
+      navigator.serviceWorker.register('/sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){ (navigator.serviceWorker.controller||reg.active).postMessage({ type:'cache-all', urls:urls() }); })
+        .catch(function(){ b.disabled=false; tt.textContent='تعذّر الحفظ، جرّب مرة أخرى'; }); });
+  })();
+
 })();
 </script>
 </body>

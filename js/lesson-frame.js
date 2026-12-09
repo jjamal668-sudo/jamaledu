@@ -50,3 +50,4 @@
   ['keydown','keyup'].forEach(function(ev){ ov.addEventListener(ev,function(e){ e.stopPropagation(); if(ev==='keydown'&&e.key==='Escape'){ close(); h.focus(); } }); });
   h.addEventListener('keydown',function(e){ e.stopPropagation(); });
 })();
+if('serviceWorker' in navigator && location.protocol!=='file:'){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }

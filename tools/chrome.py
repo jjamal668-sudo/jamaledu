@@ -6,7 +6,7 @@
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'skills/rulers_tree.html']
+PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html', '404.html', 'skills/rulers_tree.html']
 
 LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر نفسك'),
          ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
@@ -22,6 +22,11 @@ TABS = [('home', 'index.html', 'الرئيسية'), ('lessons', 'lessons.html', 
         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
 
 HEAD = '''<meta name="theme-color" content="#07080C">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة جمال">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,5 +82,5 @@ if __name__ == '__main__':
         f = ROOT / p
         t = f.read_text(encoding='utf-8')
         cur = re.search(r'<body[^>]*data-page="([a-z]+)"', t).group(1)
-        f.write_text(apply(t, cur, '../' * p.count('/')), encoding='utf-8')
+        f.write_text(apply(t, cur, '/' if p == '404.html' else '../' * p.count('/')), encoding='utf-8')
         print('ok', p)

@@ -1,0 +1,54 @@
+/* منصة جمال — عامل الخدمة: يحفظ الصفحات والعروض لتعمل بدون إنترنت */
+var V = 'jm-v1';
+var CORE = [
+  'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
+  'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css',
+  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js',
+  'js/vendor/gsap.min.js', 'js/vendor/ScrollTrigger.min.js',
+  'fonts/plex-ar-400.woff2', 'fonts/plex-ar-500.woff2', 'fonts/plex-ar-600.woff2', 'fonts/plex-ar-700.woff2', 'fonts/plex-la-400.woff2', 'fonts/plex-la-600.woff2',
+  'img/icon-192.png', 'manifest.webmanifest'
+];
+self.addEventListener('install', function(e){
+  e.waitUntil(caches.open(V).then(function(c){ return Promise.all(CORE.map(function(u){ return c.add(u).catch(function(){}); })); }).then(function(){ return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function(e){
+  e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf('jm-')===0 && k!==V; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); }));
+});
+function same(u){ return u.origin === self.location.origin; }
+self.addEventListener('fetch', function(e){
+  var r = e.request; if(r.method !== 'GET'){ return; }
+  var u = new URL(r.url); if(!same(u) || u.pathname.indexOf('/.netlify/') === 0){ return; }
+  var key = u.origin + u.pathname;
+  if(r.mode === 'navigate' || /\.html$|\/$/.test(u.pathname)){
+    /* الصفحات: الشبكة أولًا (لتصل التحديثات)، ثم المحفوظ عند انقطاع النت */
+    e.respondWith(fetch(r).then(function(res){ if(res.ok){ var cp = res.clone(); caches.open(V).then(function(c){ c.put(key, cp); }); } return res; })
+      .catch(function(){ return caches.match(key).then(function(m){ return m || caches.match(u.origin + u.pathname.replace(/\/$/, '/index.html')) .then(function(m2){ return m2 || caches.match('offline.html'); }); }); }));
+    return;
+  }
+  /* الملفات: المحفوظ فورًا، مع تحديثه في الخلفية */
+  e.respondWith(caches.match(key).then(function(m){
+    var net = fetch(r).then(function(res){ if(res.ok){ var cp = res.clone(); caches.open(V).then(function(c){ c.put(key, cp); }); } return res; }).catch(function(){ return m; });
+    return m || net;
+  }));
+});
+/* تحميل قائمة صفحات كاملة (مع ملفاتها المحلية) عند طلب «تشغيل بدون إنترنت» */
+self.addEventListener('message', function(e){
+  var d = e.data || {}; if(d.type !== 'cache-all' || !d.urls){ return; }
+  var src = e.source, done = 0, total = d.urls.length;
+  caches.open(V).then(function(c){
+    function one(url){
+      return fetch(url, { cache:'reload' }).then(function(res){
+        if(!res.ok){ return; }
+        var cp = res.clone(); c.put(new URL(url, self.location).href.split('#')[0].split('?')[0], cp);
+        if(!/\.html$/.test(url)){ return; }
+        return res.text().then(function(h){
+          var base = new URL(url, self.location), subs = [], re = /(?:src|href)="(?!https?:|data:|#|mailto:)([^"#?]+)"/g, m;
+          while((m = re.exec(h))){ var a = new URL(m[1], base); if(same(a) && !/\.html$/.test(a.pathname)){ subs.push(a.href); } }
+          return Promise.all(subs.map(function(s){ return c.match(s).then(function(x){ return x || fetch(s).then(function(r2){ if(r2.ok){ return c.put(s, r2); } }).catch(function(){}); }); }));
+        });
+      }).catch(function(){}).then(function(){ done++; if(src){ src.postMessage({ type:'cache-progress', done:done, total:total }); } });
+    }
+    var i = 0; function next(){ if(i >= d.urls.length){ return Promise.resolve(); } var u = d.urls[i++]; return one(u).then(next); }
+    return Promise.all([next(), next(), next()]);
+  }).then(function(){ if(src){ src.postMessage({ type:'cache-done', total:total }); } });
+});
