@@ -11,5 +11,12 @@
     sync(); setTimeout(function(){ R.classList.remove('theming'); },450);
     try{ window.dispatchEvent(new CustomEvent('jm-theme',{detail:t})); }catch(er){}
   });
+  function toast(m){ var t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=m; document.body.appendChild(t); requestAnimationFrame(function(){ t.classList.add('in'); }); setTimeout(function(){ t.classList.remove('in'); setTimeout(function(){ t.remove(); },300); },2200); }
+  document.addEventListener('click',function(e){
+    var s=e.target.closest && e.target.closest('#shr'); if(!s){ return; }
+    var url='https://jamaledu.netlify.app/', d={ title:'منصة جمال التعليمية', text:'عروض تفاعلية واختبارات ومهارات وألعاب في مكان واحد', url:url };
+    if(navigator.share){ navigator.share(d).catch(function(){}); return; }
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast('تم نسخ رابط المنصة'); },function(){ toast(url); }); } else { toast(url); }
+  });
   if(document.readyState!=='loading'){ sync(); } else { document.addEventListener('DOMContentLoaded',sync); }
 })();

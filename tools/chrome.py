@@ -6,9 +6,9 @@
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'app.html', 'skills/rulers_tree.html']
+PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'skills/rulers_tree.html']
 
-LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'app.html#quiz', 'اختبر نفسك'),
+LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر نفسك'),
          ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
 
 ICONS = {
@@ -18,14 +18,15 @@ ICONS = {
  'skills': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  'games': '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
 }
-TABS = [('home', 'index.html', 'الرئيسية'), ('lessons', 'lessons.html', 'الدروس'), ('quiz', 'app.html#quiz', 'اختبر'),
+TABS = [('home', 'index.html', 'الرئيسية'), ('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر'),
         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
 
 HEAD = '''<meta name="theme-color" content="#07080C">
 <script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/v2.css">'''
+<link rel="stylesheet" href="css/v2.css">
+<script src="js/search.js" defer></script>'''
 
 SUN = '<svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>'
 MOON = '<svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>'
@@ -46,7 +47,7 @@ def tabs(cur):
 
 
 FOOT = ('<footer class="ft"><div class="ft-in"><span>© ٢٠٢٦ أ. جمال بدر جمال — منصة جمال التعليمية</span>'
-        '<span><a href="app.html#contact">اقتراح أو شكوى</a> · <a href="mailto:jamaledu.kw@gmail.com">jamaledu.kw@gmail.com</a></span></div></footer>')
+        '<span class="ft-l"><button type="button" class="shr" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة المنصة</button><a href="contact.html">اقتراح أو شكوى</a><a href="mailto:jamaledu.kw@gmail.com">jamaledu.kw@gmail.com</a></span></div></footer>')
 
 
 def put(t, tag, html):

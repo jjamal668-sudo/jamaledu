@@ -1,5 +1,21 @@
 /* ===== الهوية الجديدة — طبقة موحّدة لصفحات الألعاب والمهارات من الداخل ===== */
 @import url("fonts.css");
+/* الخطوط القديمة تُعرض بخط المنصة الجديد (للعناصر واللوحات المرسومة) */
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-600.woff2) format("woff2"); font-weight:600; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Tajawal"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:800 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-600.woff2) format("woff2"); font-weight:600; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Cairo"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:800 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-400.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-500.woff2) format("woff2"); font-weight:500; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-600.woff2) format("woff2"); font-weight:600; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:700; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
+@font-face{ font-family:"Noto Kufi Arabic"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:800 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F; }
 :root{
   --f:"Plex Ar","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
   --acc:#E8436D; --acc2:#F59E0B; --accg:linear-gradient(110deg,#F472B6,#FB923C);
@@ -79,3 +95,38 @@ html[data-theme="dark"] .info-card .placeholder{ background:transparent !importa
 .app > header.top h1, .page > header h1, .wrap > header h1, .app > header.top p, .page > header p, .wrap > header p{ white-space:normal !important; overflow-wrap:anywhere; min-width:0; max-width:100%; }
 .app > header.top > div, .page > header > div, .wrap > header > div{ min-width:0; }
 @media (max-width:640px){ .page > header, .wrap > header{ padding-inline:14px !important; } }
+/* قوائم كانت بيضاء في الوضع الليلي */
+.wc, .nb button, .opts button:not(.good):not(.bad), .infocard{ background:var(--v-card) !important; color:var(--v-ink) !important; border-color:var(--v-ln) !important; box-shadow:0 0 0 1px var(--v-ln) !important; }
+.wc.on, .nb button.on, .nb button.ok{ border-color:var(--c, var(--acc)) !important; box-shadow:0 0 0 2px var(--c, var(--acc)) !important; }
+.wc small, .nb button small, .infocard p, .infocard small{ color:var(--v-mut) !important; }
+.opts button.good{ background:#DCFCE7 !important; border-color:#16A34A !important; color:#14532D !important; }
+.opts button.bad{ background:#FEE2E2 !important; border-color:#DC2626 !important; color:#7F1D1D !important; }
+
+/* ===== صفحات التمارين (الترتيب الزمني، الدوائر البيانية، خط سير الهجرة) ===== */
+body > .wrap > header, body > .wrap > .question-banner{ width:calc(100% - 44px) !important; max-width:1000px !important; margin-inline:auto !important; }
+body > .wrap > header{ display:flex !important; align-items:flex-start !important; justify-content:space-between !important; gap:14px !important; padding-top:26px !important; }
+@media (max-width:640px){ body > .wrap > header, body > .wrap > .question-banner{ width:calc(100% - 28px) !important; } body > .wrap > header{ padding-inline:0 !important; } }
+.question-banner{ display:flex !important; gap:12px !important; align-items:flex-start !important; padding:16px 18px !important; font-size:1rem !important; line-height:1.9 !important; border-inline-start:0 !important; box-shadow:inset 0 0 0 1px var(--v-ln) !important; background:var(--v-card) !important; position:relative; }
+.question-banner::before{ content:""; flex:none; width:4px; align-self:stretch; border-radius:4px; background:var(--accg); }
+.question-banner .qicon{ display:none !important; }
+.question-banner p{ color:var(--v-ink) !important; margin:0 !important; }
+.question-banner b{ color:var(--acc) !important; }
+.mu-backlink{ flex:none; display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:6px 16px; border-radius:99px; text-decoration:none; font-weight:600; font-size:.92rem; color:var(--v-ink) !important; border:1px solid var(--v-ln); background:transparent; }
+.mu-backlink:hover{ background:var(--v-ln); }
+/* بطاقات الترتيب الزمني */
+.cards-grid{ gap:18px !important; }
+.ecard{ border:0 !important; border-radius:22px !important; background:var(--v-card) !important; box-shadow:var(--v-sh), 0 0 0 1px var(--v-ln) !important; padding:22px 16px !important; min-height:140px; transition:transform .3s, box-shadow .3s !important; }
+.ecard:hover:not(.done){ transform:translateY(-4px) !important; box-shadow:var(--v-sh), 0 0 0 2px var(--acc) !important; }
+.ecard .ename{ font-size:1.08rem !important; font-weight:700 !important; color:var(--v-ink) !important; }
+.ecard .edate{ color:var(--v-mut) !important; }
+.ecard.numbered{ box-shadow:var(--v-sh), 0 0 0 2px var(--acc) !important; }
+.ecard .badge{ background:var(--accg) !important; color:#fff !important; border:0 !important; }
+.ecard.correct{ background:color-mix(in srgb,#16A34A 12%,var(--v-card)) !important; box-shadow:0 0 0 2px #16A34A !important; }
+.ecard.wrong{ background:color-mix(in srgb,#DC2626 12%,var(--v-card)) !important; box-shadow:0 0 0 2px #DC2626 !important; }
+.progress-hint{ color:var(--v-mut) !important; font-weight:600; }
+.result-banner{ border-radius:20px !important; }
+/* الدائرة البيانية قبل الكشف: تدرّج بدل اللون الداكن */
+#blank-group circle{ fill:url(#muPie) !important; stroke:var(--acc) !important; }
+#blank-group .center-hint{ fill:#fff !important; }
+.chart-wrap{ filter:drop-shadow(0 24px 40px rgba(0,0,0,.18)); }
+.legend span, .legend div{ color:var(--v-ink) !important; }

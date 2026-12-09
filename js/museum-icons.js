@@ -53,3 +53,11 @@ document.documentElement.classList.add(/\/skills\//.test(location.pathname)?"mu-
 /* نقل زر العودة إلى داخل لوحة الرأس */
 (function(){ function mv(){ var r=document.querySelector('.app > .backrow'), h=document.querySelector('.app > header.top'); if(!r||!h||r.classList.contains('hidden')){ return; } var a=r.querySelector('a'); if(!a){ return; } a.classList.add('help','mu-back'); h.appendChild(a); r.style.display='none'; }
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',mv); } else { mv(); } })();
+
+(function(){
+  var sk=/\/skills\//.test(location.pathname), dest=sk?'../skills.html':'../games.html', lbl=sk?'→ المهارات':'→ الألعاب';
+  document.querySelectorAll('header a[href$="index.html"], .backrow a[href$="index.html"]').forEach(function(a){ a.setAttribute('href',dest); a.textContent=lbl; });
+  var h=document.querySelector('body > .wrap > header, body > .page > header');
+  if(h && !h.querySelector('a[href]')){ var a=document.createElement('a'); a.className='mu-backlink'; a.href=dest; a.textContent=lbl; h.appendChild(a); }
+  var bg=document.querySelector('#blank-group'); if(bg){ var svg=bg.ownerSVGElement; if(svg && !svg.querySelector('#muPie')){ var ns='http://www.w3.org/2000/svg', d=svg.querySelector('defs')||svg.insertBefore(document.createElementNS(ns,'defs'),svg.firstChild), g=document.createElementNS(ns,'linearGradient'); g.id='muPie'; g.setAttribute('x1','0'); g.setAttribute('y1','0'); g.setAttribute('x2','1'); g.setAttribute('y2','1'); [['0','#2DD4BF'],['1','#3B82F6']].forEach(function(s){ var st=document.createElementNS(ns,'stop'); st.setAttribute('offset',s[0]); st.setAttribute('stop-color',s[1]); g.appendChild(st); }); d.appendChild(g); } }
+})();
