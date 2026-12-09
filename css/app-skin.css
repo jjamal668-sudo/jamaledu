@@ -19,7 +19,7 @@ html body *:not(svg):not(svg *){ font-family:var(--f) !important; letter-spacing
 
 /* الإطار القديم مخفي؛ الإطار الجديد مكانه */
 header.site,.jm-topbar,#muTabs,footer.site,.back-btn,#view-home,#view-presentations,#view-skills,#view-games{ display:none !important; }
-body > main{ padding-top:calc(58px + env(safe-area-inset-top,0px)) !important; }
+body > main{ padding-top:calc(78px + env(safe-area-inset-top,0px)) !important; }
 
 /* رأس الصفحة: نص كبير بلا شريط ملوّن */
 .pband{ background:none !important; color:var(--ink) !important; padding-top:56px !important; padding-bottom:22px !important; margin-bottom:8px !important; }

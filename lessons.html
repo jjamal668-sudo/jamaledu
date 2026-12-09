@@ -34,7 +34,12 @@
 .ihead{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; padding-bottom:22px; }
 .ihead .k{ font-weight:700; color:var(--uc); }
 .ihead h2{ font-size:clamp(1.7rem,4vw,2.8rem); font-weight:700; line-height:1.3; width:100%; text-wrap:balance; }
+.ihead .k{ order:-2; }
 .ihead .cnt{ color:var(--tx3); font-size:.95rem; }
+.solb{ display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:8px 18px; border-radius:99px; font-weight:600; font-size:.95rem; color:var(--tx); background:color-mix(in srgb,var(--uc) 14%,transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--uc) 40%,transparent); }
+.solb::before{ content:""; width:16px; height:16px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat; }
+.ihead h2{ order:-1; }
+.row.sol{ background:color-mix(in srgb,var(--uc) 8%,transparent); border-radius:18px; border-bottom:0; margin-top:14px; }
 @media (max-width:700px){
   .books{ justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; height:300px; padding-top:30px; margin-inline:calc(var(--side) * -1); padding-inline:var(--side); }
   .books::-webkit-scrollbar{ display:none; }
@@ -69,6 +74,7 @@
 (function(){
   var C=['#E8961A','#E8436D','#12A08A','#3B82F6','#8B5CF6'];
   var AR=function(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var SOLS={1:'solutions/u1u2.html',2:'solutions/u1u2.html',3:'solutions/u3u4.html',4:'solutions/u3u4.html',5:'solutions/u5.html'};
   var U=window.UNITS||[], books=document.getElementById('books'), list=document.getElementById('list'), ih=document.getElementById('ihead');
   var arrow='<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   function lw(n){ return n===1?'درس واحد':n===2?'درسان':(n<=10?AR(n)+' دروس':AR(n)+' درسًا'); }
@@ -84,8 +90,9 @@
     document.documentElement.style.setProperty('--uc',C[i%5]);
     [].forEach.call(books.children,function(b,j){ b.classList.toggle('on',j===i); b.setAttribute('aria-selected',j===i); });
     books.classList.add('has-on');
-    ih.innerHTML='<span class="k">'+esc(u.name)+'</span><span class="cnt">'+lw(u.lessons.length)+'</span><h2>'+esc(u.title)+'</h2>';
+    ih.innerHTML='<span class="k">'+esc(u.name)+'</span><span class="cnt">'+lw(u.lessons.length)+'</span><h2>'+esc(u.title)+'</h2>'+(SOLS[u.id]?'<a class="solb" href="'+SOLS[u.id]+'#unit='+u.id+'">حلول الوحدة</a>':'');
     list.innerHTML=''; u.lessons.forEach(function(l){ var a=document.createElement('a'); a.className='row fade'; a.href=l.url; a.innerHTML='<span class="tg">'+esc(l.tag)+'</span><span class="tt">'+esc(l.title)+'<span class="ds">'+esc(l.desc)+'</span></span><span class="ar" aria-hidden="true">'+arrow+'</span>'; list.appendChild(a); });
+    if(SOLS[u.id]){ var sa=document.createElement('a'); sa.className='row sol fade'; sa.href=SOLS[u.id]+'#unit='+u.id; sa.innerHTML='<span class="tg">حلول الكتاب</span><span class="tt">حلول الممارسات وتقويم الوحدة<span class="ds">كل سؤال وحله كما ورد في الكتاب — اضغط لإظهار كل حل أمام الطلاب</span></span><span class="ar" aria-hidden="true">'+arrow+'</span>'; list.appendChild(sa); }
     try{ localStorage.setItem('v2unit',i); }catch(e){}
     if(user && window.innerWidth<=700){ books.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }
     if(user){ var y=document.getElementById('index').getBoundingClientRect().top; if(y>window.innerHeight*.75){ window.scrollBy({top:y-90,behavior:'smooth'}); } }

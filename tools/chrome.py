@@ -6,7 +6,7 @@
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'app.html']
+PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'app.html', 'skills/rulers_tree.html']
 
 LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'app.html#quiz', 'اختبر نفسك'),
          ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
@@ -56,11 +56,18 @@ def put(t, tag, html):
     return pat.sub(lambda m: '<!--%s-->%s<!--/%s-->' % (tag, html, tag), t)
 
 
-def apply(text, cur):
-    text = put(text, 'HEAD', HEAD)
-    text = put(text, 'NAV', nav(cur))
-    text = put(text, 'TABS', tabs(cur))
-    text = put(text, 'FT', FOOT)
+def pre(html, px):
+    if not px:
+        return html
+    html = re.sub(r'(href|src)="(?!https?:|mailto:|#|data:)([^"]+)"', lambda m: '%s="%s%s"' % (m.group(1), px, m.group(2)), html)
+    return html
+
+
+def apply(text, cur, px=''):
+    text = put(text, 'HEAD', pre(HEAD, px))
+    text = put(text, 'NAV', pre(nav(cur), px))
+    text = put(text, 'TABS', pre(tabs(cur), px))
+    text = put(text, 'FT', pre(FOOT, px))
     return text
 
 
@@ -69,5 +76,5 @@ if __name__ == '__main__':
         f = ROOT / p
         t = f.read_text(encoding='utf-8')
         cur = re.search(r'<body[^>]*data-page="([a-z]+)"', t).group(1)
-        f.write_text(apply(t, cur), encoding='utf-8')
+        f.write_text(apply(t, cur, '../' * p.count('/')), encoding='utf-8')
         print('ok', p)
