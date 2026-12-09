@@ -696,13 +696,13 @@ function mini(o){
   var cs=o.cs||40, W=o.cols*cs, H=o.rows*cs, s='', r, c, k, id='m'+Math.floor(Math.random()*1e6);
   function cx(c){ return c*cs+cs/2; } function cy(r){ return r*cs+cs/2; }
   s+='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||'مخطط توضيحي')+'">';
-  s+='<defs>'+['#2E7D6B','#B3552F','#1B2430'].map(function(col,i){ return '<marker id="'+id+i+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+col+'"/></marker>'; }).join('')+
+  s+='<defs>'+['#0E9F8A','#E8436D','#1D1D1F'].map(function(col,i){ return '<marker id="'+id+i+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+col+'"/></marker>'; }).join('')+
      '<radialGradient id="'+id+'h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F7E391"/><stop offset=".6" stop-color="#C9A227"/><stop offset="1" stop-color="#8F7410"/></radialGradient>'+
-     '<radialGradient id="'+id+'b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#56688A"/><stop offset=".62" stop-color="#1B2430"/><stop offset="1" stop-color="#070B11"/></radialGradient></defs>';
-  s+='<rect width="'+W+'" height="'+H+'" rx="10" fill="#FBF4E2"/>';
-  for(r=0;r<o.rows;r++){ for(c=0;c<o.cols;c++){ s+='<rect x="'+(c*cs)+'" y="'+(r*cs)+'" width="'+cs+'" height="'+cs+'" fill="none" stroke="rgba(26,19,14,.7)" stroke-width="1.3"/>'; } }
-  (o.dots||[]).forEach(function(d){ s+='<circle cx="'+cx(d[1])+'" cy="'+cy(d[0])+'" r="'+(cs*.12)+'" fill="#2E7D6B"/>'; });
-  (o.crosses||[]).forEach(function(d){ var x=cx(d[1]), y=cy(d[0]), q=cs*.17; s+='<path d="M'+(x-q)+' '+(y-q)+'L'+(x+q)+' '+(y+q)+'M'+(x+q)+' '+(y-q)+'L'+(x-q)+' '+(y+q)+'" stroke="#B3552F" stroke-width="'+(cs*.07)+'" stroke-linecap="round"/>'; });
+     '<radialGradient id="'+id+'b" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#56688A"/><stop offset=".62" stop-color="#1D1D1F"/><stop offset="1" stop-color="#070B11"/></radialGradient></defs>';
+  s+='<rect width="'+W+'" height="'+H+'" rx="10" fill="#FFFFFF"/>';
+  for(r=0;r<o.rows;r++){ for(c=0;c<o.cols;c++){ s+='<rect x="'+(c*cs)+'" y="'+(r*cs)+'" width="'+cs+'" height="'+cs+'" fill="none" stroke="rgba(29,29,31,.22)" stroke-width="1.3"/>'; } }
+  (o.dots||[]).forEach(function(d){ s+='<circle cx="'+cx(d[1])+'" cy="'+cy(d[0])+'" r="'+(cs*.12)+'" fill="#0E9F8A"/>'; });
+  (o.crosses||[]).forEach(function(d){ var x=cx(d[1]), y=cy(d[0]), q=cs*.17; s+='<path d="M'+(x-q)+' '+(y-q)+'L'+(x+q)+' '+(y+q)+'M'+(x+q)+' '+(y-q)+'L'+(x-q)+' '+(y+q)+'" stroke="#E8436D" stroke-width="'+(cs*.07)+'" stroke-linecap="round"/>'; });
   (o.pieces||[]).forEach(function(p){
     var side=p[2].charAt(0), king=p[2].length>1, ghost=p[3];
     var X=cx(p[1]), Y=cy(p[0]), R=cs*.38, ring=(side==='h'?'#17120D':'#F0A81C'), dc=(side==='h'?'#17120D':'#F0A81C'); s+='<g opacity="'+(ghost?.38:1)+'"'+(ghost?' stroke-dasharray="3 3"':'')+'><circle cx="'+X+'" cy="'+Y+'" r="'+R+'" fill="'+ring+'"/><ellipse cx="'+X+'" cy="'+(Y-R*.07)+'" rx="'+(R*.86)+'" ry="'+(R*.86)+'" fill="url(#'+id+(side==='h'?'h':'b')+')"/>'+(king?'':'<circle cx="'+X+'" cy="'+(Y-R*.3)+'" r="'+(R*.17)+'" fill="'+dc+'"/>');
@@ -711,8 +711,8 @@ function mini(o){
   });
   (o.arrows||[]).forEach(function(a){
     var x1=cx(a[1]), y1=cy(a[0]), x2=cx(a[3]), y2=cy(a[2]), col=a[4]||0, dx=x2-x1, dy=y2-y1, L=Math.sqrt(dx*dx+dy*dy)||1, sh=cs*.34;
-    s+='<line x1="'+(x1+dx/L*sh)+'" y1="'+(y1+dy/L*sh)+'" x2="'+(x2-dx/L*sh*.8)+'" y2="'+(y2-dy/L*sh*.8)+'" stroke="'+['#2E7D6B','#B3552F','#1B2430'][col]+'" stroke-width="'+(cs*.09)+'" stroke-linecap="round" marker-end="url(#'+id+col+')"'+(a[5]?' stroke-dasharray="5 4"':'')+'/>';
-    if(a[6]){ s+='<text x="'+((x1+x2)/2+8)+'" y="'+((y1+y2)/2-6)+'" font-size="'+(cs*.34)+'" font-weight="900" fill="#1B2430" font-family="Tajawal,Arial">'+a[6]+'</text>'; }
+    s+='<line x1="'+(x1+dx/L*sh)+'" y1="'+(y1+dy/L*sh)+'" x2="'+(x2-dx/L*sh*.8)+'" y2="'+(y2-dy/L*sh*.8)+'" stroke="'+['#0E9F8A','#E8436D','#1D1D1F'][col]+'" stroke-width="'+(cs*.09)+'" stroke-linecap="round" marker-end="url(#'+id+col+')"'+(a[5]?' stroke-dasharray="5 4"':'')+'/>';
+    if(a[6]){ s+='<text x="'+((x1+x2)/2+8)+'" y="'+((y1+y2)/2-6)+'" font-size="'+(cs*.34)+'" font-weight="900" fill="#1D1D1F" font-family="Tajawal,Arial">'+a[6]+'</text>'; }
   });
   return s+'</svg>';
 }
@@ -729,12 +729,12 @@ var RULES=[
  {t:'الملك', art:function(){ return '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">'+mini({rows:5,cols:5,cs:36,pieces:[[2,2,'hk']],dots:[[0,2],[1,2],[3,2],[4,2],[2,0],[2,1],[2,3],[2,4]],label:'حركة الملك'})+mini({rows:2,cols:6,cs:36,pieces:[[0,0,'hk'],[0,2,'b'],[0,3,'h',true],[0,4,'h',true],[0,5,'h',true]],arrows:[[0,0,0,3,1]],label:'أكل الملك من بعيد'})+'</div>'; },
   p:'إذا وصلت حطبتك إلى <b>آخر صف عند الخصم</b> صارت ملكًا ويظهر عليها تاج. يمشي الملك أي عدد من المربعات الفارغة في الاتجاهات الأربعة، ويأكل من بعيد: يقفز فوق حطبة واحدة ويهبط في أي مربع فارغ خلفها.'},
  {t:'قاعدة التحدّي', art:function(){ return '<div style="display:flex;flex-direction:column;gap:9px;width:100%;max-width:360px">'+
-     '<div style="background:#1B2430;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:900;font-family:Tajawal,Arial">سؤال من دروسك</div>'+
-     '<div style="display:flex;gap:9px"><div style="flex:1;background:rgba(46,125,107,.15);color:#1e6a58;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة صحيحة<br>تُحرّك حطبتك</div>'+
-     '<div style="flex:1;background:rgba(179,85,47,.15);color:#9a4523;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة خاطئة<br>تضيع حركتك ويلعب الخصم</div></div>'+
-     '<div style="background:linear-gradient(90deg,#2E7D6B,#C9A227,#B3552F);color:#fff;border-radius:14px;padding:9px;text-align:center;font-weight:800;font-size:.9rem">تبدأ الأسئلة سهلة… وتزداد صعوبة</div></div>'; },
+     '<div style="background:#1D1D1F;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:900;font-family:inherit">سؤال من دروسك</div>'+
+     '<div style="display:flex;gap:9px"><div style="flex:1;background:rgba(14,159,138,.13);color:#0B7A6A;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة صحيحة<br>تُحرّك حطبتك</div>'+
+     '<div style="flex:1;background:rgba(232,67,109,.12);color:#C02A55;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة خاطئة<br>تضيع حركتك ويلعب الخصم</div></div>'+
+     '<div style="background:linear-gradient(90deg,#FFB547,#FF5E7E 50%,#8B5CF6);color:#fff;border-radius:14px;padding:9px;text-align:center;font-weight:800;font-size:.9rem">تبدأ الأسئلة سهلة… وتزداد صعوبة</div></div>'; },
   p:'قبل كل دور لك يظهر <b>سؤال</b> من الدروس التي اخترتها. إذا أجبت إجابة صحيحة تُحرّك حطبتك. وإذا أخطأت <b>تضيع عليك الحركة</b> ويلعب المعلم، ويظهر لك الجواب الصحيح والدرس الذي تراجعه. سؤال واحد فقط لكل دور حتى لو أكلت عدة حطبات. وإذا لعبت <b>مع صديق</b> فلكل لاعب سؤاله في دوره، وإذا أخطأ يلعب الآخر.'},
- {t:'نهاية اللعبة', art:function(){ return '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center">'+mini({rows:1,cols:2,cs:56,pieces:[[0,0,'h'],[0,1,'hk']],label:'الملك يعادل حطبتين'})+'<div style="font-family:Tajawal,Arial;font-weight:900;font-size:1.3rem">الملك = حطبتان</div></div>'; },
+ {t:'نهاية اللعبة', art:function(){ return '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center">'+mini({rows:1,cols:2,cs:56,pieces:[[0,0,'h'],[0,1,'hk']],label:'الملك يعادل حطبتين'})+'<div style="font-family:inherit;font-weight:900;font-size:1.3rem">الملك = حطبتان</div></div>'; },
   p:'تنتهي اللعبة عندما تُؤكل جميع حطب أحد الطرفين أو يُمنع من الحركة. وإذا انتهت الأدوار المحددة (<b>٢٠</b> دورًا في القصيرة، <b>٤٥</b> في الكاملة) فيفوز من معه حطب أكثر، والملك يُحسب بحطبتين. استعن بدروسك لتفوز!'}
 ];
 var ri=0, rulesBack='vSetup';

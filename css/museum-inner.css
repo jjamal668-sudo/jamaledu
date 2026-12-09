@@ -160,3 +160,9 @@ html[data-theme="dark"] .game, html[data-theme="dark"] .app{ --cell:#1E2130; }
 .cell.last:not(.win), .sq.last{ background:color-mix(in srgb,#FFB547 26%,var(--cell)) !important; }
 .cell.win{ background:color-mix(in srgb,#FF5E7E 18%,var(--cell)) !important; box-shadow:inset 0 0 0 4px #FF5E7E !important; }
 .sq.sel{ background:color-mix(in srgb,#0E9F8A 22%,var(--cell)) !important; }
+/* بطاقة شرح القواعد (الدامة وإكس أو) */
+.rules, html[data-theme="dark"] .rules{ background:var(--v-card) !important; border:0 !important; border-radius:26px !important; box-shadow:var(--v-sh), 0 0 0 1px var(--v-ln) !important; }
+.rule-art, html[data-theme="dark"] .rule-art{ background:linear-gradient(160deg,color-mix(in srgb,#8B5CF6 7%,var(--v-bg)),color-mix(in srgb,#FF5E7E 6%,var(--v-bg))) !important; box-shadow:inset 0 0 0 1px var(--v-ln); }
+.rule h3, .rules-h{ color:var(--v-ink) !important; }
+.rule p{ color:var(--v-mut) !important; } .rule p b{ color:var(--acc) !important; }
+.rules-dots i, .rules-dots span{ background:var(--v-ln) !important; } .rules-dots .on{ background:var(--acc) !important; }
