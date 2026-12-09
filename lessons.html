@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="lv-a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,6 +44,22 @@
 .book.on{ transform:translateY(-26px); }
 .book:focus-visible{ outline:2px solid var(--tx); outline-offset:4px; }
 .plank{ height:14px; border-radius:4px; margin-top:-2px; background:linear-gradient(color-mix(in srgb,var(--tx) 22%,var(--bg)),color-mix(in srgb,var(--tx) 10%,var(--bg))); box-shadow:0 30px 50px -24px rgba(0,0,0,.6); }
+/* === بدائل شكل الوحدات === */
+.book .cv{ display:none; }
+/* أ: أغلفة كتب أمامية */
+html.lv-a .books{ height:auto; align-items:stretch; gap:clamp(12px,1.8vw,22px); }
+html.lv-a .book{ height:auto !important; max-width:220px; min-width:150px; aspect-ratio:3/4; padding:0; border-radius:8px 18px 18px 8px; background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000)); box-shadow:inset 8px 0 0 rgba(0,0,0,.16), inset 10px 0 0 rgba(255,255,255,.18), 0 26px 44px -24px rgba(0,0,0,.75); }
+html.lv-a .book::before,html.lv-a .book::after,html.lv-a .book .un,html.lv-a .book .vt,html.lv-a .book .n{ display:none; }
+html.lv-a .book .cv{ display:flex; flex-direction:column; align-items:flex-start; text-align:start; gap:6px; width:100%; height:100%; padding:18px 18px 16px 22px; }
+html.lv-a .cv small{ font-size:.8rem; font-weight:600; opacity:.9; padding:3px 10px; border-radius:99px; background:rgba(255,255,255,.2); }
+html.lv-a .cv b{ font-size:clamp(1.1rem,1.6vw,1.45rem); line-height:1.35; margin-top:auto; text-shadow:0 2px 10px rgba(0,0,0,.18); }
+html.lv-a .cv em{ font-style:normal; font-size:.86rem; line-height:1.5; opacity:.92; }
+html.lv-a .cv i{ font-style:normal; font-size:.8rem; font-weight:600; opacity:.85; margin-top:6px; }
+html.lv-a .plank{ display:none; }
+html.lv-a .books.has-on .book:not(.on){ opacity:.72; filter:saturate(.75); }
+html.lv-a .book.on{ transform:translateY(-14px); box-shadow:inset 8px 0 0 rgba(0,0,0,.16), inset 10px 0 0 rgba(255,255,255,.18), 0 34px 50px -24px var(--c); }
+@media (max-width:700px){ html.lv-a .books{ height:auto; padding-block:30px 10px; } html.lv-a .book{ flex:0 0 160px; } }
+
 .index{ padding:56px 0 120px; }
 .ihead{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; padding-bottom:22px; }
 .ihead .k{ font-weight:700; color:var(--uc); }
@@ -69,7 +85,7 @@
 <section class="phead" style="--g:var(--g-lessons)"><div class="wrap">
   <span class="kick">العروض التفاعلية</span>
   <h1>الدروس</h1>
-  <p>اختر كتاب الوحدة من الرف، وافتح أي درس لتبدأ العرض التفاعلي.</p>
+  <p>اختر كتاب الوحدة، وافتح أي درس لتبدأ العرض التفاعلي.</p>
   <div class="offl"><button type="button" class="offb" id="offb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span id="offt">احفظ العروض للعمل بدون إنترنت</span></button><small id="offs">تُحفظ على هذا الجهاز فقط، وتعمل في الفصل حتى لو انقطع النت.</small></div>
   <div class="shelf"><div class="books" id="books" role="tablist" aria-label="الوحدات"></div><div class="plank"></div></div>
 </div></section>
@@ -98,7 +114,9 @@
   U.forEach(function(u,i){
     var b=document.createElement('button'); b.type='button'; b.className='book'; b.setAttribute('role','tab'); b.style.setProperty('--c',C[i%5]);
     b.setAttribute('aria-label',u.name+': '+u.title);
-    b.innerHTML='<span class="un">'+esc(u.name.replace('الوحدة ',''))+'</span><span class="vt">'+esc(u.title.split(/[:،]/)[0])+'</span><span class="n">'+lw(u.lessons.length)+'</span>';
+    var tt=u.title.split(/[:،]/), t1=tt[0].trim(), t2=(tt[1]||'').trim();
+    b.innerHTML='<span class="un">'+esc(u.name.replace('الوحدة ',''))+'</span><span class="vt">'+esc(t1)+'</span><span class="n">'+lw(u.lessons.length)+'</span>'+
+      '<span class="cv"><small>'+esc(u.name)+'</small><b>'+esc(t1)+'</b>'+(t2?'<em>'+esc(t2)+'</em>':'')+'<i>'+lw(u.lessons.length)+'</i></span>';
     b.onclick=function(){ pick(i,true); }; books.appendChild(b);
   });
   function pick(i,user){
