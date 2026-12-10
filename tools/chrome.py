@@ -6,7 +6,7 @@
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html', '404.html', 'skills/rulers_tree.html']
+PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'tests.html', 'offline.html', '404.html', 'skills/rulers_tree.html']
 
 LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر نفسك'),
          ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
