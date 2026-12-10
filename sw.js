@@ -1,9 +1,9 @@
 /* منصة جمال — عامل الخدمة: يحفظ الصفحات والعروض لتعمل بدون إنترنت */
-var V = 'jm-v3';
+var V = 'jm-v4';
 var CORE = [
   'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
   'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css',
-  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js',
+  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js', 'js/result-card.js',
   'js/vendor/gsap.min.js', 'js/vendor/ScrollTrigger.min.js',
   'fonts/plex-ar-400.woff2', 'fonts/plex-ar-500.woff2', 'fonts/plex-ar-600.woff2', 'fonts/plex-ar-700.woff2', 'fonts/plex-la-400.woff2', 'fonts/plex-la-600.woff2',
   'img/icon-192.png', 'manifest.webmanifest',

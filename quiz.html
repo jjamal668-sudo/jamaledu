@@ -213,6 +213,8 @@ html[data-theme="dark"] #view-quiz .qz-acc-ck.on, html[data-theme="dark"] #view-
 .qz-btn{border:none; border-radius:100px; padding:14px 26px; font-family:var(--f-d) !important; font-weight:800; font-size:.98rem; cursor:pointer; min-height:48px; background:var(--coral); color:#fff !important;}
 .qz-btn.alt{background:var(--ink);}
 .qz-btn.ghost{background:transparent; color:var(--ink) !important; border:2px solid var(--ink);}
+.qz-send-row{margin:6px 0 22px;}
+.qz-send{background:linear-gradient(135deg,#FFB547 0%,#FF5E7E 40%,#8B5CF6 75%,#3B82F6 100%) !important; color:#fff !important; flex-basis:100%; max-width:420px;}
 .qz-note{text-align:center; font-size:.82rem; color:rgba(38,50,74,0.72); margin-top:14px;}
 @keyframes qzFall{0%{transform:translateY(-20px) rotate(0);opacity:1;} 100%{transform:translateY(105vh) rotate(720deg);opacity:.9;}}
 .qz-conf{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:60;}
@@ -453,6 +455,7 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
 #view-quiz#view-quiz .qz-pill.active,#view-quiz#view-quiz .qz-seg button.active,#view-quiz#view-quiz .qz-uchip.on{ background:var(--ink) !important; color:var(--paper) !important; -webkit-text-fill-color:var(--paper) !important; border-color:var(--ink) !important; box-shadow:none !important; }
 #view-quiz#view-quiz .qz-uchip.on small{ color:color-mix(in srgb,var(--paper) 75%,transparent) !important; }
 #qz-go#qz-go#qz-go,#qz-next#qz-next#qz-next,#view-quiz#view-quiz .qz-btn:not(.alt){ background:var(--ink) !important; color:var(--paper) !important; -webkit-text-fill-color:var(--paper) !important; border:0 !important; border-radius:99px !important; box-shadow:none !important; font-weight:600 !important; }
+#view-quiz#view-quiz .qz-btn.qz-send{ background:linear-gradient(135deg,#FFB547 0%,#FF5E7E 40%,#8B5CF6 75%,#3B82F6 100%) !important; color:#fff !important; -webkit-text-fill-color:#fff !important; }
 #view-quiz#view-quiz .qz-btn.alt{ background:transparent !important; color:var(--ink) !important; box-shadow:inset 0 0 0 1.5px var(--line) !important; border-radius:99px !important; }
 #qz-go#qz-go#qz-go:disabled{ opacity:.35 !important; }
 #view-quiz#view-quiz .qz-cta,#view-quiz#view-quiz .qz-card,#view-quiz#view-quiz .qz-insight,#view-quiz#view-quiz .qz-acc,#view-quiz#view-quiz .qz-row,#view-quiz#view-quiz .qz-callout{ border:0 !important; border-radius:24px !important; background:var(--card) !important; box-shadow:var(--shadow), 0 0 0 1px var(--line) !important; outline:0 !important; }
@@ -543,6 +546,7 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
 <!--TABS--><nav class="tabbar" aria-label="أقسام المنصة"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg>الرئيسية</a><a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/></svg>الدروس</a><a href="quiz.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>اختبر</a><a href="skills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>المهارات</a><a href="games.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg>الألعاب</a></nav><!--/TABS-->
 <script src="js/v2.js"></script>
 <script src="js/kmap.js"></script>
+<script src="js/result-card.js" defer></script>
 <script>
   var UNITS = [
     { id:1, name:'الوحدة الأولى', title:'التاريخ: قراءة الماضي وفهم الحاضر', lessons:[
@@ -2227,6 +2231,9 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
     var html = '<div class="qz-res-hero"><div class="qz-ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"></circle><circle id="qz-fg" class="fg ' + (lv === 'good' ? '' : lv) + '" cx="60" cy="60" r="52"></circle></svg><b>' + arn(pct) + '٪</b></div>' +
       '<div class="qz-verdict">' + verdict + '</div><p class="qz-sub">' + sub + '</p><p class="qz-sub">الإجابات الكاملة: ' + arn(full) + ' من ' + arn(N) + '</p></div>';
 
+    var scope = qzScopeOf(Object.keys(per));
+    qz.share = { pct:pct, n:N, full:full, verdict:verdict, kick:scope.kick, title:scope.title };
+    if(!qz.retry){ html += '<div class="qz-actions qz-send-row"><button type="button" class="qz-btn qz-send" onclick="JMResult.open(qz.share)">أرسل نتيجتي لمعلمي</button></div>'; }
     var weak = rows[0], winfo = qzInfo(weak.key);
     if(weak.pct < 80){
       html += '<div class="qz-callout"><b>' + (rows.length > 1 ? 'أضعف درس لديك: ' : 'هذا الدرس يحتاج إلى مراجعة: ') + '«' + qEsc(winfo.title) + '» — ' + arn(weak.pct) + '٪</b>' +
@@ -2260,6 +2267,16 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
     var box = $q('qz-result'); box.innerHTML = html; qzPanel('result'); window.scrollTo(0, 0);
     setTimeout(function(){ var fg = $q('qz-fg'); if(fg){ fg.style.strokeDashoffset = off; } }, 60);
     if(pct >= 85){ qzConfetti(); }
+  }
+  function qzCnt(n, one, two, few, many){ return n === 1 ? one : (n === 2 ? two : arn(n) + ' ' + (n <= 10 ? few : many)); }
+  function qzScopeOf(keys){
+    var real = keys.filter(function(k){ var L = qzLesson(k); return L && !L.general; });
+    if(keys.length === 1){ return { kick:'اختبار درس', title:qzInfo(keys[0]).title }; }
+    var units = {}; keys.forEach(function(k){ var L = qzLesson(k); if(L){ units[L.unit] = 1; } });
+    var us = Object.keys(units);
+    if(us.length === 1){ var U = UNITS.filter(function(u){ return String(u.id) === us[0]; })[0];
+      return { kick:(U ? U.name : 'الوحدة') + ' · ' + qzCnt(real.length || keys.length, 'درس واحد', 'درسان', 'دروس', 'درسًا'), title:U ? U.title : '' }; }
+    return { kick:'اختبار شامل', title:qzCnt(us.length, 'وحدة واحدة', 'وحدتان', 'وحدات', 'وحدة') + ' · ' + qzCnt(real.length || keys.length, 'درس واحد', 'درسان', 'دروس', 'درسًا') };
   }
   function qzLinksHtml(info, primary){
     var h = '';
