@@ -41,3 +41,24 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){ window.addEvent
   document.addEventListener('touchstart',function(e){ go(e.target.closest&&e.target.closest('a[href]')); },{passive:true});
   document.addEventListener('focusin',function(e){ if(e.target.matches&&e.target.matches('a[href]')){ go(e.target); } });
 })();
+
+/* تحديث الصفحة: تظهر الصفحة المحفوظة فورًا، وإن نزل تحديث جديد يظهر زر لعرضه */
+(function(){
+  if(!('serviceWorker' in navigator)){ return; }
+  var shown = false;
+  function show(){
+    if(shown){ return; } shown = true;
+    var t = document.createElement('div'); t.className = 'toast upd'; t.setAttribute('role','status');
+    t.innerHTML = '<span>يتوفر تحديث لهذه الصفحة</span><button type="button">تحديث</button>';
+    t.querySelector('button').onclick = function(){ location.reload(); };
+    document.body.appendChild(t); requestAnimationFrame(function(){ t.classList.add('in'); });
+  }
+  navigator.serviceWorker.addEventListener('message', function(e){ var d = e.data || {}; if(d.type === 'jm-updated' && d.path === location.pathname){ show(); } });
+  function ask(){ if(navigator.serviceWorker.controller){ navigator.serviceWorker.controller.postMessage({ type:'jm-check', path:location.pathname }); } }
+  ask(); window.addEventListener('load', function(){ setTimeout(ask, 600); setTimeout(ask, 2500); });
+})();
+/* استجابة فورية للمس في الشريط السفلي والقائمة */
+document.addEventListener('pointerdown', function(e){
+  var a = e.target.closest && e.target.closest('.tabbar a, .nav-links a'); if(!a || a.getAttribute('aria-current')){ return; }
+  var box = a.parentNode; box.querySelectorAll('a[aria-current]').forEach(function(x){ x.removeAttribute('aria-current'); }); a.setAttribute('aria-current','page');
+}, { passive:true });

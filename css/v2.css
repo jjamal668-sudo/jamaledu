@@ -151,3 +151,6 @@ html.srch-open{ overflow:hidden; }
 @keyframes jmOut{ to{ opacity:0; transform:translateY(-6px); } }
 @keyframes jmIn{ from{ opacity:0; transform:translateY(6px); } }
 @media (prefers-reduced-motion:reduce){ @view-transition{ navigation:none; } }
+
+.toast.upd{ display:flex; align-items:center; gap:12px; pointer-events:auto; }
+.toast.upd button{ font:inherit; font-weight:700; font-size:.9rem; border:0; border-radius:99px; padding:6px 16px; background:var(--g-brand); color:#fff; cursor:pointer; }
