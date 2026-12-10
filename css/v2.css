@@ -100,7 +100,7 @@ html.srch-open{ overflow:hidden; }
     background:var(--lg-bg); -webkit-backdrop-filter:blur(26px) saturate(190%); backdrop-filter:blur(26px) saturate(190%); box-shadow:var(--lg-sh); font-family:var(--f); }
   .tabbar::before{ content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; padding:1px; background:var(--lg-edge); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
   .tabbar::after{ content:""; position:absolute; inset:1px; z-index:-1; border-radius:inherit; background:linear-gradient(180deg,var(--lg-hi),transparent 55%); pointer-events:none; }
-  .tabbar a{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px 6px; border-radius:24px; font-size:.68rem; font-weight:500; color:var(--tx2); text-decoration:none; transition:background .3s, color .3s; }
+  .tabbar a{ display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px 6px; border-radius:24px; font-size:.68rem; font-weight:500; color:var(--tx2); text-decoration:none; transition:transform .12s; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
   .tabbar a svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .tabbar a[aria-current]{ color:var(--tx); background:var(--lg-on); box-shadow:inset 0 1px 0 var(--lg-hi), inset 0 0 0 1px var(--ln); font-weight:600; }
   .ft{ padding-bottom:120px !important; }
@@ -142,7 +142,7 @@ html.srch-open{ overflow:hidden; }
 }
 
 /* ===== انتقال ناعم بين الصفحات (الشريطان ثابتان والمحتوى يتلاشى) ===== */
-@view-transition{ navigation:auto; }
+@view-transition{ navigation:none; }
 .nav{ view-transition-name:jm-nav; }
 .tabbar{ view-transition-name:jm-tabs; }
 ::view-transition-old(root){ animation:jmOut .14s ease both; }
@@ -154,3 +154,8 @@ html.srch-open{ overflow:hidden; }
 
 .toast.upd{ display:flex; align-items:center; gap:12px; pointer-events:auto; }
 .toast.upd button{ font:inherit; font-weight:700; font-size:.9rem; border:0; border-radius:99px; padding:6px 16px; background:var(--g-brand); color:#fff; cursor:pointer; }
+
+/* استجابة فورية للمس: بلا تأخير النقر المزدوج، وضغطة مرئية فورًا */
+html{ touch-action:manipulation; }
+a, button{ touch-action:manipulation; }
+.tabbar a:active{ transform:scale(.9); background:var(--lg-on); color:var(--tx); }
