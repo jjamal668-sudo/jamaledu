@@ -1,0 +1,3 @@
+# تحويل دائم من الرابط القديم إلى الدومين الجديد (نفس الصفحة)
+https://jamaledu.netlify.app/*  https://jamaledu.com/:splat  301!
+http://jamaledu.netlify.app/*   https://jamaledu.com/:splat  301!

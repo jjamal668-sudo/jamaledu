@@ -124,7 +124,7 @@
 
     /* التذييل */
     c.font = font(500, 24); c.fillStyle = '#8B8B95';
-    c.fillText('jamaledu.netlify.app', CX, H - 150);
+    c.fillText('jamaledu.com', CX, H - 150);
     c.font = font(400, 19); c.fillStyle = 'rgba(161,161,170,.7)';
     c.direction = 'ltr'; c.fillText(d.code, CX, H - 112); c.direction = 'rtl';
     return cv;
