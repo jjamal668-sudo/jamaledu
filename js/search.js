@@ -24,6 +24,7 @@
     (window.UNITS||[]).forEach(function(u){ u.lessons.forEach(function(l){ L[l.url]={k:'درس',sub:u.name+' · '+l.tag,t:l.title}; E.push({u:l.url,k:'درس',c:'#E8436D',t:l.title,sub:u.name+' · '+l.tag,body:l.desc,boost:6}); }); });
     (window.SKILLS||[]).forEach(function(s){ E.push({u:s.u,k:'مهارة',c:'#0E9F8A',t:s.t,sub:'المهارات',body:s.d,boost:6}); });
     (window.GAMES||[]).forEach(function(g){ E.push({u:g.u,k:'لعبة',c:'#F97316',t:g.t,sub:'الألعاب',body:g.d,boost:6}); });
+    [['الأول'],['الثاني']].forEach(function(m){ E.push({u:'quiz.html#print',k:'اختبار تجريبي',c:'#8B5CF6',t:'اختبار تجريبي – النموذج '+m[0],sub:'الاجتماعيات · الفصل الدراسي الأول',body:'اختبار تجريبي للطباعة PDF تحميل مشاركة نموذج امتحان',boost:6}); });
     (window.JM_INDEX||[]).forEach(function(d){ var l=L[d.u]||{}; E.push({u:d.u,k:d.k||'داخل درس',c:d.k?'#0E9F8A':'#7C5CF0',t:d.k?'':d.s,sub:d.k?d.s:(l.t||''),body:d.t,boost:0,sk:!!d.k}); });
     E.forEach(function(e){ e.nt=norm(e.t); e.nb=norm(e.body); e.ns=norm(e.sub); });
     QUICK=[{u:'lessons.html',t:'الدروس',k:'قسم',c:'#E8436D'},{u:'quiz.html',t:'اختبر نفسك',k:'قسم',c:'#3B82F6'},{u:'skills.html',t:'المهارات',k:'قسم',c:'#0E9F8A'},{u:'games.html',t:'الألعاب',k:'قسم',c:'#F97316'}];

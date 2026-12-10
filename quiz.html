@@ -29,6 +29,33 @@
   --teal:#8AA4FF; --teal-d:#A9BCFF; --gold:#FFB547; --gold-d:#FFC970; --terra:#FF6B8E; --red:#FF8E85; --c-quiz:#8AA4FF; --c-quiz-i:#A9BCFF; --shadow:0 24px 50px -28px rgba(0,0,0,.9); }
 .hidden{ display:none !important; }
 #view-quiz{ padding-bottom:110px; }
+.qm-seg{ display:inline-flex; gap:4px; margin-top:22px; padding:5px; border-radius:99px; background:var(--lg-bg); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); box-shadow:var(--lg-sh), inset 0 0 0 1px var(--ln); }
+.qm-seg button{ font:inherit; font-weight:700; font-size:1rem; min-height:44px; padding:8px 26px; border:0; border-radius:99px; background:transparent; color:var(--tx2); cursor:pointer; transition:background .25s, color .25s; }
+.qm-seg button[aria-selected="true"]{ background:var(--tx); color:var(--bg); }
+#view-print{ padding-bottom:110px; }
+#view-print[hidden], #view-quiz[hidden]{ display:none !important; }
+
+
+.ts-sem{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; border-bottom:1px solid var(--ln); padding-bottom:10px; margin:10px 0 4px; }
+.ts-sem h2{ font-size:clamp(1.3rem,3vw,1.8rem); font-weight:700; }
+.ts-sem span{ color:var(--tx2); font-weight:600; }
+.ts-sub{ color:var(--tx2); margin:14px 0 18px; line-height:1.8; }
+.ts-sub b{ color:var(--tx); }
+.ts-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:20px; }
+.ts-card{ display:flex; flex-direction:column; border-radius:26px; overflow:hidden; background:var(--sheet); box-shadow:var(--sh), 0 0 0 1px var(--ln); min-width:0; }
+.ts-shot{ position:relative; aspect-ratio:16/10; overflow:hidden; background:#fff; max-width:100%; }
+.ts-shot img{ width:100%; display:block; object-fit:cover; object-position:top; height:100%; }
+.ts-shot i{ position:absolute; inset-inline-start:12px; top:12px; font-style:normal; font-weight:700; font-size:.85rem; color:#fff; background:var(--g-quiz); padding:4px 12px; border-radius:99px; }
+.ts-body{ padding:18px 20px 20px; display:grid; gap:12px; }
+.ts-body h3{ font-size:1.25rem; font-weight:700; }
+.ts-meta{ display:flex; flex-wrap:wrap; gap:6px; }
+.ts-meta span{ font-size:.85rem; font-weight:600; color:var(--tx2); border:1px solid var(--ln); border-radius:99px; padding:3px 11px; }
+.ts-acts{ display:flex; gap:10px; flex-wrap:wrap; }
+.ts-acts .btn{ flex:1 1 120px; min-height:46px; padding:10px 18px; font-size:.95rem; }
+.ts-acts .btn svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.ts-open{ font-size:.9rem; color:var(--tx2); text-decoration:underline; text-underline-offset:4px; justify-self:start; }
+.ts-note{ margin-top:28px; color:var(--tx3); font-size:.92rem; line-height:1.9; }
+
 #view-quiz button{ font-family:var(--f); }
 @media (max-width:1060px){.qz-cta{ bottom:calc(88px + env(safe-area-inset-bottom,0px)) !important; }}
 @media (max-width:1060px){html .qz-cta{ bottom:calc(12px + env(safe-area-inset-bottom,0px)) !important; }}
@@ -487,11 +514,27 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
 <section class="phead" style="--g:var(--g-quiz); --uc:#3B82F6"><div class="wrap">
   <span class="kick">قياس المستوى</span>
   <h1>اختبر نفسك</h1>
-  <p>اختر الفصل والوحدة والدروس، وأجب عن أسئلة متنوعة، وستعرف مواطن قوتك والدروس التي تحتاج إلى مراجعة.</p>
-  <p style="margin-top:18px"><a class="btn o" href="tests.html">اختبارات تجريبية للطباعة ←</a></p>
+  <p>اختبر نفسك تفاعليًا واعرف مواطن قوتك، أو حمّل اختبارًا تجريبيًا للطباعة على نمط الاختبار الحقيقي.</p>
+  <div class="qm-seg" role="tablist" aria-label="نوع الاختبار"><button type="button" role="tab" id="qm-play" aria-selected="true" aria-controls="view-quiz">تفاعلي</button><button type="button" role="tab" id="qm-print" aria-selected="false" aria-controls="view-print">للطباعة</button></div>
 </div></section>
 <div class="wrap">
-<section id="view-quiz" class="view active">
+<section id="view-print" role="tabpanel" aria-labelledby="qm-print" hidden>
+<div class="ts-sem"><h2>الفصل الدراسي الأول</h2><span>العام الدراسي ٢٠٢٦ / ٢٠٢٧م</span></div>
+<p class="ts-sub"><b>مادة الاجتماعيات</b> — دولة الكويت: المسيرة والكيان · الصف العاشر</p>
+<div class="ts-grid">
+<article class="ts-card"><a class="ts-shot" href="tests/exam1-social-10-s1.pdf" target="_blank" rel="noopener" aria-label="عرض النموذج الأول"><img src="img/tests/exam1.webp" alt="أول صفحة من النموذج الأول" loading="lazy" width="520" height="325"><i>النموذج الأول</i></a>
+<div class="ts-body"><h3>اختبار تجريبي – النموذج الأول</h3>
+<div class="ts-meta"><span>الصف العاشر</span><span>٦٠ درجة</span><span>٤ أسئلة</span><span>PDF</span></div>
+<div class="ts-acts"><a class="btn w" href="tests/exam1-social-10-s1.pdf" download="اختبار-تجريبي-الاجتماعيات-النموذج-الأول.pdf"><svg viewBox="0 0 24 24"><path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>تحميل</a><button type="button" class="btn o ts-share" data-f="tests/exam1-social-10-s1.pdf" data-n="اختبار-تجريبي-الاجتماعيات-النموذج-الأول.pdf" data-t="اختبار تجريبي – النموذج الأول – الاجتماعيات"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة</button></div>
+<a class="ts-open" href="tests/exam1-social-10-s1.pdf" target="_blank" rel="noopener">عرض الاختبار في المتصفح</a></div></article><article class="ts-card"><a class="ts-shot" href="tests/exam2-social-10-s1.pdf" target="_blank" rel="noopener" aria-label="عرض النموذج الثاني"><img src="img/tests/exam2.webp" alt="أول صفحة من النموذج الثاني" loading="lazy" width="520" height="325"><i>النموذج الثاني</i></a>
+<div class="ts-body"><h3>اختبار تجريبي – النموذج الثاني</h3>
+<div class="ts-meta"><span>الصف العاشر</span><span>٦٠ درجة</span><span>٤ أسئلة</span><span>PDF</span></div>
+<div class="ts-acts"><a class="btn w" href="tests/exam2-social-10-s1.pdf" download="اختبار-تجريبي-الاجتماعيات-النموذج-الثاني.pdf"><svg viewBox="0 0 24 24"><path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>تحميل</a><button type="button" class="btn o ts-share" data-f="tests/exam2-social-10-s1.pdf" data-n="اختبار-تجريبي-الاجتماعيات-النموذج-الثاني.pdf" data-t="اختبار تجريبي – النموذج الثاني – الاجتماعيات"><svg viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة</button></div>
+<a class="ts-open" href="tests/exam2-social-10-s1.pdf" target="_blank" rel="noopener">عرض الاختبار في المتصفح</a></div></article>
+</div>
+<p class="ts-note">هذه النماذج للتدريب فقط، وأسئلتها من الكتاب المدرسي. المنصة وسيلة للتعلّم ولا تغني عن الكتاب المدرسي.</p>
+</section>
+<section id="view-quiz" class="view active" role="tabpanel" aria-labelledby="qm-play">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qzG" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>
 <!-- ===== 1) الإعداد ===== -->
       <div id="qz-setup" class="qz-wrap">
@@ -2286,6 +2329,43 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
   }
   function showView(){}
   qzShowSetup();
+</script>
+<script>
+(function(){
+  function toast(m){ var t=document.createElement('div'); t.className='toast'; t.textContent=m; document.body.appendChild(t); requestAnimationFrame(function(){ t.classList.add('in'); }); setTimeout(function(){ t.classList.remove('in'); setTimeout(function(){ t.remove(); },400); },2200); }
+  document.querySelectorAll('.ts-share').forEach(function(b){
+    b.addEventListener('click', function(){
+      var url=new URL(b.dataset.f, location.href).href, title=b.dataset.t;
+      function link(){
+        if(navigator.share){ navigator.share({ title:title, url:url }).catch(function(){}); return; }
+        if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ toast('تم نسخ رابط الاختبار'); }, function(){ prompt('انسخ الرابط:', url); }); }
+        else { prompt('انسخ الرابط:', url); }
+      }
+      if(!(navigator.canShare && window.File)){ link(); return; }
+      b.disabled=true;
+      fetch(url).then(function(r){ return r.blob(); }).then(function(bl){
+        var file=new File([bl], b.dataset.n, { type:'application/pdf' });
+        b.disabled=false;
+        if(navigator.canShare({ files:[file] })){ return navigator.share({ files:[file], title:title }).catch(function(){}); }
+        link();
+      }).catch(function(){ b.disabled=false; link(); });
+    });
+  });
+})();
+</script>
+<script>
+(function(){
+  var bp=document.getElementById('qm-play'), bt=document.getElementById('qm-print'), vq=document.getElementById('view-quiz'), vp=document.getElementById('view-print');
+  function set(m, push){
+    var pr=m==='print';
+    vp.hidden=!pr; vq.hidden=pr;
+    bp.setAttribute('aria-selected', String(!pr)); bt.setAttribute('aria-selected', String(pr));
+    if(push){ try{ history.replaceState(null,'', pr?'#print':location.pathname+location.search); }catch(e){} }
+  }
+  bp.onclick=function(){ set('play',true); }; bt.onclick=function(){ set('print',true); };
+  set(location.hash==='#print'?'print':'play', false);
+  window.addEventListener('hashchange', function(){ set(location.hash==='#print'?'print':'play', false); });
+})();
 </script>
 </body>
 </html>
