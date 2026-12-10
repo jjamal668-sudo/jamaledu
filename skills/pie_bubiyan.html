@@ -33,7 +33,7 @@
   .wlabel .pct{font-size:24px;}
   .wlabel .name{font-size:14px;font-weight:700;}
   .wlabel.show{opacity:1;}
-  .wlabel.outer{fill:#fff; stroke:none;}
+  .wlabel.outer{fill:var(--v-ink,#fff); stroke:none;}
   .wlabel.outer .name{fill:var(--gold);}
   .leader{stroke:rgba(255,255,255,.5); stroke-width:1.5; opacity:0; transition:opacity .3s ease;}
   .leader.show{opacity:1;}
@@ -54,7 +54,7 @@
   .reset-btn:hover{border-color:rgba(255,255,255,.6); color:#fff;}
   #blank-group{cursor:pointer;}
 
-  @media(max-width:760px){ .main{flex-direction:column;gap:20px;} }
+  @media(max-width:760px){ .main{flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:20px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:80px;} .main > *{flex-shrink:0;} }
 </style>
 
 <style id="jm-skin">
@@ -106,7 +106,7 @@ html[data-theme="dark"] .grp summary{color:#E6ECF8 !important}
 html[data-theme="dark"] .plist button{background:rgba(255,255,255,.08) !important;color:#E6ECF8 !important;border-color:rgba(255,255,255,.22) !important}
 html[data-theme="dark"] .placeholder{color:#AEB9D2 !important}
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=5a5dfb34">
+<link rel="stylesheet" href="../css/museum-inner.css?v=f485f1e6">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 </head>
 <body>

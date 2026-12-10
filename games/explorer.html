@@ -59,6 +59,7 @@ html[data-theme="dark"] .namein{ background:rgba(255,255,255,.08); color:#EDEAE0
 .startbar{ display:flex; align-items:center; gap:12px; margin-top:20px; padding-top:14px; border-top:1px dashed var(--line); flex-wrap:wrap; }
 .startbar .info{ flex:1; font-weight:700; font-size:.88rem; line-height:1.6; color:var(--muted); min-width:120px; }
 .hint-line{ margin:10px 0 0; font-size:.78rem; color:var(--muted); line-height:1.7; font-weight:600; }
+@media (max-width:700px){ .hint-line{ padding-bottom:46px; } }
 
 /* ---------- شاشة التحميل ---------- */
 #loading{ position:fixed; left:0; top:0; right:0; bottom:0; z-index:50; background:radial-gradient(circle at 50% 38%,#2B3E5C,#0F1622 70%); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; transition:opacity .6s ease; }

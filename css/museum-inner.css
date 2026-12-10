@@ -108,7 +108,7 @@ html[data-theme="dark"] .info-card .placeholder{ background:transparent !importa
 /* قوائم كانت بيضاء في الوضع الليلي */
 .wc, .nb button, .opts button:not(.good):not(.bad):not(.ok):not(.no), .infocard{ background:var(--v-card) !important; color:var(--v-ink) !important; border-color:var(--v-ln) !important; box-shadow:0 0 0 1px var(--v-ln) !important; }
 .wc.on, .nb button.on, .nb button.ok{ border-color:var(--c, var(--acc)) !important; box-shadow:0 0 0 2px var(--c, var(--acc)) !important; }
-.wc small, .nb button small, .infocard p, .infocard small{ color:var(--v-mut) !important; }
+.wc small, .nb button small, .infocard p, .infocard small, html[data-theme="dark"] .info-card p, html[data-theme="dark"] .info-card .placeholder{ color:var(--v-mut) !important; }
 .opts button.good, .opts button.ok{ background:#DCFCE7 !important; border-color:#16A34A !important; color:#14532D !important; }
 .opts button.bad, .opts button.no{ background:#FEE2E2 !important; border-color:#DC2626 !important; color:#7F1D1D !important; }
 

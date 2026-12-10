@@ -19,6 +19,7 @@
   '.jmf a:hover,.jmf a:focus-visible{background:rgba(255,255,255,.1);outline:0}.jmf a small{display:block;font-size:12px;font-weight:500;color:rgba(245,245,247,.6)}'+
   '.jmf a svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}'+
   '.jmf a[aria-disabled]{opacity:.35;pointer-events:none}'+
+  '@media (max-width:600px){.jmf-h{left:env(safe-area-inset-left,0px);width:20px;height:54px;border-radius:0 14px 14px 0;opacity:.6}.jmf-h i{width:15px;height:15px;font-size:9px}.jmf-h::after{display:none}}'+
   '@media print{.jmf-h,.jmf{display:none!important}}';
   var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   var I={ all:'<path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/>', prev:'<path d="M9 6l6 6-6 6"/>', next:'<path d="M15 6l-6 6 6 6"/>', home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>', sol:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>' };
