@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الإحصائيات — منصة جمال التعليمية</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="أرسل اقتراحك أو شكواك أو ملاحظتك على معلومة في منصة جمال التعليمية.">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!--HEAD--><meta name="theme-color" content="#07080C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="منصة جمال">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/v2.css?v=6bbb155c">
+<script src="js/search.js?v=6a710022" defer></script>
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="منصة جمال التعليمية"><meta property="og:title" content="اقتراحات وشكاوى — منصة جمال التعليمية"><meta property="og:description" content="أرسل اقتراحك أو شكواك أو ملاحظتك على معلومة في منصة جمال التعليمية."><meta property="og:image" content="https://jamaledu.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/HEAD-->
+<link rel="stylesheet" href="css/page.css?v=cff1ab3c">
+<style>
+.st-wrap{ width:min(1040px,100%); margin:0 auto; padding-inline:var(--side); padding-bottom:120px; display:grid; gap:22px; }
+.st-wrap > *{ min-width:0; }
+.st-wrap [hidden]{ display:none !important; }
+.st-card{ border-radius:26px; background:var(--sheet); box-shadow:var(--sh), 0 0 0 1px var(--ln); padding:clamp(16px,3vw,26px); min-width:0; }
+.st-card h2{ font-size:1.15rem; font-weight:700; margin-bottom:14px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+.st-card h2 small{ font-size:.82rem; color:var(--tx3); font-weight:500; }
+.st-kpis{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+@media (max-width:760px){ .st-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.st-k{ border-radius:22px; padding:16px 18px; background:var(--sheet); box-shadow:var(--sh), 0 0 0 1px var(--ln); min-width:0; }
+.st-k span{ display:block; color:var(--tx2); font-size:.88rem; font-weight:600; }
+.st-k b{ display:block; font-size:clamp(1.7rem,5vw,2.4rem); font-weight:700; line-height:1.25; margin-top:4px; }
+.st-k i{ display:block; font-style:normal; color:var(--tx3); font-size:.8rem; }
+.st-k.hl{ background:var(--g-brand); color:#fff; box-shadow:0 18px 40px -20px rgba(139,92,246,.8); }
+.st-k.hl span,.st-k.hl i{ color:rgba(255,255,255,.85); }
+.st-seg{ display:inline-flex; gap:4px; padding:4px; border-radius:99px; background:var(--bg2); box-shadow:inset 0 0 0 1px var(--ln); }
+.st-seg button{ font:inherit; font-weight:600; font-size:.88rem; border:0; background:transparent; color:var(--tx2); padding:6px 16px; border-radius:99px; cursor:pointer; min-height:36px; }
+.st-seg button[aria-pressed="true"]{ background:var(--tx); color:var(--bg); }
+.st-chart{ width:100%; overflow-x:auto; }
+.st-chart svg{ display:block; width:100%; height:auto; min-width:520px; }
+.st-chart .bar{ fill:url(#stG); }
+.st-chart .ax{ fill:var(--tx3); font-size:11px; font-family:var(--f); }
+.st-chart .gl{ stroke:var(--ln); stroke-width:1; }
+.st-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+@media (max-width:760px){ .st-two{ grid-template-columns:minmax(0,1fr); } }
+.st-list{ display:grid; gap:10px; }
+.st-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:center; font-size:.95rem; }
+.st-row .n{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.st-row .c{ font-weight:700; }
+.st-row .b{ grid-column:1/-1; height:6px; border-radius:99px; background:var(--bg2); overflow:hidden; }
+.st-row .b i{ display:block; height:100%; border-radius:inherit; background:var(--g-brand); }
+.st-empty{ color:var(--tx3); }
+.st-lock{ max-width:420px; margin:0 auto; display:grid; gap:12px; text-align:center; }
+.st-lock input{ font:inherit; font-size:18px; text-align:center; letter-spacing:.2em; color:var(--tx); background:var(--bg2); border:1px solid var(--ln); border-radius:16px; padding:13px; width:100%; }
+.st-lock .err{ color:#E11D48; min-height:1.4em; font-size:.9rem; }
+.st-foot{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; color:var(--tx3); font-size:.88rem; }
+.st-foot label{ display:flex; gap:8px; align-items:center; cursor:pointer; color:var(--tx2); font-weight:600; }
+.st-foot input{ width:20px; height:20px; accent-color:#8B5CF6; }
+</style>
+</head>
+<body data-page="stats">
+<!--NAV--><header class="nav" id="nav"><div class="nav-in"><a class="nav-logo" href="index.html" aria-label="منصة جمال التعليمية — الرئيسية"><i>ج</i><span>منصة جمال التعليمية</span></a><nav class="nav-links" aria-label="الأقسام"><a href="lessons.html">الدروس</a><a href="quiz.html">اختبر نفسك</a><a href="skills.html">المهارات</a><a href="games.html">الألعاب</a></nav><button type="button" class="tbtn" id="tbtn" aria-label="تبديل الوضع"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div></header><!--/NAV-->
+<main>
+<section class="phead" style="--g:var(--g-brand); --uc:#8B5CF6"><div class="wrap">
+  <span class="kick">لصاحب المنصة فقط</span>
+  <h1>الإحصائيات</h1>
+  <p>عدد الزوار والصفحات الأكثر زيارة والأجهزة ومصادر الدخول. لا تُحفظ أي بيانات شخصية عن الطلاب.</p>
+</div></section>
+<div class="st-wrap">
+  <form id="lock" class="st-card st-lock" hidden>
+    <b>أدخل الرمز السري</b>
+    <input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="الرمز السري">
+    <button class="btn w" type="submit">عرض الإحصائيات</button>
+    <div class="err" id="err" aria-live="polite"></div>
+  </form>
+  <div id="dash" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div class="st-seg" id="rng"><button type="button" data-d="1">اليوم</button><button type="button" data-d="7" aria-pressed="true">٧ أيام</button><button type="button" data-d="30">٣٠ يومًا</button><button type="button" data-d="60">٦٠ يومًا</button></div>
+      <button type="button" class="btn o" id="ref" style="min-height:40px;padding:6px 18px">تحديث</button>
+    </div>
+    <div class="st-kpis">
+      <div class="st-k hl"><span>الزوار</span><b id="k-u">٠</b><i id="k-u2"></i></div>
+      <div class="st-k"><span>مشاهدات الصفحات</span><b id="k-v">٠</b><i id="k-v2"></i></div>
+      <div class="st-k"><span>زوار جدد</span><b id="k-n">٠</b><i>أول زيارة لهم للمنصة</i></div>
+      <div class="st-k"><span>صفحات لكل زائر</span><b id="k-r">٠</b><i>متوسط</i></div>
+    </div>
+    <div class="st-card" style="margin-top:22px"><h2>الزوار يوميًا <small id="ch-t"></small></h2><div class="st-chart" id="chart"></div></div>
+    <div class="st-two" style="margin-top:22px">
+      <div class="st-card"><h2>الصفحات الأكثر زيارة</h2><div class="st-list" id="pages"></div></div>
+      <div class="st-card"><h2>الأجهزة</h2><div class="st-list" id="dev"></div><h2 style="margin-top:22px">من أين دخلوا</h2><div class="st-list" id="refs"></div></div>
+    </div>
+    <div class="st-card" style="margin-top:22px"><h2>أوقات الزيارة <small>توقيت الكويت</small></h2><div class="st-chart" id="hours"></div></div>
+    <div class="st-foot" style="margin-top:22px"><label><input type="checkbox" id="me"> لا تحسب زياراتي على هذا الجهاز</label><button type="button" class="btn o" id="out" style="min-height:38px;padding:6px 16px">خروج</button></div>
+  </div>
+</div>
+</main>
+<!--FT--><footer class="ft"><div class="ft-in"><div class="ft-brand"><a class="ft-logo" href="index.html"><i>ج</i><span>منصة جمال التعليمية</span></a><p>عروض تفاعلية واختبارات ومهارات وألعاب في مكان واحد.<br>المنصة وسيلة للتعلّم ولا تغني عن الكتاب المدرسي.</p></div><div class="ft-links"><button type="button" class="shr" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة المنصة</button><a href="contact.html">اقتراح أو شكوى</a><a href="mailto:jamaledu.kw@gmail.com" dir="ltr">jamaledu.kw@gmail.com</a></div><div class="ft-copy">© ٢٠٢٦ إعداد أ. جمال بدر جمال</div></div></footer><!--/FT-->
+<!--TABS--><nav class="tabbar" aria-label="أقسام المنصة"><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/></svg>الرئيسية</a><a href="lessons.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/></svg>الدروس</a><a href="quiz.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>اختبر</a><a href="skills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>المهارات</a><a href="games.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/></svg>الألعاب</a></nav><!--/TABS-->
+<script src="js/v2.js?v=0f104362"></script>
+<script>
+(function(){
+  var MAIL='jamaledu.kw@gmail.com', f=document.getElementById('ctForm'); if(!f){ return; }
+  var st=document.getElementById('ctStatus'), btn=document.getElementById('ctSend'), ta=document.getElementById('ctMsg'), cnt=document.getElementById('ctCnt');
+  var AR='٠١٢٣٤٥٦٧٨٩'; function ar(n){ return String(n).replace(/\d/g,function(d){ return AR.charAt(+d); }); }
+  function say(t,k){ st.className='ct-status '+(k||''); st.innerHTML=t; }
+  ta.addEventListener('input',function(){ cnt.textContent=ar(ta.value.length)+' / '+ar(1000); });
+  function mailto(){
+    var type=(f.querySelector('input[name=type]:checked')||{}).value||'', role=(f.querySelector('input[name=role]:checked')||{}).value||'';
+    var body='النوع: '+type+'\nأنا: '+role+'\n\n'+ta.value;
+    return 'mailto:'+MAIL+'?subject='+encodeURIComponent('منصة جمال التعليمية — '+type)+'&body='+encodeURIComponent(body);
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var msg=(ta.value||'').trim();
+    if(msg.length<5){ say('اكتب رسالتك أولًا (خمسة أحرف على الأقل).','bad'); ta.focus(); return; }
+    if(f.elements['bot-field'] && f.elements['bot-field'].value){ say('وصلتني رسالتك، شكرًا لك.','ok'); return; }
+    btn.disabled=true; btn.textContent='جارٍ الإرسال…'; say('');
+    var body=new URLSearchParams(new FormData(f)).toString();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
+      .then(function(r){ if(!r.ok){ throw new Error('http '+r.status); }
+        say('وصلتني رسالتك، شكرًا لك على مساهمتك في تطوير المنصة.','ok'); f.reset(); cnt.textContent=ar(0)+' / '+ar(1000);
+        btn.textContent='تم الإرسال'; setTimeout(function(){ btn.disabled=false; btn.textContent='إرسال'; },20000); })
+      .catch(function(){
+        say('تعذّر الإرسال الآن (ربما لا يوجد اتصال بالإنترنت). رسالتك محفوظة أمامك، ويمكنك إرسالها مباشرة بالبريد: <a href="'+mailto()+'">افتح البريد وأرسلها</a> أو راسل <b>'+MAIL+'</b>','bad');
+        btn.disabled=false; btn.textContent='إرسال'; });
+  });
+})();
+</script>
+<script src="js/v2.js?v=0f104362"></script>
+<script src="js/units.js?v=3f1cbad4"></script>
+<script src="js/extras.js?v=e3202f98"></script>
+<script src="js/stats.js?v=739f4f36"></script>
+</body>
+</html>

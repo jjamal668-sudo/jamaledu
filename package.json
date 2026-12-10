@@ -1,0 +1,8 @@
+{
+  "name": "jamaledu",
+  "private": true,
+  "description": "منصة جمال التعليمية — موقع ثابت مع دوال Netlify",
+  "dependencies": {
+    "@netlify/blobs": "11.1.13"
+  }
+}
