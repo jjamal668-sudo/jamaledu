@@ -56,7 +56,8 @@ html.lv-a .cv b{ font-size:clamp(1.1rem,1.6vw,1.45rem); line-height:1.35; margin
 html.lv-a .cv em{ font-style:normal; font-size:.86rem; line-height:1.5; opacity:.92; }
 html.lv-a .cv i{ font-style:normal; font-size:.8rem; font-weight:600; opacity:.85; margin-top:6px; }
 html.lv-a .plank{ display:none; }
-html.lv-a .books.has-on .book:not(.on){ opacity:.72; filter:saturate(.75); }
+html.lv-a .books.has-on .book:not(.on){ opacity:.82; filter:saturate(.85); }
+:root[data-theme="dark"] html.lv-a .books.has-on .book:not(.on), html.lv-a[data-theme="dark"] .books.has-on .book:not(.on){ opacity:.88; filter:saturate(.95) brightness(.92); }
 html.lv-a .book.on{ transform:translateY(-14px); box-shadow:inset 8px 0 0 rgba(0,0,0,.16), inset 10px 0 0 rgba(255,255,255,.18), 0 34px 50px -24px var(--c); }
 @media (max-width:700px){ html.lv-a .books{ height:auto; padding-block:30px 10px; } html.lv-a .book{ flex:0 0 160px; } }
 
