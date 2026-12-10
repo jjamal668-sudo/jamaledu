@@ -99,3 +99,7 @@ if __name__ == '__main__':
         cur = re.search(r'<body[^>]*data-page="([a-z]+)"', t).group(1)
         f.write_text(apply(t, cur, '/' if p == '404.html' else '../' * p.count('/')), encoding='utf-8')
         print('ok', p)
+
+# ختم ملفات css/js ببصمة المحتوى
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'stamp.py')])

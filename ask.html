@@ -9,7 +9,7 @@
 <script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/v2.css?v=7040c559">
 
 <link rel="icon" type="image/png" href="img/icon-192.png">
 
@@ -248,6 +248,6 @@ var pq=(location.hash.match(/^#q=(.+)$/)||[])[1]; if(pq){ try{ ask(decodeURIComp
 window.__ask=function(q,s){ return search(q,s||''); };
 })();
 </script>
-<script src="js/v2.js"></script>
+<script src="js/v2.js?v=784229d6"></script>
 </body>
 </html>
