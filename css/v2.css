@@ -130,3 +130,14 @@ html.srch-open{ overflow:hidden; }
   .nav-logo i{ width:36px; height:36px; }
   html.srch-open .nav{ transform:none; }
 }
+
+/* ===== انتقال ناعم بين الصفحات (الشريطان ثابتان والمحتوى يتلاشى) ===== */
+@view-transition{ navigation:auto; }
+.nav{ view-transition-name:jm-nav; }
+.tabbar{ view-transition-name:jm-tabs; }
+::view-transition-old(root){ animation:jmOut .22s ease both; }
+::view-transition-new(root){ animation:jmIn .32s cubic-bezier(.2,.8,.2,1) both; }
+::view-transition-group(jm-nav),::view-transition-group(jm-tabs){ animation-duration:.3s; }
+@keyframes jmOut{ to{ opacity:0; transform:translateY(-6px); } }
+@keyframes jmIn{ from{ opacity:0; transform:translateY(10px); } }
+@media (prefers-reduced-motion:reduce){ @view-transition{ navigation:none; } }

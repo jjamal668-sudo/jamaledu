@@ -28,3 +28,14 @@
   if(document.readyState!=='loading'){ sync(); } else { document.addEventListener('DOMContentLoaded',sync); }
 })();
 if('serviceWorker' in navigator && location.protocol!=='file:'){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
+/* تحميل مسبق: تبدأ الصفحة الجاية بالتحميل لحظة لمس الرابط أو المرور عليه */
+(function jmPrefetch(){
+  var done={}, conn=navigator.connection;
+  if(conn && (conn.saveData || /2g/.test(conn.effectiveType||''))){ return; }
+  function go(a){ if(!a||!a.href){ return; } var u; try{ u=new URL(a.href,location.href); }catch(e){ return; }
+    if(u.origin!==location.origin || u.pathname===location.pathname || done[u.pathname] || /\.(pdf|zip|png|jpe?g|webp)$/i.test(u.pathname) || a.hasAttribute('download')){ return; }
+    done[u.pathname]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=u.pathname; document.head.appendChild(l); }
+  var tm; document.addEventListener('mouseover',function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a){ return; } clearTimeout(tm); tm=setTimeout(function(){ go(a); },70); },{passive:true});
+  document.addEventListener('touchstart',function(e){ go(e.target.closest&&e.target.closest('a[href]')); },{passive:true});
+  document.addEventListener('focusin',function(e){ if(e.target.matches&&e.target.matches('a[href]')){ go(e.target); } });
+})();

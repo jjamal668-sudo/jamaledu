@@ -1,12 +1,13 @@
 /* منصة جمال — عامل الخدمة: يحفظ الصفحات والعروض لتعمل بدون إنترنت */
-var V = 'jm-v2';
+var V = 'jm-v3';
 var CORE = [
   'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
   'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css',
   'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js',
   'js/vendor/gsap.min.js', 'js/vendor/ScrollTrigger.min.js',
   'fonts/plex-ar-400.woff2', 'fonts/plex-ar-500.woff2', 'fonts/plex-ar-600.woff2', 'fonts/plex-ar-700.woff2', 'fonts/plex-la-400.woff2', 'fonts/plex-la-600.woff2',
-  'img/icon-192.png', 'manifest.webmanifest'
+  'img/icon-192.png', 'manifest.webmanifest',
+  'img/q/r15.webp', 'img/q/r16.webp', 'img/q/r17.webp', 'img/q/r07.webp', 'img/q/r08.webp', 'img/q/r09.webp', 'img/q/r10.webp', 'img/q/r11.webp', 'img/q/r12.webp', 'img/q/r13.webp', 'img/q/r14.webp', 'img/q/un.webp', 'img/q/arab.webp', 'img/q/univ.webp', 'img/q/map.webp', 'img/q/library.webp', 'img/q/flag.webp', 'img/q/jarir.webp'
 ];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(V).then(function(c){ return Promise.all(CORE.map(function(u){ return c.add(u).catch(function(){}); })); }).then(function(){ return self.skipWaiting(); }));
