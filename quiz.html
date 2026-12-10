@@ -29,6 +29,16 @@
   --teal:#8AA4FF; --teal-d:#A9BCFF; --gold:#FFB547; --gold-d:#FFC970; --terra:#FF6B8E; --red:#FF8E85; --c-quiz:#8AA4FF; --c-quiz-i:#A9BCFF; --shadow:0 24px 50px -28px rgba(0,0,0,.9); }
 .hidden{ display:none !important; }
 #view-quiz{ padding-bottom:110px; }
+
+html #view-quiz #qz-setup{ position:relative; isolation:isolate; margin-top:6px; padding:20px clamp(14px,3.2vw,30px) 20px; border-radius:30px;
+  background:linear-gradient(140deg,rgba(255,181,71,.17),rgba(255,94,126,.13) 32%,rgba(139,92,246,.16) 66%,rgba(59,130,246,.18)), var(--lg-bg);
+  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:var(--lg-sh), inset 0 0 0 1px rgba(255,255,255,.38), inset 0 1px 0 rgba(255,255,255,.55); }
+html[data-theme="dark"] #view-quiz #qz-setup{ background:linear-gradient(140deg,rgba(255,181,71,.13),rgba(255,94,126,.11) 32%,rgba(139,92,246,.17) 66%,rgba(59,130,246,.18)), var(--lg-bg); box-shadow:var(--lg-sh), inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.14); }
+html #view-quiz #qz-setup::before{ content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; overflow:hidden; pointer-events:none;
+  background:radial-gradient(60% 50% at 100% 0%,rgba(255,94,126,.22),transparent 70%), radial-gradient(55% 45% at 0% 100%,rgba(59,130,246,.2),transparent 70%); }
+.qz-mode{ display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:.95rem; padding:6px 14px; border-radius:99px; background:var(--g-brand); color:#fff; box-shadow:0 8px 20px -10px rgba(139,92,246,.8); margin-bottom:4px; }
+.qz-mode i{ width:7px; height:7px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.35); }
 #print{ padding:8px 0 120px; margin-top:-70px; scroll-margin-top:90px; }
 #print[hidden]{ display:none !important; }
 .pr-head{ border-top:1px solid var(--ln); padding-top:34px; margin-bottom:8px; }
@@ -522,6 +532,7 @@ html body #view-quiz button.qz-go, html body #view-quiz .qz-cta .qz-go{ color:#0
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qzG" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs></svg>
 <!-- ===== 1) الإعداد ===== -->
       <div id="qz-setup" class="qz-wrap">
+        <div class="qz-mode"><i></i>الاختبار التفاعلي</div>
         
 
         <div id="qz-insight" class="qz-insight hidden"></div>
