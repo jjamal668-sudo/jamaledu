@@ -228,7 +228,7 @@ function answerText(i,qt,it){ var p=P[i], ans=bestSentences(p.x,qt,it), x=p.x;
     var mx=function(a){ var m=a.match(/\((\d)\)/g)||[]; return m.length?Math.max.apply(null,m.map(function(z){ return +z.replace(/\D/g,''); })):0; };
     var j=i+1;
     while(P[j]&&P[j].l===p.l&&ans.length<1100){ var nx=P[j].x, want='('+(mx(ans)+1)+')', w=nx.indexOf(want);
-      if(/^\s*\((\d|[٠-٩])\)/.test(nx)){ ans+=' '+nx; } else if(w>=0&&w<700&&/\(1\)/.test(nx.slice(0,w))){ ans+=' '+nx.slice(w); } else { break; } j++; }
+      if(/^\s*\((\d|[٠-٩])\)/.test(nx)){ ans+=' '+nx; } else if(w>=0&&w<700&&/\(1\)/.test(nx.slice(0,w))){ ans+=' '+nx.slice(w); } else if(ans.length<200){ ans+=' '+nx; } else { break; } j++; }
     var cut=ans.slice(ans.search(/\((1|١)\)/)+3).search(/\*\s*(شاهد من|الممارسات)|ماذا نتعلم من هذا الشاهد|نشاط \(|(ثانيا|ثالثا|رابعا|خامسا|سادسا):/);
     if(cut>=0){ ans=ans.slice(0,ans.search(/\((1|١)\)/)+3+cut); }
     ans=ans.trim(); }
@@ -236,7 +236,7 @@ function answerText(i,qt,it){ var p=P[i], ans=bestSentences(p.x,qt,it), x=p.x;
   /* لا نعرض أسئلة الأنشطة داخل الجواب */
   var c=ans.split(/\*\s*الممارسات|\*\s*شاهد من|-?نشاط \(/)[0].trim(); if(c.length>=25){ ans=c; }
   return ans; }
-function answerLocal(q,scope,nf){
+function answerLocal(q,scope,nf,unsure){
   var r=search(q,scope), qt=r.qt, top=r.res.filter(function(d){ return d.k==='p'; }), qbest=r.res.filter(function(d){ return d.k==='q'; })[0];
   var h='', best=top[0];
   var strong=best&&best._s>3.2&&best._cov>=.5;
@@ -245,7 +245,7 @@ function answerLocal(q,scope,nf){
     var el=add(h,'a'); bindA(el); return;
   }
   var p=P[best.i], ans=answerText(best.i,qt,r.it), l=L[p.l];
-  if(nf){ strong=false; } h+='<div class="lab'+(strong?'':' warn')+'">'+(nf?'الكتاب لا يجيب عن سؤالك مباشرة — هذا أقرب نص وجدته':(strong?'الجواب من كتابك':'أقرب ما وجدته في كتابك'))+'</div>';
+  if(nf||unsure){ strong=false; } h+='<div class="lab'+(strong?'':' warn')+'">'+(nf?'الكتاب لا يجيب عن سؤالك مباشرة — هذا أقرب نص وجدته':(strong?'الجواب من كتابك':'أقرب ما وجدته في كتابك'))+'</div>';
   h+='<p class="ans" data-say="'+esc(ans)+'">'+hl(ans,qt)+'</p>';
   h+='<div class="src"><span class="tag">'+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div>';
   h+='<div class="full" hidden>'+hl(p.x,qt)+'</div>';
@@ -265,7 +265,7 @@ function confident(q,r){ var p=r.res.filter(function(d){ return d.k==='p'; }), b
 function answer(q,scope){
   var r=search(q,scope), top=r.res.filter(function(d){ return d.k==='p'; }).slice(0,6);
   if(!top.length||top[0]._s<1.4||confident(q,r)||!window.fetch||location.protocol==='file:'){ return answerLocal(q,scope); }
-  answerLocal(q,scope);
+  answerLocal(q,scope,false,true);
   var wait=add('<div class="lab">أتأكد من الجواب من كتابك…</div><span class="typing"><i></i><i></i><i></i></span>','a');
   var ctl=window.AbortController?new AbortController():null; var tm=setTimeout(function(){ if(ctl){ ctl.abort(); } },12000);
   var pas=top.map(function(d){ var p=P[d.i]; return {x:answerText(d.i,r.qt,r.it)+' '+p.x,tag:lessonTag(p.l,p.p)}; });
