@@ -6,10 +6,10 @@
 import re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html', '404.html', 'skills/rulers_tree.html']
+PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html', '404.html', 'skills/rulers_tree.html', 'games/tf.html', 'progress.html']
 
 LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر نفسك'),
-         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب'), ('ask', 'ask.html', 'اسأل الكتاب')]
+         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب'), ('ask', 'ask.html', 'اسأل الكتاب'), ('progress', 'progress.html', 'تقدمي')]
 
 ICONS = {
  'home': '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
@@ -59,7 +59,7 @@ def tabs(cur):
 FOOT = ('<footer class="ft"><div class="ft-in">'
         '<div class="ft-brand"><a class="ft-logo" href="index.html"><i>ج</i><span>منصة جمال التعليمية</span></a>'
         '<p>عروض تفاعلية واختبارات ومهارات وألعاب في مكان واحد.<br>المنصة وسيلة للتعلّم ولا تغني عن الكتاب المدرسي.</p></div>'
-        '<div class="ft-links"><button type="button" class="shr" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة المنصة</button><a href="contact.html">اقتراح أو شكوى</a><a href="mailto:jamaledu.kw@gmail.com" dir="ltr">jamaledu.kw@gmail.com</a></div>'
+        '<div class="ft-links"><button type="button" class="shr" id="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>مشاركة المنصة</button><a href="progress.html">تقدمي</a><a href="contact.html">اقتراح أو شكوى</a><a href="mailto:jamaledu.kw@gmail.com" dir="ltr">jamaledu.kw@gmail.com</a></div>'
         '<div class="ft-copy">© ٢٠٢٦ إعداد أ. جمال بدر جمال</div>'
         '</div></footer>')
 

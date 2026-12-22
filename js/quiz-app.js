@@ -1673,6 +1673,11 @@ var UNITS = [
         m.last = r.pct; m.best = Math.max(m.best || 0, r.pct); m.n = (m.n || 0) + 1;
         qzMem.lessons[r.key] = m;
       });
+      /* آخر الأسئلة اللي غلط فيها الطالب، لصفحة «تقدمي» */
+      var seenQ = {};
+      qzMem.wrong = (qz.wrong || []).map(function(q){ return { k:q.lesson || '', q:String(q.q || ''), a:(q.opts && q.opts[q.a] != null) ? String(q.opts[q.a]) : '' }; })
+        .concat(qzMem.wrong || []).filter(function(w){ if(!w.q || seenQ[w.q]){ return false; } seenQ[w.q] = 1; return true; }).slice(0, 40);
+      qzMem.at = Date.now();
       qzSave(qzMem);
     }
 

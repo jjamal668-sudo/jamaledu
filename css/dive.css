@@ -180,3 +180,12 @@ a{ color:inherit; text-decoration:none; } img{ max-width:100%; display:block; } 
 .tank .chips button{ display:inline-flex; align-items:center; gap:7px; }
 .tank .chips button:not(:first-child)::before{ content:""; width:10px; height:10px; border-radius:50%; flex:none; box-shadow:0 0 0 1.5px rgba(255,243,220,.5); }
 .tank .chips button:nth-child(2)::before{ background:var(--u1); } .tank .chips button:nth-child(3)::before{ background:var(--u2); } .tank .chips button:nth-child(4)::before{ background:var(--u3); } .tank .chips button:nth-child(5)::before{ background:var(--u4); } .tank .chips button:nth-child(6)::before{ background:var(--u5); }
+
+/* اختبر نفسك على الرئيسية: رابط للاختبار الكامل فقط */
+.qz{ max-width:860px; }
+.qz h2{ font-size:clamp(3.2rem,9vw,6.4rem); line-height:1.3; }
+.qz .lead{ font-size:1.12rem; margin-top:10px; max-width:34em; }
+.qz .row2{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+/* ٨ ألعاب: صفان من ثلاث بعد أول صف */
+@media (min-width:821px){ .gg li:nth-child(6),.gg li:nth-child(7){ grid-column:span 2; } }
+.qz .pgl{ margin-top:16px; font-weight:700; } .qz .pgl a{ border-bottom:2px solid var(--sun); padding-bottom:2px; }

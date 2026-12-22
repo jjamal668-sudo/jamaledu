@@ -4,6 +4,8 @@
   var me=document.currentScript, BASE=(me&&me.src)?me.src.replace(/js\/lesson-frame\.js.*$/,''):'../';
   var path=location.pathname.replace(/\/index\.html$/,'.html').replace(/\/$/,'.html');
   var m=path.match(/lessons\/([^\/]+)\.html$/); var KEY=m?'lessons/'+m[1]+'.html':'';
+  /* يسجّل الدرس كمفتوح لصفحة «تقدمي» وعلامة «فتحته» في الرئيسية */
+  if(KEY){ try{ var sv=JSON.parse(localStorage.getItem('jmDive')||'{}')||{}; sv[KEY]=1; localStorage.setItem('jmDive',JSON.stringify(sv)); localStorage.setItem('jmLast',KEY); }catch(e){} }
   var css=''+
   '.jmf-h{position:fixed;z-index:2147483000;left:calc(env(safe-area-inset-left,0px) + 6px);top:50%;transform:translateY(-50%);width:34px;height:70px;border-radius:99px;border:0;padding:0;cursor:pointer;display:grid;place-items:center;'+
   'background:#06222B;box-shadow:0 0 0 1.5px rgba(255,243,220,.5);opacity:.86;transition:opacity .25s,transform .3s}'+

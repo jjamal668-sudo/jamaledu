@@ -98,49 +98,12 @@
 
   /* ---------- الألعاب: النرد يختار ---------- */
   (function(){
-    var X = { 'games/explorer.html':['--s3', 'pin', 'تجوال حر، لاعب واحد'], 'games/race.html':['#5A1712', 'car', 'سباق، لاعب واحد'], 'games/bank.html':['--s1', 'dice', 'لوحة ونرد وأراضٍ'], 'games/groups.html':['#C2461A', 'hourglass', 'مجموعات على شاشة الفصل'], 'games/auction.html':['--dk', 'gavel', 'مجموعات تتزايد على الكنوز'], 'games/dama.html':['#7A3A12', 'checkers', 'ضد المعلم أو صديقك'], 'games/xo.html':['--s2', 'xo', 'لاعبان على جهاز واحد'] };
+    var X = { 'games/explorer.html':['--s3', 'pin', 'تجوال حر، لاعب واحد'], 'games/race.html':['#5A1712', 'car', 'سباق، لاعب واحد'], 'games/tf.html':['#C2461A', 'watch', 'صح أو خطأ بمؤقت'], 'games/bank.html':['--s1', 'dice', 'لوحة ونرد وأراضٍ'], 'games/groups.html':['#C2461A', 'hourglass', 'مجموعات على شاشة الفصل'], 'games/auction.html':['--dk', 'gavel', 'مجموعات تتزايد على الكنوز'], 'games/dama.html':['#7A3A12', 'checkers', 'ضد المعلم أو صديقك'], 'games/xo.html':['--s2', 'xo', 'لاعبان على جهاز واحد'] };
     $('gg').innerHTML = G.map(function(g){ var m = X[g.u] || ['--s2', '', '']; return '<li><a href="' + BASE + esc(g.u) + '" style="--a:' + (m[0][0] === '#' ? m[0] : 'var(' + m[0] + ')') + '"><b>' + esc(g.t) + '</b><small>' + m[2] + '</small>' + (m[1] ? '<jm-art src="' + BASE + 'img/art/' + m[1] + '.svg"></jm-art>' : '<svg viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke-width="13"><path stroke="#FFF3DC" d="M10 34l40 44M50 34L10 78"/><circle cx="88" cy="36" r="22" stroke="#FFC24A"/></svg>') + '</a></li>'; }).join('');
     var dc = $('dc'), nm = $('gn'), ds = $('gd'), go = $('gp'), cur = 0, busy = false;
     function show(i){ cur = i; nm.textContent = G[i].t; ds.textContent = G[i].d; go.href = BASE + G[i].u; }
     function roll(){ if(busy || G.length < 2){ return; } var to; do{ to = Math.random() * G.length | 0; }while(to === cur); if(calm){ show(to); return; } busy = true; dc.classList.remove('go'); dc.offsetWidth; dc.classList.add('go'); var k = 0, tm = setInterval(function(){ nm.textContent = G[(cur + ++k) % G.length].t; }, 85); setTimeout(function(){ clearInterval(tm); show(to); busy = false; }, 880); }
     if(G.length){ show(0); } dc.onclick = roll; $('gr').onclick = roll;
-  })();
-
-  /* ---------- اختبر نفسك: صح أو خطأ مع عدّاد وقت ---------- */
-  (function(){
-    var T = $('tank'), Q = window.BQ || [], unit = +(get('jmBU') || 0), AIR = 40, air, sc, q, pool, miss, run = false, last, raf, lock = false;
-    var NM = ['كل المنهج', 'الوحدة ١', 'الوحدة ٢', 'الوحدة ٣', 'الوحدة ٤', 'الوحدة ٥'];
-    function best(){ return +(get('jmBest') || 0); }
-    var shown = -1;
-    function clock(){ var n = Math.max(0, Math.ceil(air)), e = $('tm'); if(!e){ return; } $('tb').style.transform = 'scaleX(' + Math.max(0, air) / AIR + ')'; if(n !== shown){ shown = n; e.textContent = AR(n); T.classList.toggle('low', n <= 10); } }
-    function home(){
-      T.classList.remove('low');
-      T.innerHTML = '<div class="mid"><div class="big st">من أي وحدة؟</div><div class="chips">' + NM.map(function(t, i){ return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === unit) + '">' + t + '</button>'; }).join('') + '</div><div class="row2" style="margin-top:10px"><button type="button" class="b" id="bgo">ابدأ</button></div>' + (best() ? '<p class="un">أفضل نتيجة لك: ' + AR(best()) + '</p>' : '') + '</div>';
-      T.querySelectorAll('.chips button').forEach(function(b){ b.onclick = function(){ unit = +b.dataset.n; put('jmBU', unit); T.querySelectorAll('.chips button').forEach(function(c){ c.setAttribute('aria-pressed', c === b); }); }; });
-      $('bgo').onclick = start;
-    }
-    function start(){
-      pool = Q.filter(function(x){ return !unit || x[0] === unit; }); for(var i = pool.length - 1; i > 0; i--){ var j = Math.random() * (i + 1) | 0, z = pool[i]; pool[i] = pool[j]; pool[j] = z; }
-      sc = 0; air = AIR; shown = -1; miss = []; run = true; lock = false;
-      T.innerHTML = '<div class="hd"><span><b id="tm"></b> ثانية</span><span>إجابات صحيحة <b id="bs">٠</b></span></div><div class="tbar"><i id="tb"></i></div><div class="mid"><p class="un" id="bt"></p><p class="qq" id="bq" aria-live="polite"></p><p class="fb" id="bf"></p></div><div class="two"><button type="button" id="by">صح</button><button type="button" class="n" id="bn">خطأ</button></div>';
-      $('by').onclick = function(){ ans(1); }; $('bn').onclick = function(){ ans(0); };
-      next(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
-      if(innerWidth < 900){ T.scrollIntoView({ block:'center', behavior:calm ? 'auto' : 'smooth' }); }
-    }
-    function next(){ if(!pool.length){ return end(true); } q = pool.pop(); $('bq').textContent = q[1]; $('bt').textContent = NM[q[0]]; lock = false; }
-    function ans(a){
-      if(lock || !run){ return; } lock = true; var ok = a === q[2], f = $('bf');
-      if(ok){ sc++; air = Math.min(AIR, air + 2.5); $('bs').textContent = AR(sc); f.className = 'fb g'; f.textContent = 'صحيح'; } else { air -= 4; miss.push(q); f.className = 'fb r'; f.textContent = q[2] ? 'العبارة صحيحة' : 'العبارة خاطئة'; if(navigator.vibrate){ navigator.vibrate(60); } }
-      setTimeout(function(){ if(!run){ return; } f.textContent = ''; next(); }, ok ? 280 : 1100);
-    }
-    function tick(ms){ if(!run){ return; } var d = (ms - last) / 1000; last = ms; if(d < 1 && !document.hidden){ air -= d; } clock(); if(air <= 0){ return end(false); } raf = requestAnimationFrame(tick); }
-    function end(all){
-      run = false; cancelAnimationFrame(raf); T.classList.remove('low'); var nb = sc > best(); if(nb){ put('jmBest', sc); }
-      T.innerHTML = '<div class="mid"><p class="un">' + (all ? 'أجبت عن كل الأسئلة' : 'انتهى الوقت') + (nb && sc ? ' — وهذه أفضل نتيجة لك' : '') + '</p><div class="big res">' + AR(sc) + '</div><p class="un">إجابة صحيحة · ' + NM[unit] + '</p>' + (miss.length ? '<ul class="miss" tabindex="0" aria-label="ما أخطأت فيه">' + miss.map(function(m){ return '<li><b>' + (m[2] ? 'صحيحة: ' : 'خاطئة: ') + '</b>' + esc(m[1]) + '</li>'; }).join('') + '</ul>' : '') + '<div class="row2"><button type="button" class="b" id="ba">مرة ثانية</button><button type="button" class="b ln" id="bh">شارك نتيجتك</button></div></div>';
-      $('ba').onclick = home; $('bh').onclick = function(){ var d = { title:'تحدي صح وخطأ — منصة جمال', text:'نتيجتي ' + AR(sc) + ' إجابة صحيحة في «تحدي صح وخطأ». كم نتيجتك أنت؟', url:'https://jamaledu.com/#breath' }; if(navigator.share){ navigator.share(d).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(d.text + ' ' + d.url).then(function(){ $('bh').textContent = 'نُسخت النتيجة'; }, function(){}); } };
-    }
-    document.addEventListener('keydown', function(e){ if(!run || e.target.closest('input,textarea')){ return; } if(e.key === 'ArrowRight'){ ans(1); } if(e.key === 'ArrowLeft'){ ans(0); } });
-    home();
   })();
 
   /* ---------- اسأل الكتاب: يفتح المساعد بالسؤال مباشرة ---------- */
