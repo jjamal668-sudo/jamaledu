@@ -137,7 +137,7 @@ function stem(w){
 function toks(s,keepStop){ var a=norm(s).split(' '), o=[]; for(var i=0;i<a.length;i++){ var w=a[i]; if(!w){ continue; } if(!keepStop&&(STOP[w]||w.length<2)){ continue; } o.push(stem(w)); } return o; }
 /* ---------- الفهرس (BM25) ---------- */
 var DOCS=[], DF={}, AVG=0;
-function addDoc(o,text,boostText){ var t=toks(text+' '+(boostText||'')), tf={}; t.forEach(function(w){ tf[w]=(tf[w]||0)+1; }); o.tf=tf; o.len=t.length; o.n=' '+norm(text)+' '; Object.keys(tf).forEach(function(w){ DF[w]=(DF[w]||0)+1; }); AVG+=t.length; DOCS.push(o); }
+function addDoc(o,text,boostText){ var t=toks(text+' '+(boostText||'')), tf={}, rt={}; t.forEach(function(w){ tf[w]=(tf[w]||0)+1; var r=ROOT(w); if(r){ rt[r]=(rt[r]||0)+1; } }); o.rt=rt; o.tf=tf; o.len=t.length; o.n=' '+norm(text)+' '; Object.keys(tf).forEach(function(w){ DF[w]=(DF[w]||0)+1; }); AVG+=t.length; DOCS.push(o); }
 P.forEach(function(p,i){ var pen=/سنتعلم في هذا الدرس/.test(p.x)?.3:(/(الممارسات|نشاط \(|نشاط\(|ماذا نتعلم من هذا)/.test(p.x)?.5:1); addDoc({k:'p',i:i,l:p.l,pen:pen},p.x,L[p.l].t); });
 var NP=DOCS.length;
 Q.forEach(function(q,i){ addDoc({k:'q',i:i,l:q.l},q.q+' '+q.a); });
@@ -146,7 +146,10 @@ function idf(w){ var n=DF[w]||0; return Math.log(1+(DOCS.length-n+.5)/(n+.5)); }
 function bm25(d,qt){ var s=0, k1=1.25, b=.72; for(var i=0;i<qt.length;i++){ var w=qt[i], f=d.tf[w], wt=1;
     /* صيغة قريبة من نفس الجذر: هجرة ↔ هاجر */
     if(!f){ var v=VAR(w); if(v&&d.tf[v]){ f=d.tf[v]; w=v; wt=.8; } }
+    if(!f){ var r=ROOT(w); if(r&&d.rt&&d.rt[r]){ f=d.rt[r]; wt=.7; } }
     if(!f){ continue; } s+=wt*idf(w)*f*(k1+1)/(f+k1*(1-b+b*d.len/AVG)); } return s; }
+/* جذر تقريبي: نحافظ/الحفاظ/حفظ ← حفظ، هاجر/هجرة ← هجر */
+function ROOT(w){ if(w.length===5&&/^[نيت]/.test(w)&&w.charAt(2)==='ا'){ w=w.slice(1); } if(w.length===4&&(w.charAt(1)==='ا'||w.charAt(2)==='ا')){ return w.replace(/^(.)ا/,'$1').replace(/^(..)ا/,'$1'); } return w.length===3?w:''; }
 function VAR(w){ if(w.length===3){ return w.charAt(0)+'ا'+w.slice(1); } if(w.length===4&&w.charAt(1)==='ا'){ return w.charAt(0)+w.slice(2); } return ''; }
 /* كلمات تحدد نوع السؤال لا موضوعه: تُستبعد من البحث وتُستخدم لتفضيل الفقرة التي فيها الجواب */
 var IWORDS={'اسباب':'why','سبب':'why','عوامل':'why','دوافع':'why','لماذا':'why','ليش':'why','نتايج':'res','نتيجه':'res','اثار':'res','ترتب':'res'};
@@ -161,7 +164,7 @@ function intent(q){ var n=norm(q);
   return 'gen'; }
 var CUE={ when:/(\d{3,4}|عام|سنه|القرن)/, why:/(بسبب|لان|نتيجه|ادي|يعود|اسباب|اسهم|ساعد|ادت|دفع|بحثا عن|عوامل)/, res:/(ادي|ادت|نتج|نتيجه|اسفر|ترتب|اسهم|اثر|ساعد)/, def:/(هو|هي|يقصد|يعرف|:)/, who:/(الشيخ|الحاكم|الامير|ال صباح)/ };
 /* أقوى دليل: جملة واحدة فيها الموضوع كله مع كلمة سبب (بسبب، بحثًا عن…) أو نتيجة (أدى، نتج…) */
-var STRONG={ why:/(بسبب|لان |يعود الي|بحثا عن|نتيجه ل|دفعت?هم|من اسباب|اسباب|عوامل|دوافع)/, res:/(ادي الي|ادت الي|نتج عن|نتج|اسفر|ترتب علي|من نتايج|اثار)/ };
+var STRONG={ why:/(بسبب|لان |يعود الي|بحثا عن|نتيجه ل|دفعت?هم|من اسباب|اسباب|عوامل|دوافع| لذلك | ولذلك | لهذا )/, res:/(ادي الي|ادت الي|نتج عن|نتج|اسفر|ترتب علي|من نتايج|اثار|مما اسهم|مما ادي|اسهم في)/ };
 function causeBoost(x,qt,it){ var best=1, ss=sentences(x);
   for(var i=0;i<ss.length;i++){ var n=' '+norm(ss[i])+' ', t=toks(ss[i]), hit=0;
     qt.forEach(function(w){ if(t.indexOf(w)>=0||(VAR(w)&&t.indexOf(VAR(w))>=0)){ hit++; } });
@@ -179,7 +182,7 @@ function search(q,scope){
   var it=intent(q), res=[];
   DOCS.forEach(function(d){ if(scope!==''&&L[d.l].u!==+scope){ return; } var s=bm25(d,qt); if(s<=0){ return; }
     phr.forEach(function(ph){ if(d.n.indexOf(ph)>=0){ s+=2.2; } });
-    var cov=0; qt.forEach(function(w){ if(d.tf[w]||(VAR(w)&&d.tf[VAR(w)])){ cov++; } }); s*=.55+.45*cov/qt.length;
+    var cov=0; qt.forEach(function(w){ if(d.tf[w]||(VAR(w)&&d.tf[VAR(w)])||(ROOT(w)&&d.rt[ROOT(w)])){ cov++; } }); s*=.55+.45*cov/qt.length;
     if(d.k==='p'&&it==='def'){ var m=d.n; qt.forEach(function(w){ if(new RegExp(w+'[^ ]{0,3} ?(هو|هي|يقصد|:)').test(P[d.i].x.replace(/[ً-ْ]/g,'').replace(/[أإآ]/g,'ا'))){ s*=1.35; } }); }
     /* سؤال «أسباب/لماذا» أو «نتائج»: الفقرة التي فيها كلمات السبب أو النتيجة أقرب للجواب */
     if(d.k==='p'&&(it==='why'||it==='res')){ s*=causeBoost(P[d.i].x,qt,it); }
@@ -189,7 +192,7 @@ function search(q,scope){
   return {qt:qt,it:it,res:res};
 }
 function bestSentences(x,qt,it){
-  var ss=sentences(x), sc=ss.map(function(s,i){ var t=toks(s), v=0, seen={}; t.forEach(function(w){ if(qt.indexOf(w)>=0&&!seen[w]){ v+=idf(w); seen[w]=1; } }); var n=norm(s); if(CUE[it]&&CUE[it].test(n)){ v*=1.3; } if(it==='def'&&/:/.test(s)){ v*=1.25; } return {i:i,v:v}; });
+  var ss=sentences(x), sc=ss.map(function(s,i){ var t=toks(s), v=0, seen={}; t.forEach(function(w){ if(qt.indexOf(w)>=0&&!seen[w]){ v+=idf(w); seen[w]=1; } }); var n=norm(s); if(CUE[it]&&CUE[it].test(n)){ v*=1.3; } if(STRONG[it]&&STRONG[it].test(' '+n+' ')){ v*=1.3; } if(it==='def'&&/:/.test(s)){ v*=1.25; } if(/نشاط|الممارسات|[؟?]\s*$/.test(s)){ v*=.3; } return {i:i,v:v}; });
   sc.sort(function(a,b){ return b.v-a.v; }); if(!sc.length||sc[0].v<=0){ return ss.slice(0,2).join(' '); }
   var top=sc[0].i, out=[ss[top]];
   if(it==='list'||it==='why'){ for(var j=top+1;j<Math.min(ss.length,top+4);j++){ out.push(ss[j]); } }
@@ -212,6 +215,27 @@ function ask(q){
   scrollEnd(qm);
   setTimeout(function(){ wait.remove(); answer(q,scopeSel.value); },380);
 }
+/* القوائم المرقمة: نعرض كل النقاط حتى لو انقسمت على فقرتين */
+function answerText(i,qt,it){ var p=P[i], ans=bestSentences(p.x,qt,it), x=p.x;
+  var LI=/\((1|١)\)\s*[^\s.(]/, body=x.split(/\*\s*الممارسات|نشاط \(/)[0];
+  /* الفقرة تنتهي بعنوان «...:» والقائمة في الفقرة التالية */
+  if(!LI.test(body)&&/:\s*$/.test(x.trim())&&P[i+1]&&P[i+1].l===p.l&&LI.test(P[i+1].x)&&/:\s*$/.test(ans.trim())){ var hd=(x.trim().match(/[^.:]*:\s*$/)||[''])[0].trim(); return (hd?hd+' ':'')+answerText(i+1,qt,'list'); }
+  var hasList=LI.test(body)&&(LI.test(ans)||/^(why|res|list)$/.test(it)||/(ابرزها|التالي|كالاتي|نوعين|نمطين|:)\s*$/.test(norm(ans)));
+  if(hasList){
+    var one=x.search(LI), ss=sentences(x), k=0, pos=0;
+    for(var t=0;t<ss.length;t++){ var at=x.indexOf(ss[t],pos); if(at<0){ break; } if(at+ss[t].length>one){ k=at; break; } pos=at+ss[t].length; }
+    ans=x.slice(k);
+    var mx=function(a){ var m=a.match(/\((\d)\)/g)||[]; return m.length?Math.max.apply(null,m.map(function(z){ return +z.replace(/\D/g,''); })):0; };
+    var j=i+1;
+    while(P[j]&&P[j].l===p.l&&ans.length<1100){ var nx=P[j].x, want='('+(mx(ans)+1)+')', w=nx.indexOf(want);
+      if(/^\s*\((\d|[٠-٩])\)/.test(nx)){ ans+=' '+nx; } else if(w>=0&&w<700&&/\(1\)/.test(nx.slice(0,w))){ ans+=' '+nx.slice(w); } else { break; } j++; }
+    var cut=ans.slice(ans.search(/\((1|١)\)/)+3).search(/\*\s*(شاهد من|الممارسات)|ماذا نتعلم من هذا الشاهد|نشاط \(|(ثانيا|ثالثا|رابعا|خامسا|سادسا):/);
+    if(cut>=0){ ans=ans.slice(0,ans.search(/\((1|١)\)/)+3+cut); }
+    ans=ans.trim(); }
+  else if(it==='list'&&P[i+1]&&P[i+1].l===p.l&&sentences(ans).length<3&&/(\(\d\)|:|●)/.test(ans)){ ans+=' '+sentences(P[i+1].x).slice(0,3-sentences(ans).length).join(' '); }
+  /* لا نعرض أسئلة الأنشطة داخل الجواب */
+  var c=ans.split(/\*\s*الممارسات|\*\s*شاهد من|-?نشاط \(/)[0].trim(); if(c.length>=25){ ans=c; }
+  return ans; }
 function answerLocal(q,scope,nf){
   var r=search(q,scope), qt=r.qt, top=r.res.filter(function(d){ return d.k==='p'; }), qbest=r.res.filter(function(d){ return d.k==='q'; })[0];
   var h='', best=top[0];
@@ -220,8 +244,7 @@ function answerLocal(q,scope,nf){
     h='<div class="lab warn">ما لقيت هذا في كتابك</div><p class="ans">ما لقيت جوابًا واضحًا لسؤالك في كتاب الصف العاشر. جرّب تكتبه بكلمات ثانية، أو اذكر اسم الدرس أو المصطلح.</p>';
     var el=add(h,'a'); bindA(el); return;
   }
-  var p=P[best.i], ans=bestSentences(p.x,qt,r.it), l=L[p.l];
-  if(r.it==='list'&&P[best.i+1]&&P[best.i+1].l===p.l&&sentences(ans).length<3&&/(\(\d\)|:|●)/.test(ans)){ var nx=sentences(P[best.i+1].x).slice(0,3-sentences(ans).length).join(' '); ans+=' '+nx; }
+  var p=P[best.i], ans=answerText(best.i,qt,r.it), l=L[p.l];
   if(nf){ strong=false; } h+='<div class="lab'+(strong?'':' warn')+'">'+(nf?'الكتاب لا يجيب عن سؤالك مباشرة — هذا أقرب نص وجدته':(strong?'الجواب من كتابك':'أقرب ما وجدته في كتابك'))+'</div>';
   h+='<p class="ans" data-say="'+esc(ans)+'">'+hl(ans,qt)+'</p>';
   h+='<div class="src"><span class="tag">'+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div>';
