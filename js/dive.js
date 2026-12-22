@@ -64,13 +64,20 @@
     U.forEach(function(u, i){
       var p = u.title.split(':'), a = p[0].trim(), b = (p[1] || '').trim(), got = u.lessons.filter(function(l){ return seen[l.url]; }).length;
       html += '<section class="z" id="u' + u.id + '" style="--c:var(' + DEEP[i % 5] + ')"><div class="w in"><div class="un-h">' + (UART[u.id] ? '<jm-art src="' + BASE + 'img/art/' + UART[u.id] + '.svg"></jm-art>' : '') + '<div><span class="nm">' + esc(u.name) + '</span><h2 class="big">' + esc(a) + '</h2>' + (b ? '<p>' + esc(b) + '</p>' : '') +
-        (got ? '<span class="got">فتحت ' + AR(got) + ' من ' + AR(u.lessons.length) + '</span>' : '') + '</div></div><ul class="sh">' +
+        (got ? '<span class="got">فتحت ' + AR(got) + ' من ' + AR(u.lessons.length) + '</span>' : '') + '</div></div>' +
+        '<button type="button" class="ut" aria-expanded="false" aria-controls="ub' + u.id + '"><span class="ut-o">اعرض الدروس</span><span class="ut-c">إخفاء الدروس</span><small>' + words(u.lessons.length) + '</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>' +
+        '<div class="ub" id="ub' + u.id + '" hidden><ul class="sh">' +
         u.lessons.map(function(l){ var s = seen[l.url]; return '<li><a href="' + BASE + l.url + '" data-u="' + l.url + '"><span class="i' + (s ? ' ok' : '') + '">' + (s ? DONE : PLAY) + '</span><span><span class="tg">' + esc(l.tag) + (s ? ' · فتحته' : '') + '</span><span class="tt">' + esc(l.title) + '</span></span></a></li>'; }).join('') +
-        '</ul>' + (SOLS[u.id] ? '<a class="sol" href="' + BASE + SOLS[u.id] + '#unit=' + u.id + '">حلول الوحدة من الكتاب</a>' : '') + '</div></section>';
+        '</ul>' + (SOLS[u.id] ? '<a class="sol" href="' + BASE + SOLS[u.id] + '#unit=' + u.id + '">حلول الوحدة من الكتاب</a>' : '') + '</div></div></section>';
     });
     $('units').innerHTML = html;
   }
   units();
+  /* على الجوال: كل وحدة مطوية، والطالب يفتحها بزر */
+  function openU(id, on){ var b = document.querySelector('[aria-controls="ub' + id + '"]'), d = $('ub' + id); if(!b || !d){ return; } on = on === undefined ? b.getAttribute('aria-expanded') !== 'true' : on; b.setAttribute('aria-expanded', on); d.hidden = !on; }
+  $('units').addEventListener('click', function(e){ var b = e.target.closest('.ut'); if(b){ openU(b.getAttribute('aria-controls').slice(2)); } });
+  (function(){ var l = get('jmLast'); U.forEach(function(u){ u.lessons.forEach(function(x){ if(x.url === l){ openU(u.id, true); } }); }); var m = /^#u(\d+)$/.exec(location.hash); if(m){ openU(m[1], true); } })();
+  $('go1').addEventListener('click', function(){ var m = /#u(\d+)$/.exec(this.getAttribute('href')); if(m){ openU(m[1], true); } });
   $('units').addEventListener('click', function(e){ var a = e.target.closest('a[data-u]'); if(a){ seen[a.dataset.u] = 1; put('jmDive', JSON.stringify(seen)); put('jmLast', a.dataset.u); } });
   /* العودة لآخر درس */
   (function(){ var l = get('jmLast'), t = null; U.forEach(function(u){ u.lessons.forEach(function(x){ if(x.url === l){ t = x; } }); }); if(!t){ return; } var g = $('go1'); g.href = BASE + t.url; g.textContent = 'أكمل: ' + (t.title.length > 26 ? t.title.slice(0, 26).replace(/\s+\S*$/, '') + '…' : t.title); })();

@@ -119,3 +119,44 @@ a{ color:inherit; text-decoration:none; } img{ max-width:100%; display:block; } 
 .un-h{ display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:clamp(12px,4vw,50px); } .un-h > div{ flex:1; min-width:0; display:grid; gap:4px; } .un-h jm-art{ flex:none; width:clamp(104px,25vw,320px); aspect-ratio:5/4; }
 @media (max-width:760px){ .un-h{ align-items:flex-start; } .un-h h2{ font-size:2.7rem; } }
 .un-h .nm{ color:#FFD27A; }
+
+/* الوحدات المطوية على الجوال */
+.ut{ display:none; }
+@media (max-width:820px){
+  #units .z{ padding-block:clamp(44px,9vw,64px); }
+  #units .un-h{ margin-bottom:14px; }
+  #units .un-h jm-art{ width:clamp(84px,22vw,120px); }
+  .ut{ display:flex; align-items:center; gap:10px; width:100%; min-height:54px; padding:10px 18px; border:2px solid rgba(255,243,220,.55); border-radius:999px; background:rgba(255,243,220,.08); color:var(--cream); font:inherit; font-weight:700; font-size:1.05rem; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .ut small{ font-size:.9rem; font-weight:600; opacity:.85; margin-inline-start:auto; }
+  .ut svg{ width:22px; height:22px; flex:none; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s; }
+  .ut .ut-c{ display:none; }
+  .ut[aria-expanded="true"]{ background:var(--cream); color:var(--dk); border-color:var(--cream); }
+  .ut[aria-expanded="true"] .ut-o{ display:none; } .ut[aria-expanded="true"] .ut-c{ display:inline; }
+  .ut[aria-expanded="true"] svg{ transform:rotate(180deg); }
+  .ub{ margin-top:12px; }
+}
+@media (min-width:821px){ .ub[hidden]{ display:block; } }
+
+/* المهارات: نص أوضح، وسهم يبيّن أن كل مهارة رابط */
+.lamp li a{ color:#CFE3DF; }
+.lamp li a::after{ content:"←"; display:inline-block; margin-inline-start:.35em; font-family:var(--f); font-weight:700; font-size:.55em; vertical-align:middle; color:var(--sun); opacity:.75; transition:transform .2s, opacity .2s; }
+.lamp li.on a::after,.lamp li a:hover::after{ opacity:1; transform:translateX(-4px); }
+@media (max-width:820px){
+  /* الصورة الثابتة أصغر، وحافتها تتلاشى بدل ما تقص النص */
+  .scr{ padding-top:58px; } .scr .fr{ aspect-ratio:2/1; }
+  .scr::after{ content:""; position:absolute; left:0; right:0; bottom:-28px; height:28px; background:linear-gradient(var(--c),transparent); pointer-events:none; }
+  .lamp ol{ padding-top:30px; }
+}
+
+/* فراغات أقل على الجوال */
+@media (max-width:820px){
+  #breath{ padding-top:28px; padding-bottom:44px; }
+  .br .tank{ min-height:0; }
+  .br .tank:has(.tbar){ min-height:min(480px,70svh); }
+}
+
+/* اسم المنصة واضح فوق الشمس الصفراء على الجوال (الوضع النهاري) */
+@media (max-width:820px){
+  :root[data-theme="light"] .nav:not(.scrolled) .nav-in,:root[data-theme="light"] .nav:not(.scrolled) .nav-logo{ color:#3D0E0B; }
+  :root[data-theme="light"] .nav:not(.scrolled) .nav-logo i{ background:#5A1712; color:var(--cream); }
+}
