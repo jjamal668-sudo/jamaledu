@@ -86,7 +86,8 @@ body[data-page="games"] .nav:not(.scrolled) .nav-links a[aria-current]{ border-b
 @media (min-width:821px) and (max-width:1100px){ .nav-links a{ margin-inline:6px; } .sbtn span,.sbtn kbd{ display:none; } }
 .srch-ask{ --c:var(--kor); background:color-mix(in srgb,var(--kor) 12%,transparent) !important; }
 
-@media (max-width:820px){ .tabbar{ grid-template-columns:repeat(6,minmax(0,1fr)) !important; } }
+/* الشريط السفلي: كل الأزرار تتوزع على العرض كامل مهما كان عددها */
+@media (max-width:820px){ .tabbar{ grid-template-columns:none !important; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); } .tabbar a{ min-width:0; white-space:nowrap; } }
 
 /* ست روابط في القائمة على الشاشات المتوسطة */
 @media (min-width:821px) and (max-width:1060px){ .nav-logo span{ display:none; } }
