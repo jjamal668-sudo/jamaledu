@@ -57,13 +57,13 @@
 
   /* ---------- الدروس: علامة صح على الدرس الذي فتحه الطالب ---------- */
   var SOLS = { 1:'solutions/u1u2.html', 2:'solutions/u1u2.html', 3:'solutions/u3u4.html', 4:'solutions/u3u4.html', 5:'solutions/u5.html' }, UART = { 1:'amphora', 2:'flag', 3:'compass', 4:'pin', 5:'scales' }, DEEP = ['--s2', '--s3', '--s3b', '--s4', '--s5'];
-  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 5.6v12.8a1 1 0 0 1-1.55.83L4.6 12.83a1 1 0 0 1 0-1.66l9.35-6.4a1 1 0 0 1 1.55.83z"/></svg>', DONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.8 10 17.6 19.5 7"/></svg>';
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></svg>', DONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.8 10 17.6 19.5 7"/></svg>';
   function words(n){ return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : AR(n) + (n <= 10 ? ' دروس' : ' درسًا'); }
   function units(){
     var html = '';
     U.forEach(function(u, i){
       var p = u.title.split(':'), a = p[0].trim(), b = (p[1] || '').trim(), got = u.lessons.filter(function(l){ return seen[l.url]; }).length;
-      html += '<section class="z" id="u' + u.id + '" style="--c:var(' + DEEP[i % 5] + ')"><div class="w in"><div class="un-h">' + (UART[u.id] ? '<jm-art src="' + BASE + 'img/art/' + UART[u.id] + '.svg"></jm-art>' : '') + '<div><span class="nm">' + esc(u.name) + '</span><h2 class="big">' + esc(a) + '</h2>' + (b ? '<p>' + esc(b) + '</p>' : '') +
+      html += '<section class="z" id="u' + u.id + '" style="--c:var(' + DEEP[i % 5] + ');--uc:var(--u' + u.id + ');--ut:var(--u' + u.id + 't)"><div class="w in"><div class="un-h">' + (UART[u.id] ? '<jm-art src="' + BASE + 'img/art/' + UART[u.id] + '.svg"></jm-art>' : '') + '<div><span class="nm">' + esc(u.name) + '</span><h2 class="big">' + esc(a) + '</h2>' + (b ? '<p>' + esc(b) + '</p>' : '') +
         (got ? '<span class="got">فتحت ' + AR(got) + ' من ' + AR(u.lessons.length) + '</span>' : '') + '</div></div>' +
         '<button type="button" class="ut" aria-expanded="false" aria-controls="ub' + u.id + '"><span class="ut-o">اعرض الدروس</span><span class="ut-c">إخفاء الدروس</span><small>' + words(u.lessons.length) + '</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></button>' +
         '<div class="ub" id="ub' + u.id + '" hidden><ul class="sh">' +
@@ -137,11 +137,14 @@
     function end(all){
       run = false; cancelAnimationFrame(raf); T.classList.remove('low'); var nb = sc > best(); if(nb){ put('jmBest', sc); }
       T.innerHTML = '<div class="mid"><p class="un">' + (all ? 'أجبت عن كل الأسئلة' : 'انتهى الوقت') + (nb && sc ? ' — وهذه أفضل نتيجة لك' : '') + '</p><div class="big res">' + AR(sc) + '</div><p class="un">إجابة صحيحة · ' + NM[unit] + '</p>' + (miss.length ? '<ul class="miss" tabindex="0" aria-label="ما أخطأت فيه">' + miss.map(function(m){ return '<li><b>' + (m[2] ? 'صحيحة: ' : 'خاطئة: ') + '</b>' + esc(m[1]) + '</li>'; }).join('') + '</ul>' : '') + '<div class="row2"><button type="button" class="b" id="ba">مرة ثانية</button><button type="button" class="b ln" id="bh">شارك نتيجتك</button></div></div>';
-      $('ba').onclick = home; $('bh').onclick = function(){ var d = { title:'اختبر نفسك — منصة جمال', text:'نتيجتي ' + AR(sc) + ' إجابة صحيحة في «اختبر نفسك». كم نتيجتك أنت؟', url:'https://jamaledu.com/#breath' }; if(navigator.share){ navigator.share(d).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(d.text + ' ' + d.url).then(function(){ $('bh').textContent = 'نُسخت النتيجة'; }, function(){}); } };
+      $('ba').onclick = home; $('bh').onclick = function(){ var d = { title:'تحدي صح وخطأ — منصة جمال', text:'نتيجتي ' + AR(sc) + ' إجابة صحيحة في «تحدي صح وخطأ». كم نتيجتك أنت؟', url:'https://jamaledu.com/#breath' }; if(navigator.share){ navigator.share(d).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(d.text + ' ' + d.url).then(function(){ $('bh').textContent = 'نُسخت النتيجة'; }, function(){}); } };
     }
     document.addEventListener('keydown', function(e){ if(!run || e.target.closest('input,textarea')){ return; } if(e.key === 'ArrowRight'){ ans(1); } if(e.key === 'ArrowLeft'){ ans(0); } });
     home();
   })();
+
+  /* ---------- اسأل الكتاب: يفتح المساعد بالسؤال مباشرة ---------- */
+  (function(){ var f = $('askf'); if(!f){ return; } f.addEventListener('submit', function(e){ e.preventDefault(); var q = $('askq').value.trim(); location.href = BASE + 'ask.html' + (q ? '#q=' + encodeURIComponent(q) : ''); }); })();
 
   /* ---------- الرجوع إلى الأعلى ---------- */
   (function(){

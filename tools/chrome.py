@@ -9,17 +9,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html', '404.html', 'skills/rulers_tree.html']
 
 LINKS = [('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر نفسك'),
-         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
+         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب'), ('ask', 'ask.html', 'اسأل الكتاب')]
 
 ICONS = {
  'home': '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
  'lessons': '<path d="M12 6.5C9.5 5 6.5 4.8 3.5 5.5v12c3-.7 6-.5 8.5 1 2.5-1.5 5.5-1.7 8.5-1v-12c-3-.7-6-.5-8.5 1z"/><path d="M12 6.5v12"/>',
  'quiz': '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/>',
  'skills': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ 'ask': '<path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z"/><path d="M9.8 9a2.2 2.2 0 1 1 3.1 2c-.6.3-.9.7-.9 1.3M12 14h.01"/>',
  'games': '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',
 }
 TABS = [('home', 'index.html', 'الرئيسية'), ('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر'),
-        ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
+        ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب'), ('ask', 'ask.html', 'اسأل')]
 
 HEAD = '''<meta name="theme-color" content="#06222B">
 <link rel="manifest" href="manifest.webmanifest">

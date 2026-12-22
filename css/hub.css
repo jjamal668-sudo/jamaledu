@@ -9,8 +9,8 @@ body .fc{ border-radius:10px; border-width:2px; }
 /* الدروس: خمسة أغلفة مسطّحة */
 body[data-page="lessons"] .books{ gap:clamp(8px,1vw,14px); padding:0; }
 html.lv-a body[data-page="lessons"] .book{ --b:var(--s1); background:var(--b); color:var(--bt,var(--cream)); border-radius:12px; box-shadow:none; max-width:none; aspect-ratio:4/5; }
-html.lv-a body[data-page="lessons"] .book:nth-child(1){ --b:var(--sun); --bt:var(--dk); } html.lv-a body[data-page="lessons"] .book:nth-child(2){ --b:#C2461A; }
-html.lv-a body[data-page="lessons"] .book:nth-child(3){ --b:#5A1712; } html.lv-a body[data-page="lessons"] .book:nth-child(4){ --b:var(--dk); } html.lv-a body[data-page="lessons"] .book:nth-child(5){ --b:var(--cream); --bt:var(--dk); }
+html.lv-a body[data-page="lessons"] .book:nth-child(1){ --b:var(--u1); --bt:var(--u1t); } html.lv-a body[data-page="lessons"] .book:nth-child(2){ --b:var(--u2); --bt:var(--u2t); }
+html.lv-a body[data-page="lessons"] .book:nth-child(3){ --b:var(--u3); --bt:var(--u3t); } html.lv-a body[data-page="lessons"] .book:nth-child(4){ --b:var(--u4); --bt:var(--u4t); } html.lv-a body[data-page="lessons"] .book:nth-child(5){ --b:var(--u5); --bt:var(--u5t); }
 html.lv-a body[data-page="lessons"] .books.has-on .book{ opacity:1 !important; filter:none !important; } html.lv-a body[data-page="lessons"] .book.on{ transform:translateY(-18px); box-shadow:none; }
 html.lv-a .book .cv{ padding:18px 16px 16px; } html.lv-a .cv small{ background:none; padding:0; font-size:.9rem; font-weight:700; opacity:1; }
 html.lv-a .cv b{ font-family:var(--fd); font-weight:400; font-size:clamp(1.55rem,2.2vw,2.15rem); line-height:1.25; text-shadow:none; } html.lv-a .cv em,html.lv-a .cv i{ opacity:1; }
