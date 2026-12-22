@@ -1,5 +1,5 @@
 /* منصة جمال — عامل الخدمة: يحفظ الصفحات والعروض لتعمل بدون إنترنت */
-var V = 'jm-v6';
+var V = 'jm-v7';
 var CORE = [
   'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
   'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css', 'css/sea.css', 'css/hub.css', 'css/dive.css', 'css/solutions.css', 'css/lesson-poster.css',
@@ -16,7 +16,7 @@ self.addEventListener('activate', function(e){
   if(self.registration.navigationPreload){ self.registration.navigationPreload.enable().catch(function(){}); }
   e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf('jm-')===0 && k!==V; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); }));
 });
-var PRE = {}, UPD = {};
+var PRE = {};
 function same(u){ return u.origin === self.location.origin; }
 self.addEventListener('fetch', function(e){
   var r = e.request; if(r.method !== 'GET'){ return; }
@@ -32,25 +32,14 @@ self.addEventListener('fetch', function(e){
   if(r.mode === 'navigate' || /\.html$|\/$/.test(u.pathname)){
     var hit = PRE[key]; delete PRE[key];
     var fresh = function(){ return Promise.resolve(e.preloadResponse).then(function(pre){ return pre || fetch(r); }); };
-    /* الصفحات: المحفوظة تظهر فورًا، والنسخة الأحدث تُجلب في الخلفية؛ وإن تغيّرت يظهر للزائر زر «تحديث» */
+    /* الصفحات: الشبكة أولًا فيصل الزائر دائمًا لآخر نسخة بلا أي رسالة؛ وإن تأخرت الشبكة أو انقطعت تظهر المحفوظة */
     e.respondWith(caches.match(key).then(function(m){
-      if(m && r.mode === 'navigate'){
-        var mc = m.clone();
-        e.waitUntil(fresh().then(function(res){
-          if(!res || !res.ok){ return; }
-          var a = mc.headers.get('etag'), b = res.headers.get('etag'), cp = res.clone();
-          var diff = (a && b) ? Promise.resolve(a !== b) : Promise.all([mc.text(), res.clone().text()]).then(function(t){ return t[0] !== t[1]; });
-          return diff.then(function(changed){
-            return caches.open(V).then(function(c){ return c.put(key, cp); }).then(function(){
-              if(changed){ var p = u.pathname; UPD[p] = 1; return self.clients.matchAll({ type:'window' }).then(function(cs){ cs.forEach(function(cl){ cl.postMessage({ type:'jm-updated', path:p }); }); }); }
-            });
-          });
-        }).catch(function(){}));
-        return m;
-      }
       var netP = (hit && Date.now() - hit.t < 20000) ? hit.p.catch(fresh) : fresh();
-      return netP.then(function(res){ if(res.ok){ var cp = res.clone(); caches.open(V).then(function(c){ c.put(key, cp); }); } return res; })
-        .catch(function(){ return m || caches.match(u.origin + u.pathname.replace(/\/$/, '/index.html')).then(function(m2){ return m2 || caches.match('offline.html'); }); });
+      var off = function(){ return m || caches.match(u.origin + u.pathname.replace(/\/$/, '/index.html')).then(function(m2){ return m2 || caches.match('offline.html'); }); };
+      var live = netP.then(function(res){ if(res.ok){ var cp = res.clone(); caches.open(V).then(function(c){ c.put(key, cp); }); } return res; });
+      if(!m){ return live.catch(off); }
+      /* شبكة بطيئة: بعد ٤ ثوانٍ نعرض المحفوظة، والجديدة تُحفظ للمرة القادمة */
+      return Promise.race([live, new Promise(function(ok){ setTimeout(function(){ ok(m); }, 4000); })]).catch(off);
     }));
     return;
   }
@@ -83,7 +72,6 @@ self.addEventListener('fetch', function(e){
 /* تحميل قائمة صفحات كاملة (مع ملفاتها المحلية) عند طلب «تشغيل بدون إنترنت» */
 self.addEventListener('message', function(e){
   var d = e.data || {};
-  if(d.type === 'jm-check'){ if(UPD[d.path] && e.source){ delete UPD[d.path]; e.source.postMessage({ type:'jm-updated', path:d.path }); } return; }
   if(d.type !== 'cache-all' || !d.urls){ return; }
   var src = e.source, done = 0, total = d.urls.length;
   caches.open(V).then(function(c){
