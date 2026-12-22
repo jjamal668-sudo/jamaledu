@@ -19,3 +19,4 @@
 :root:not([data-theme="light"]) .pg-w b{ color:#7FD8A0; }
 .pg-go{ display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 14px; }
 @media (max-width:620px){ .pg-sum{ grid-template-columns:minmax(0,1fr); } }
+.pg-bar{ display:flex; direction:rtl; } .pg-bar i{ flex:none; }
