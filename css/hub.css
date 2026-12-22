@@ -1,9 +1,7 @@
 /* ===== صفحات الأقسام بهوية «الغوص»: تُحمَّل آخر شيء ===== */
 body .phead p{ color:inherit; opacity:1; max-width:34em; } body .phead .kick{ color:inherit; -webkit-text-fill-color:currentColor; background:none; }
-.phead .obj{ top:-6px; width:auto; height:clamp(170px,23vw,290px); }
 @media (max-width:820px){
   body .phead{ padding-top:calc(env(safe-area-inset-top,0px) + 84px); }
-  .phead .obj{ position:static; display:block; width:auto; height:132px; margin:0 0 6px; }
 }
 body .fc{ border-radius:10px; border-width:2px; }
 .btn,.solb,.offb{ border-radius:10px !important; }
@@ -61,12 +59,15 @@ body[data-page="games"] .gl{ display:block; } body[data-page="games"] #list{ dis
 body[data-page="games"] .gm .im{ display:block; min-height:0; } body[data-page="games"] .gm .im :is(img,jm-art),body[data-page="games"] .gm .im svg{ display:block; }
 .ihead h2{ padding-bottom:.18em; }
 @media (max-width:700px){ html.lv-a body[data-page="lessons"] .books{ padding:26px var(--side) 4px; } html.lv-a body[data-page="lessons"] .book{ flex:0 0 168px; } }
-@media (max-width:820px){ body[data-page="quiz"] .phead .obj{ height:96px; } body[data-page="quiz"] .phead p{ display:none; } body[data-page="quiz"] .phead{ padding-top:calc(env(safe-area-inset-top,0px) + 74px); padding-bottom:42px !important; } }
+@media (max-width:820px){  body[data-page="quiz"] .phead p{ display:none; } body[data-page="quiz"] .phead{ padding-top:calc(env(safe-area-inset-top,0px) + 74px); padding-bottom:42px !important; } }
 body:has(.off) .nav-in{ background:var(--dk); }
 #view-quiz#view-quiz .qz-opt.ok,#view-quiz#view-quiz .qz-opt.no,#view-quiz#view-quiz .qz-opt.correct,#view-quiz#view-quiz .qz-opt.wrong{ color:#fff !important; -webkit-text-fill-color:#fff !important; }
 html[data-theme="dark"] body #view-quiz#view-quiz .qz-chip{ background:var(--card-2); }
 .phead .kick{ margin-bottom:12px !important; }
 /* الرسوم المتحركة بدل الصور */
-.phead .obj{ height:clamp(190px,25vw,320px); inset-inline-end:calc(var(--side) - 10px); }
-@media (max-width:820px){ .phead .obj{ height:150px; margin-inline-start:-10px; } body[data-page="quiz"] .phead .obj{ height:112px; } }
+@media (max-width:820px){   }
 .sk .im jm-art{ position:absolute; inset:0; width:100%; height:100%; }
+
+/* رأس القسم بلا صورة: العنوان يمينًا والشرح يسارًا */
+@media (min-width:821px){ .phead .wrap{ display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:clamp(30px,6vw,90px); } .phead .kick{ grid-column:1 / -1; } .phead h1{ grid-column:1; grid-row:2 / 4; align-self:center; } .phead p{ grid-column:2; grid-row:2; align-self:end; margin-top:0; } .phead :is(.offl,.filt){ grid-column:2; grid-row:3; align-self:start; } .phead .shelf{ grid-column:1 / -1; } body[data-page="quiz"] .phead p{ grid-row:2 / 4; align-self:center; } }
+@media (max-width:820px){ body[data-page] .phead .kick{ display:none; } }

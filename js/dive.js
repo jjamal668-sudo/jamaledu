@@ -1,4 +1,4 @@
-/* منصة جمال — رحلة الغوص: بحر حيّ، سمك، تحدّي النَّفَس، محار الدروس، كشّاف المهارات، نرد الألعاب */
+/* منصة جمال — الصفحة الرئيسية: بحر حيّ، اختبار سريع، قائمة الدروس، المهارات، الألعاب */
 (function(){
   'use strict';
   var $ = function(i){ return document.getElementById(i); }, R = document.documentElement;
@@ -55,17 +55,17 @@
     requestAnimationFrame(loop);
   })();
 
-  /* ---------- الدروس: كل درس محارة، والدرس المفتوح لؤلؤة ---------- */
-  var SOLS = { 1:'solutions/u1u2.html', 2:'solutions/u1u2.html', 3:'solutions/u3u4.html', 4:'solutions/u3u4.html', 5:'solutions/u5.html' }, DEEP = ['--s2', '--s3', '--s3b', '--s4', '--s5'];
-  var SHELL = '<svg viewBox="0 0 70 58" aria-hidden="true"><path fill="#E88F63" d="M35 55C22 55 4 40 3 25 2 12 17 3 35 3s33 9 32 22C66 40 48 55 35 55z"/><path fill="none" stroke="#A9502A" stroke-width="2.6" stroke-linecap="round" d="M35 52V9M30 51C22 40 17 28 17 14M40 51c8-11 13-23 13-37M25 49C14 41 8 32 8 23M45 49c11-8 17-17 17-26"/><path fill="#FFD9B8" d="M24 53c6-4 16-4 22 0-6 5-16 5-22 0z"/></svg>';
+  /* ---------- الدروس: علامة صح على الدرس الذي فتحه الطالب ---------- */
+  var SOLS = { 1:'solutions/u1u2.html', 2:'solutions/u1u2.html', 3:'solutions/u3u4.html', 4:'solutions/u3u4.html', 5:'solutions/u5.html' }, UART = { 1:'amphora', 2:'flag', 3:'compass', 4:'pin', 5:'scales' }, DEEP = ['--s2', '--s3', '--s3b', '--s4', '--s5'];
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 5.6v12.8a1 1 0 0 1-1.55.83L4.6 12.83a1 1 0 0 1 0-1.66l9.35-6.4a1 1 0 0 1 1.55.83z"/></svg>', DONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.8 10 17.6 19.5 7"/></svg>';
   function words(n){ return n === 1 ? 'درس واحد' : n === 2 ? 'درسان' : AR(n) + (n <= 10 ? ' دروس' : ' درسًا'); }
   function units(){
     var html = '';
     U.forEach(function(u, i){
       var p = u.title.split(':'), a = p[0].trim(), b = (p[1] || '').trim(), got = u.lessons.filter(function(l){ return seen[l.url]; }).length;
-      html += '<section class="z" id="u' + u.id + '" style="--c:var(' + DEEP[i % 5] + ')"><div class="w in"><div class="un-h"><span class="nm">' + esc(u.name) + '</span><h2 class="big">' + esc(a) + '</h2>' + (b ? '<p>' + esc(b) + '</p>' : '') +
-        '<span class="pearls" aria-label="فتحت ' + AR(got) + ' من ' + AR(u.lessons.length) + '">' + u.lessons.map(function(l){ return '<i' + (seen[l.url] ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div><ul class="sh">' +
-        u.lessons.map(function(l){ var s = seen[l.url]; return '<li><a href="' + BASE + l.url + '" data-u="' + l.url + '"><span class="i">' + (s ? '<img src="' + BASE + 'img/art/pearl.svg" alt="" width="78" height="60" loading="lazy">' : SHELL) + '</span><span><span class="tg">' + esc(l.tag) + (s ? ' · فتحته' : '') + '</span><span class="tt">' + esc(l.title) + '</span></span></a></li>'; }).join('') +
+      html += '<section class="z" id="u' + u.id + '" style="--c:var(' + DEEP[i % 5] + ')"><div class="w in"><div class="un-h">' + (UART[u.id] ? '<jm-art src="' + BASE + 'img/art/' + UART[u.id] + '.svg"></jm-art>' : '') + '<div><span class="nm">' + esc(u.name) + '</span><h2 class="big">' + esc(a) + '</h2>' + (b ? '<p>' + esc(b) + '</p>' : '') +
+        (got ? '<span class="got">فتحت ' + AR(got) + ' من ' + AR(u.lessons.length) + '</span>' : '') + '</div></div><ul class="sh">' +
+        u.lessons.map(function(l){ var s = seen[l.url]; return '<li><a href="' + BASE + l.url + '" data-u="' + l.url + '"><span class="i' + (s ? ' ok' : '') + '">' + (s ? DONE : PLAY) + '</span><span><span class="tg">' + esc(l.tag) + (s ? ' · فتحته' : '') + '</span><span class="tt">' + esc(l.title) + '</span></span></a></li>'; }).join('') +
         '</ul>' + (SOLS[u.id] ? '<a class="sol" href="' + BASE + SOLS[u.id] + '#unit=' + u.id + '">حلول الوحدة من الكتاب</a>' : '') + '</div></section>';
     });
     $('units').innerHTML = html;
@@ -99,22 +99,23 @@
     if(G.length){ show(0); } dc.onclick = roll; $('gr').onclick = roll;
   })();
 
-  /* ---------- نَفَس واحد: الماء يرتفع، وكل إجابة صحيحة تعطيك هواء ---------- */
+  /* ---------- اختبر نفسك: صح أو خطأ مع عدّاد وقت ---------- */
   (function(){
     var T = $('tank'), Q = window.BQ || [], unit = +(get('jmBU') || 0), AIR = 40, air, sc, q, pool, miss, run = false, last, raf, lock = false;
     var NM = ['كل المنهج', 'الوحدة ١', 'الوحدة ٢', 'الوحدة ٣', 'الوحدة ٤', 'الوحدة ٥'];
     function best(){ return +(get('jmBest') || 0); }
-    function y(p){ T.style.setProperty('--y', p + '%'); }
+    var shown = -1;
+    function clock(){ var n = Math.max(0, Math.ceil(air)), e = $('tm'); if(!e){ return; } $('tb').style.transform = 'scaleX(' + Math.max(0, air) / AIR + ')'; if(n !== shown){ shown = n; e.textContent = AR(n); T.classList.toggle('low', n <= 10); } }
     function home(){
-      y(86);
-      T.innerHTML = '<div class="water"></div><div class="mid"><div class="big st">من أي وحدة؟</div><div class="chips">' + NM.map(function(t, i){ return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === unit) + '">' + t + '</button>'; }).join('') + '</div><div class="row2" style="margin-top:10px"><button type="button" class="b" id="bgo">خذ نَفَسًا وابدأ</button></div>' + (best() ? '<p class="un">أفضل نتيجة لك: ' + AR(best()) + '</p>' : '') + '</div>';
+      T.classList.remove('low');
+      T.innerHTML = '<div class="mid"><div class="big st">من أي وحدة؟</div><div class="chips">' + NM.map(function(t, i){ return '<button type="button" data-n="' + i + '" aria-pressed="' + (i === unit) + '">' + t + '</button>'; }).join('') + '</div><div class="row2" style="margin-top:10px"><button type="button" class="b" id="bgo">ابدأ</button></div>' + (best() ? '<p class="un">أفضل نتيجة لك: ' + AR(best()) + '</p>' : '') + '</div>';
       T.querySelectorAll('.chips button').forEach(function(b){ b.onclick = function(){ unit = +b.dataset.n; put('jmBU', unit); T.querySelectorAll('.chips button').forEach(function(c){ c.setAttribute('aria-pressed', c === b); }); }; });
       $('bgo').onclick = start;
     }
     function start(){
       pool = Q.filter(function(x){ return !unit || x[0] === unit; }); for(var i = pool.length - 1; i > 0; i--){ var j = Math.random() * (i + 1) | 0, z = pool[i]; pool[i] = pool[j]; pool[j] = z; }
-      sc = 0; air = AIR; miss = []; run = true; lock = false;
-      T.innerHTML = '<div class="water"></div><div class="hd"><span id="bt"></span><b id="bs">٠</b></div><div class="mid"><p class="qq" id="bq" aria-live="polite"></p><p class="fb" id="bf"></p></div><div class="two"><button type="button" id="by">صح</button><button type="button" class="n" id="bn">خطأ</button></div>';
+      sc = 0; air = AIR; shown = -1; miss = []; run = true; lock = false;
+      T.innerHTML = '<div class="hd"><span><b id="tm"></b> ثانية</span><span>إجابات صحيحة <b id="bs">٠</b></span></div><div class="tbar"><i id="tb"></i></div><div class="mid"><p class="un" id="bt"></p><p class="qq" id="bq" aria-live="polite"></p><p class="fb" id="bf"></p></div><div class="two"><button type="button" id="by">صح</button><button type="button" class="n" id="bn">خطأ</button></div>';
       $('by').onclick = function(){ ans(1); }; $('bn').onclick = function(){ ans(0); };
       next(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
       if(innerWidth < 900){ T.scrollIntoView({ block:'center', behavior:calm ? 'auto' : 'smooth' }); }
@@ -125,47 +126,19 @@
       if(ok){ sc++; air = Math.min(AIR, air + 2.5); $('bs').textContent = AR(sc); f.className = 'fb g'; f.textContent = 'صحيح'; } else { air -= 4; miss.push(q); f.className = 'fb r'; f.textContent = q[2] ? 'العبارة صحيحة' : 'العبارة خاطئة'; if(navigator.vibrate){ navigator.vibrate(60); } }
       setTimeout(function(){ if(!run){ return; } f.textContent = ''; next(); }, ok ? 280 : 1100);
     }
-    function tick(ms){ if(!run){ return; } var d = (ms - last) / 1000; last = ms; if(d < 1 && !document.hidden){ air -= d; } y(6 + 84 * Math.max(0, air) / AIR); if(air <= 0){ return end(false); } raf = requestAnimationFrame(tick); }
+    function tick(ms){ if(!run){ return; } var d = (ms - last) / 1000; last = ms; if(d < 1 && !document.hidden){ air -= d; } clock(); if(air <= 0){ return end(false); } raf = requestAnimationFrame(tick); }
     function end(all){
-      run = false; cancelAnimationFrame(raf); y(0); var nb = sc > best(); if(nb){ put('jmBest', sc); }
-      T.innerHTML = '<div class="water"></div><div class="mid"><p class="un">' + (all ? 'أنهيت كل الأسئلة في نَفَس واحد' : 'انتهى الهواء') + (nb && sc ? ' — وهذه أفضل نتيجة لك' : '') + '</p><div class="big res">' + AR(sc) + '</div><p class="un">إجابة صحيحة · ' + NM[unit] + '</p>' + (miss.length ? '<ul class="miss" tabindex="0" aria-label="ما أخطأت فيه">' + miss.map(function(m){ return '<li><b>' + (m[2] ? 'صحيحة: ' : 'خاطئة: ') + '</b>' + esc(m[1]) + '</li>'; }).join('') + '</ul>' : '') + '<div class="row2"><button type="button" class="b" id="ba">مرة ثانية</button><button type="button" class="b ln" id="bh">شارك نتيجتك</button></div></div>';
-      $('ba').onclick = home; $('bh').onclick = function(){ var d = { title:'نَفَس واحد — منصة جمال', text:'نتيجتي ' + AR(sc) + ' في نَفَس واحد. كم نتيجتك أنت؟', url:'https://jamaledu.com/#breath' }; if(navigator.share){ navigator.share(d).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(d.text + ' ' + d.url).then(function(){ $('bh').textContent = 'نُسخت النتيجة'; }, function(){}); } };
+      run = false; cancelAnimationFrame(raf); T.classList.remove('low'); var nb = sc > best(); if(nb){ put('jmBest', sc); }
+      T.innerHTML = '<div class="mid"><p class="un">' + (all ? 'أجبت عن كل الأسئلة' : 'انتهى الوقت') + (nb && sc ? ' — وهذه أفضل نتيجة لك' : '') + '</p><div class="big res">' + AR(sc) + '</div><p class="un">إجابة صحيحة · ' + NM[unit] + '</p>' + (miss.length ? '<ul class="miss" tabindex="0" aria-label="ما أخطأت فيه">' + miss.map(function(m){ return '<li><b>' + (m[2] ? 'صحيحة: ' : 'خاطئة: ') + '</b>' + esc(m[1]) + '</li>'; }).join('') + '</ul>' : '') + '<div class="row2"><button type="button" class="b" id="ba">مرة ثانية</button><button type="button" class="b ln" id="bh">شارك نتيجتك</button></div></div>';
+      $('ba').onclick = home; $('bh').onclick = function(){ var d = { title:'اختبر نفسك — منصة جمال', text:'نتيجتي ' + AR(sc) + ' إجابة صحيحة في «اختبر نفسك». كم نتيجتك أنت؟', url:'https://jamaledu.com/#breath' }; if(navigator.share){ navigator.share(d).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(d.text + ' ' + d.url).then(function(){ $('bh').textContent = 'نُسخت النتيجة'; }, function(){}); } };
     }
     document.addEventListener('keydown', function(e){ if(!run || e.target.closest('input,textarea')){ return; } if(e.key === 'ArrowRight'){ ans(1); } if(e.key === 'ArrowLeft'){ ans(0); } });
     home();
   })();
 
-  /* ---------- مقياس العمق ---------- */
+  /* ---------- الرجوع إلى الأعلى ---------- */
   (function(){
-    var dv = $('dive'), st = $('stone'), nb = $('fath'), sand = $('games'), tk = false;
-    function up(){ tk = false; var b = dv.getBoundingClientRect(), s = sand.getBoundingClientRect(), m = innerHeight * .46 + 40; var k = $('skills').getBoundingClientRect(); st.classList.toggle('on', b.top < m - 60 && s.top > m + 50); st.classList.toggle('off', (k.top < m && k.bottom > m) || $('breath').getBoundingClientRect().bottom > m); nb.textContent = AR(Math.max(1, Math.round((m - b.top) / Math.max(1, s.top - b.top) * 40))); }
-    window.addEventListener('scroll', function(){ if(!tk){ tk = true; requestAnimationFrame(up); } }, { passive:true }); up();
-    $('up').onclick = function(){ if(calm){ scrollTo(0, 0); return; } var a = scrollY, t0 = performance.now(), T = 2200, stop = false; function halt(){ stop = true; } window.addEventListener('wheel', halt, { once:true, passive:true }); window.addEventListener('touchstart', halt, { once:true, passive:true });
+    $('up').onclick = function(){ if(calm){ scrollTo(0, 0); return; } var a = scrollY, t0 = performance.now(), T = 900, stop = false; function halt(){ stop = true; } window.addEventListener('wheel', halt, { once:true, passive:true }); window.addEventListener('touchstart', halt, { once:true, passive:true });
       requestAnimationFrame(function go(ms){ if(stop){ return; } var k = Math.min(1, (ms - t0) / T), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; scrollTo({ top:a * (1 - e), behavior:'instant' }); if(k < 1){ requestAnimationFrame(go); } }); };
-  })();
-
-  /* ---------- السمك: سرب يسبح ويهرب من إصبعك ---------- */
-  (function(){
-    if(calm){ return; }
-    var cv = $('fish'), x = cv.getContext('2d'), W, H, D, F = [], on = false, px = -999, py = -999, pt = 0, last = 0, sy = scrollY;
-    function size(){ W = cv.clientWidth; H = cv.clientHeight; D = dpr(); cv.width = W * D; cv.height = H * D; var n = W < 700 ? 24 : 46; while(F.length < n){ var a = Math.random() * 6.3; F.push({ x:Math.random() * W, y:Math.random() * H, vx:Math.cos(a), vy:Math.sin(a) * .3, s:.6 + Math.random() * .9, p:Math.random() * 6 }); } F.length = n; }
-    function loop(ms){
-      if(!on){ return; } var dt = Math.min(2.5, (ms - last) / 16.7 || 1), ds = scrollY - sy; last = ms; sy = scrollY; x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,243,220,.2)';
-      F.forEach(function(f, i){
-        var ax = 0, ay = 0, cx = 0, cy = 0, mx = 0, my = 0, c = 0;
-        F.forEach(function(g, k){ if(k === i){ return; } var dx = g.x - f.x, dy = g.y - f.y, d = dx * dx + dy * dy; if(d < 12000){ c++; cx += dx; cy += dy; mx += g.vx; my += g.vy; if(d < 900){ ax -= dx * .004; ay -= dy * .004; } } });
-        if(c){ ax += cx / c * .0005 + (mx / c - f.vx) * .03; ay += cy / c * .0005 + (my / c - f.vy) * .03; }
-        ay -= f.vy * .02; ax += Math.sign(f.vx || 1) * .008;
-        var qx = f.x - px, qy = f.y - py, q = Math.hypot(qx, qy); if(ms - pt < 700 && q < 150){ ax += qx / (q + 1) * .9 * (1 - q / 150); ay += qy / (q + 1) * .9 * (1 - q / 150); }
-        f.vx += ax * dt; f.vy += ay * dt; var sp = Math.hypot(f.vx, f.vy), mxs = 1.5 + .4 * f.s; if(sp > mxs){ var k2 = 1 - Math.min(1, .06 * dt) * (1 - mxs / sp); f.vx *= k2; f.vy *= k2; }
-        f.x += f.vx * dt; f.y += f.vy * dt - ds * (.2 + .22 * f.s); if(f.x < -40){ f.x = W + 40; } if(f.x > W + 40){ f.x = -40; } if(f.y < -40){ f.y += H + 80; } if(f.y > H + 40){ f.y -= H + 80; }
-        f.p += .16 * dt * (1 + sp * .5); var L = 13 * f.s, w = Math.sin(f.p) * 4 * f.s;
-        x.save(); x.translate(f.x, f.y); x.rotate(Math.atan2(f.vy, f.vx)); x.beginPath(); x.moveTo(L, 0); x.quadraticCurveTo(L * .2, -L * .62, -L * .9, w * .4); x.lineTo(-L * 1.7, -L * .5 + w); x.lineTo(-L * 1.45, w); x.lineTo(-L * 1.7, L * .5 + w); x.lineTo(-L * .9, w * .4); x.quadraticCurveTo(L * .2, L * .62, L, 0); x.fill(); x.restore();
-      });
-      requestAnimationFrame(loop);
-    }
-    function pm(e){ var t = e.touches ? e.touches[0] : e, b = cv.getBoundingClientRect(); if(t){ px = t.clientX - b.left; py = t.clientY - b.top; pt = performance.now(); } }
-    size(); window.addEventListener('resize', size); window.addEventListener('pointermove', pm, { passive:true }); window.addEventListener('pointerdown', pm, { passive:true }); window.addEventListener('touchmove', pm, { passive:true });
-    new IntersectionObserver(function(es){ var w = es[0].isIntersecting; if(w && !on){ on = true; last = performance.now(); sy = scrollY; requestAnimationFrame(loop); } on = w; }).observe($('dive'));
   })();
 })();
