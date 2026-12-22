@@ -36,12 +36,12 @@ var CSS = [
 '.km-land0{fill:var(--km-land)} .km-kw{fill:var(--km-kw);stroke:#c9b27a;stroke-width:1.4;stroke-linejoin:round}',
 '.km-sea{fill:var(--km-sea);stroke:#6e9fb4;stroke-width:1.6;stroke-linejoin:round}',
 '.km-grid{stroke:#6b8aa0;stroke-opacity:.45;stroke-width:1.3;fill:none}',
-'.km-gl{font:700 24px Cairo,Tajawal,sans-serif;fill:#52667a;opacity:.85}',
+'.km-gl{font:700 24px Cairo,Tajawal,sans-serif;fill:#33485a;opacity:1}',
 '.km-border{fill:none;stroke:#c0242f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 11}',
 '.km-border2{fill:none;stroke:#c0242f;stroke-width:3;stroke-linejoin:round;opacity:0}',
-'.km-nb{font:800 44px Cairo,Tajawal,sans-serif;fill:#8a7550;opacity:.75;text-anchor:middle}',
-'.km-sealb{font:800 54px Cairo,Tajawal,sans-serif;fill:#3b6f86;opacity:.65;text-anchor:middle;letter-spacing:0;direction:rtl;unicode-bidi:normal}',
-'.km-kwb{font:900 62px Cairo,Tajawal,sans-serif;fill:#6d5a2c;opacity:.22;text-anchor:middle}',
+'.km-nb{font:800 44px Cairo,Tajawal,sans-serif;fill:#6b5630;opacity:1;text-anchor:middle}',
+'.km-sealb{font:800 54px Cairo,Tajawal,sans-serif;fill:#1f5468;opacity:.95;text-anchor:middle;letter-spacing:0;direction:rtl;unicode-bidi:normal}',
+'.km-kwb{font:900 62px Cairo,Tajawal,sans-serif;fill:#6d5a2c;opacity:.8;text-anchor:middle}',
 '.km-lb{font:800 36px Cairo,Tajawal,sans-serif;fill:var(--km-ink);paint-order:stroke;stroke:var(--km-halo);stroke-width:8px;stroke-linejoin:round;pointer-events:none;transition:opacity .35s ease, transform .35s ease}',
 '.km.nolabels .km-lb{opacity:0}',
 '.km-lb.on{opacity:1!important}',
@@ -99,7 +99,7 @@ var CSS = [
 '@keyframes kwIn{0%{opacity:0;transform:translate(var(--ix),var(--iy)) scale(.92)}100%{opacity:1;transform:none}}',
 '.km-drop .kw-arrow{animation:kwIn .8s cubic-bezier(.3,1.2,.5,1) .25s backwards}',
 '.kw-tag{font:800 34px Cairo,Tajawal,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}',
-'.kw-tagbg{fill:var(--c);opacity:.95}',
+'.kw-tagbg{fill:color-mix(in srgb,var(--c) 74%,#000);opacity:1}',
 '.kw-dust circle{fill:#a16207;animation:kmDust 2.6s linear infinite}',
 '.kw-snow circle{fill:#e0f2fe;stroke:#7dd3fc;stroke-width:2;animation:kmDust 3s linear infinite}',
 '.kw-rain line{stroke:#2563eb;stroke-width:5;stroke-linecap:round;animation:kmRain 1.1s linear infinite}',
@@ -412,7 +412,7 @@ function KWind(host, opts){
   S('rect', { width:G.w, height:G.h, 'class':'km-land0' }, root);
   [['العراق', 110, 430], ['إيران', 1395, 52], ['المملكة العربية السعودية', 370, 1010]].forEach(function(n){ var t = S('text', { x:n[1], y:n[2], 'class':'km-nb' }, root); t.textContent = n[0]; });
   S('path', { d:G.kuwait, 'class':'km-kw' }, root);
-  var kb = S('text', { x:640, y:610, 'class':'km-kwb', style:'font-size:72px;opacity:.45' }, root); kb.textContent = 'دولة الكويت';
+  var kb = S('text', { x:640, y:610, 'class':'km-kwb', style:'font-size:72px' }, root); kb.textContent = 'دولة الكويت';
   S('path', { d:G.sea, 'class':'km-sea' }, root);
   S('path', { d:G.bub, 'class':'km-kw' }, root); S('path', { d:G.fal, 'class':'km-kw' }, root);
   var sl = S('text', { x:1300, y:610, 'class':'km-sealb', direction:'rtl' }, root); sl.textContent = 'الخليج العربي';

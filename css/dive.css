@@ -103,7 +103,7 @@ a{ color:inherit; text-decoration:none; } img{ max-width:100%; display:block; } 
 .up{ display:flex; justify-content:center; padding-top:clamp(50px,8vw,90px); } .up button{ min-height:64px; padding:10px 34px 14px; font-family:var(--fd); font-weight:400; font-size:1.9rem; line-height:1.1; }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation:none !important; transition:none !important; } }
 /* الشريط العلوي فوق شمس الغروب */
-@media (min-width:821px){ :root[data-theme="light"] .nav:not(.scrolled) .nav-in,:root[data-theme="light"] .nav:not(.scrolled) .nav-in a{ color:#4A120E; } :root[data-theme="light"] .nav:not(.scrolled) .nav-logo i{ background:#5A1712; color:var(--cream); } :root[data-theme="light"] .nav:not(.scrolled) .nav-links a:hover{ border-bottom-color:#5A1712; } }
+@media (min-width:821px){ :root[data-theme="light"] .nav:not(.scrolled) .nav-in,:root[data-theme="light"] .nav:not(.scrolled) .nav-in a{ color:#3D0E0B; } :root[data-theme="light"] .nav:not(.scrolled) .nav-logo i{ background:#5A1712; color:var(--cream); } :root[data-theme="light"] .nav:not(.scrolled) .nav-links a:hover{ border-bottom-color:#5A1712; } }
 /* الرمل: لا حبل ولا مقياس فوق المحتوى */
 .sand{ z-index:3; } .sand,.sand > *{ position:relative; }
 .un-h h2 + *{ margin-top:.2em; }
@@ -118,3 +118,4 @@ a{ color:inherit; text-decoration:none; } img{ max-width:100%; display:block; } 
 .tank{ background:#0B4F5A; } .tank .hd{ font-weight:600; align-items:baseline; } .tbar{ height:12px; margin:12px 20px 0; border-radius:6px; background:rgba(6,34,43,.34); overflow:hidden; } .tbar i{ display:block; height:100%; border-radius:6px; background:var(--sun); transform-origin:100% 50%; } .tank.low .tbar i{ background:#FF8A5C; } .tank.low #tm{ color:#FFC9AE; }
 .un-h{ display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:clamp(12px,4vw,50px); } .un-h > div{ flex:1; min-width:0; display:grid; gap:4px; } .un-h jm-art{ flex:none; width:clamp(104px,25vw,320px); aspect-ratio:5/4; }
 @media (max-width:760px){ .un-h{ align-items:flex-start; } .un-h h2{ font-size:2.7rem; } }
+.un-h .nm{ color:#FFD27A; }

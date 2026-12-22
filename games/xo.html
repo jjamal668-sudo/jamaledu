@@ -436,7 +436,7 @@ html .xoboard .cell.win::after{ content:""; position:absolute; inset:8%; border-
 @media (max-width:380px){ .app > .top .help{ padding:5px 7px !important; font-size:.72rem !important; } .app > .top{ gap:6px !important; } }
 @media (prefers-reduced-motion:reduce){ .cell.fresh .mk .s1,.cell.fresh .mk .s2,.xowin line,html .xoboard .cell.pick::before,html .xoboard .cell.win::after{ animation:none !important; stroke-dashoffset:0; } }
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=54b93f0b">
+<link rel="stylesheet" href="../css/museum-inner.css?v=086ff807">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <script src="../js/flat-icons.js?v=3e1e1ce1"></script>
 </head>
@@ -578,7 +578,7 @@ function miniGrid(cells,line){
 var RULES=[
  {t:'هدف اللعبة', art:function(){ return miniGrid([1,-1,0,0,1,-1,0,0,1],[0,4,8]); },
   p:'لعبة <b>إكس أو</b> المعروفة: يضع كل لاعب علامته (<b>X</b> أو <b>O</b>) بالتناوب، ومن ينجح بوضع <b>ثلاث علامات متتالية</b> في صف أو عمود أو قطر يفوز بالجولة.'},
- {t:'قاعدة السؤال', art:function(){ return '<div style="display:flex;flex-direction:column;gap:9px;width:100%;max-width:360px"><div style="background:#1D1D1F;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:900;font-family:inherit">سؤال من دروسك</div><div style="display:flex;gap:9px"><div style="flex:1;background:rgba(14,159,138,.13);color:#0B7A6A;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة صحيحة<br>تختار المربع</div><div style="flex:1;background:rgba(232,67,109,.12);color:#C02A55;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة خاطئة<br>يضيع دورك</div></div><div style="background:linear-gradient(90deg,#FFB547,#FF5E7E 50%,#8B5CF6);color:#fff;border-radius:14px;padding:9px;text-align:center;font-weight:800;font-size:.9rem">تبدأ الأسئلة سهلة… وتزداد صعوبة</div></div>'; },
+ {t:'قاعدة السؤال', art:function(){ return '<div style="display:flex;flex-direction:column;gap:9px;width:100%;max-width:360px"><div style="background:#1D1D1F;color:#fff;border-radius:14px;padding:12px;text-align:center;font-weight:900;font-family:inherit">سؤال من دروسك</div><div style="display:flex;gap:9px"><div style="flex:1;background:#0B626D;color:#FFF3DC;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة صحيحة<br>تختار المربع</div><div style="flex:1;background:#A8341A;color:#FFF3DC;border-radius:14px;padding:11px;text-align:center;font-weight:800;line-height:1.6">إجابة خاطئة<br>يضيع دورك</div></div><div style="background:#FFC24A;color:#06222B;border-radius:14px;padding:9px;text-align:center;font-weight:800;font-size:.9rem">تبدأ الأسئلة سهلة… وتزداد صعوبة</div></div>'; },
   p:'قبل كل دور لك يظهر <b>سؤال</b>. لا تستطيع اختيار أي مربع إلا إذا <b>أجبت إجابة صحيحة</b>. وإذا أخطأت <b>يضيع دورك</b> ويلعب الخصم، ويظهر لك الجواب الصحيح والدرس الذي تراجعه.'},
  {t:'مع من تلعب؟', art:function(){ return '<div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap"><div style="text-align:center;font-weight:800">'+miniGrid([1,0,0,0,-1,0,0,0,0])+'<div style="margin-top:6px">ضد المعلم</div></div><div style="text-align:center;font-weight:800">'+miniGrid([0,-1,0,1,0,0,0,0,0])+'<div style="margin-top:6px">مع صديق بجانبك</div></div></div>'; },
   p:'تلعب <b>ضد المعلم</b> (يلعب معك حتى لو كنت لحالك) أو <b>مع صديق بجانبك</b> على الجهاز نفسه. في وضع الصديق يجيب كل لاعب عن سؤاله في دوره، وإذا أخطأ يلعب الآخر.'},

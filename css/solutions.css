@@ -42,3 +42,5 @@ h1,h2,.num{ font-family:var(--fh) !important; font-weight:400 !important; } h2{ 
 @media (max-width:760px),(orientation:portrait){ .slide.cover h1 em{ display:block; } .cover .in{ align-items:center !important; } .sol-art{ position:static; transform:none; width:min(17rem,60vw); margin:0 auto; } .slide.cover .in,.slide.divider .in{ align-items:center !important; text-align:center !important; } .slide.cover .sub{ max-width:30rem !important; } .slide.cover .meta,.divider .chips{ justify-content:center !important; } }
 @media (max-width:760px){ .slide{ padding:3.8rem 1.1rem 6.2rem !important; } .slide.cover h1,.slide.divider h1{ font-size:3.6rem !important; } }
 @media (min-width:761px) and (orientation:landscape){ html[data-sol="u5"] .sol-art{ width:min(26rem,30vw); left:3%; } html[data-sol="u5"] .slide.cover h1{ font-size:4rem !important; } }
+.tms .n{ color:#06222B !important; } .mq.open .opt:not(.ok){ opacity:.75 !important; }
+.slide.divider h1 em{ color:var(--c3) !important; font-style:normal; }

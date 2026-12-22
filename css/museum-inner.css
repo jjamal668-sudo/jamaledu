@@ -253,3 +253,17 @@ html .pc.k.h::after{ background:#FFC24A !important; } html .pc.k.b::after{ backg
 html[data-theme="dark"] .infocard h3{ color:#FFF3DC !important; } html[data-theme="dark"] .infocard p{ color:#C9DAD6 !important; }
 html body .backrow, html body .backrow a{ flex:none !important; white-space:nowrap !important; width:auto !important; max-width:none !important; overflow:visible !important; }
 html body a.mu-back{ display:inline-flex !important; align-items:center; min-height:44px !important; padding:8px 16px !important; }
+/* ===== مراجعة الألوان: العادي والليلي ===== */
+.chip.sel{ color:#FFF3DC !important; } .hintx{ color:var(--v-ink) !important; opacity:1 !important; }
+.info-card .cat{ color:var(--v-ink) !important; display:flex; align-items:center; gap:8px; font-size:.9rem !important; } .info-card .cat i{ width:14px; height:14px; border-radius:4px; flex:none; box-shadow:0 0 0 1.5px var(--v-ln); }
+.setup .row{ color:var(--v-ink) !important; } .pg{ color:var(--v-ink) !important; opacity:.8; }
+.route span{ background:var(--v-ln) !important; color:var(--v-ink) !important; } .route i{ color:var(--v-ink) !important; }
+.case .secret{ opacity:1 !important; } header p, .top p{ opacity:1 !important; }
+/* اختبارات الخرائط والخيارات في الوضع الليلي */
+html[data-theme="dark"] .kr{ background:#0F3E4A !important; color:#FFF3DC !important; } html[data-theme="dark"] .kr-top{ color:#C9DAD6 !important; } html[data-theme="dark"] :is(.kr-bar,.qbar){ background:rgba(255,243,220,.2) !important; }
+html[data-theme="dark"] .kr button:not(.kr-btn):not(.go):not(.good):not(.bad):not(.ok):not(.km-ui button),html[data-theme="dark"] :is(.compass,.opts,.opt) button:not(.sel):not(.good):not(.bad):not(.ok):not(.on){ background:#154955 !important; color:#FFF3DC !important; border-color:rgba(255,243,220,.28) !important; }
+html[data-theme="dark"] .opt button.on{ background:#FFF3DC !important; color:#06222B !important; border-color:#FFF3DC !important; }
+html[data-theme="dark"] .kr-btn.alt{ background:transparent !important; color:#FFF3DC !important; border-color:#FFF3DC !important; } html[data-theme="dark"] .kr-miss{ background:#0A2E39 !important; } html[data-theme="dark"] .kr-ring .bg{ stroke:rgba(255,243,220,.2); } html[data-theme="dark"] .kr-ring .fg{ stroke:#5CD08A; }
+.compass button:is(.sel,.on,[aria-pressed="true"]){ background:#FFC24A !important; color:#06222B !important; border-color:#FFC24A !important; }
+html .cap .hintx, html .film-wrap .hintx{ animation:none !important; color:var(--v-ink) !important; } html .case .secret{ color:#8F1D1D !important; border-color:#8F1D1D !important; }
+html body .seg button small{ opacity:1 !important; color:inherit !important; font-size:.76rem !important; }

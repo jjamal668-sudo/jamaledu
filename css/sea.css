@@ -30,7 +30,7 @@
 .nav-links a[aria-current]{ color:var(--cream); background:none; box-shadow:none; border-bottom-color:var(--sun); }
 .tbtn,.sbtn{ background:rgba(6,34,43,.28); color:var(--cream); box-shadow:none; }
 .tbtn:hover,.sbtn:hover{ background:rgba(6,34,43,.5); color:var(--cream); }
-.sbtn kbd{ background:rgba(255,243,220,.18); color:var(--cream); }
+.sbtn kbd{ background:#06222B; color:#FFF3DC; }
 .tbtn:focus-visible,.nav a:focus-visible,.tabbar a:focus-visible,:focus-visible{ outline-color:var(--sun); }
 .srch-bg{ -webkit-backdrop-filter:none; backdrop-filter:none; background:rgba(4,33,42,.82); }
 .srch-in,.srch-r,.toast{ -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
@@ -62,7 +62,7 @@
 .btn.w{ background:var(--tx); color:var(--bg); } .btn.w:hover{ box-shadow:none; opacity:.9; }
 
 /* ===== صفحات الأقسام: لوحة لون كاملة وعنوان ملصق ===== */
-body[data-page="lessons"]{ --hero:var(--s2); --uc:var(--s1) !important; } body[data-page="quiz"]{ --hero:#CF4F1E; }
+body[data-page="lessons"]{ --hero:var(--s2); --uc:var(--s1) !important; } body[data-page="quiz"]{ --hero:#BC4013; }
 body[data-page="skills"]{ --hero:var(--s4); } body[data-page="games"]{ --hero:var(--sand); --herotx:var(--dk); }
 .phead{ background:var(--hero,var(--s3)); color:var(--herotx,var(--cream)); padding:calc(env(safe-area-inset-top,0px) + 104px) 0 64px; }
 .phead::before{ display:none; }
