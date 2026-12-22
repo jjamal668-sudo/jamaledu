@@ -34,15 +34,15 @@ header p{margin:.2rem 0 0;font-size:.86rem;color:var(--mut)}
 .tab.on{background:var(--goldL);border-color:var(--goldL);color:#06222B}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
 .stage{position:relative;border-radius:26px;overflow:hidden;min-height:420px;aspect-ratio:4/3.1;max-width:100%;
-  background:linear-gradient(180deg,var(--stage1),var(--stage2));border:1.5px solid var(--edge);box-shadow:0 30px 60px -30px rgba(6,34,43,.45);touch-action:none;cursor:grab}
+  background:linear-gradient(180deg,var(--stage1),var(--stage2));border:1.5px solid var(--edge);box-shadow:none;touch-action:none;cursor:grab}
 .stage:active{cursor:grabbing}
 .stage canvas{display:block;width:100%;height:100%}
 .lbl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:none;transition:opacity .4s;opacity:0}
-.lbl span{display:block;font-family:'Tajawal',sans-serif;font-weight:800;font-size:.95rem;color:#fff;background:#06222B;padding:.25em .85em;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)}
+.lbl span{display:block;font-family:'Tajawal',sans-serif;font-weight:800;font-size:.95rem;color:#fff;background:#06222B;padding:.25em .85em;border-radius:999px;white-space:nowrap;box-shadow:none}
 .lbl i{display:block;width:2px;height:26px;margin:0 auto;background:#06222B}
 .lbl.sub span{background:#F5B72E;color:#06222B;font-size:.85rem}
 .lbl.sub i{background:#F5B72E}
-.cap{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:calc(100% - 32px);text-align:center;font-family:'Tajawal',sans-serif;font-weight:800;font-size:clamp(.95rem,2.1vw,1.2rem);color:#fff;background:rgba(6,34,43,.86);padding:.45em 1.1em;border-radius:16px;pointer-events:none;opacity:0;box-shadow:0 12px 26px -10px rgba(0,0,0,.5)}
+.cap{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:calc(100% - 32px);text-align:center;font-family:'Tajawal',sans-serif;font-weight:800;font-size:clamp(.95rem,2.1vw,1.2rem);color:#fff;background:rgba(6,34,43,.86);padding:.45em 1.1em;border-radius:16px;pointer-events:none;opacity:0;box-shadow:none}
 .cap.in{animation:capin .5s ease both}
 @keyframes capin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 .hud{position:absolute;inset:auto 12px 12px auto;display:flex;gap:6px}
@@ -50,7 +50,7 @@ header p{margin:.2rem 0 0;font-size:.86rem;color:var(--mut)}
 .hint{position:absolute;top:12px;right:12px;font-size:.8rem;font-weight:700;color:var(--sub);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--edge);padding:.35em .8em;border-radius:999px}
 .big{position:absolute;top:12px;left:12px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--ink);text-shadow:0 2px 0 color-mix(in srgb,var(--card) 70%,transparent)}
 .side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.card{background:var(--card);border:1.5px solid var(--edge);border-radius:22px;padding:16px 18px;box-shadow:0 20px 44px -26px rgba(6,34,43,.4)}
+.card{background:var(--card);border:1.5px solid var(--edge);border-radius:22px;padding:16px 18px;box-shadow:none}
 .card h3{font-family:'Tajawal',sans-serif;font-weight:800;font-size:1.02rem;margin:0 0 10px}
 .grp{margin:0 0 12px}
 .grp:last-child{margin:0}
@@ -87,7 +87,7 @@ header p{margin:.2rem 0 0;font-size:.86rem;color:var(--mut)}
   .stage{aspect-ratio:auto;height:min(62vh,520px);min-height:340px}
 }
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=b8e8fe2c">
+<link rel="stylesheet" href="../css/museum-inner.css?v=54b93f0b">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 </head>
 <body>

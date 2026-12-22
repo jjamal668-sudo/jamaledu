@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-deck="5" data-fam="a">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -178,6 +178,8 @@ html.bigscreen .fs-btn{ width:clamp(40px,3.6vw,60px); height:clamp(40px,3.6vw,60
 </style>
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <script src="../js/flat-icons.js?v=3e1e1ce1"></script>
+<link rel="stylesheet" href="../css/lesson-poster.css?v=db7fb44c">
+<script src="../js/art.js?v=c7a0866b"></script>
 </head>
 <body>
 
@@ -189,11 +191,9 @@ html.bigscreen .fs-btn{ width:clamp(40px,3.6vw,60px); height:clamp(40px,3.6vw,60
 <div class="deck" id="deck">
 
   <!-- 0: Hero -->
-  <section class="slide active bg-deep" data-index="0">
-    <div class="glow" style="width:36vw;height:36vw;background:var(--fake);opacity:.25;top:-10vw;right:-8vw;"></div>
-    <div class="glow" style="width:30vw;height:30vw;background:var(--true);opacity:.2;bottom:-10vw;left:-8vw;"></div>
+  <section class="slide cover-p has-art active bg-deep" data-index="0">
     <span class="eyebrow on-dark">الوحدة الأولى: التاريخ — قراءة الماضي وفهم الحاضر · الدرس الخامس</span>
-    <div class="badge-game"><div class="inner">🎯</div></div>
+    <jm-art class="poster" src="../img/art/stamp.svg"></jm-art>
     <h1 style="text-align:center;">التاريخ بين الحقيقة<br>والتزييف</h1>
     <p class="lead" style="text-align:center;">وأثره في بناء الوعي المجتمعي — لعبة اليوم: هل تقدر تميّز الحقيقة التاريخية من التزييف؟</p>
     <button class="btn gold" onclick="goTo(1)">ابدأ اللعبة ←</button>

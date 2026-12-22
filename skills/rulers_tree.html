@@ -51,7 +51,7 @@
 .pf .emb{ position:absolute; inset:0; display:grid; place-content:center; text-align:center; gap:4px; background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ec) 22%,transparent),transparent 70%); }
 .pf .emb b{ font-size:clamp(4rem,10vw,7rem); font-weight:700; line-height:1; background:linear-gradient(160deg,var(--ec),color-mix(in srgb,var(--ec) 45%,var(--tx))); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .pf .emb small{ font-size:.85rem; color:var(--tx3); }
-.pf .no{ position:absolute; bottom:4%; inset-inline-start:4%; min-width:54px; height:54px; padding:0 10px; border-radius:99px; display:grid; place-items:center; font-weight:700; font-size:1.15rem; color:#fff; background:var(--ec); box-shadow:0 10px 24px -10px var(--ec), inset 0 1px 0 rgba(255,255,255,.4); transition:background 1s; }
+.pf .no{ position:absolute; bottom:4%; inset-inline-start:4%; min-width:54px; height:54px; padding:0 10px; border-radius:99px; display:grid; place-items:center; font-weight:700; font-size:1.15rem; color:#fff; background:var(--ec); box-shadow:none; transition:background 1s; }
 .tx .er{ font-size:.95rem; font-weight:600; color:var(--ec); transition:color 1s; }
 .tx .cur{ display:inline-block; margin-inline-start:8px; padding:3px 12px; border-radius:99px; font-size:.78rem; font-weight:700; color:#fff; background:linear-gradient(110deg,#16A34A,#0E9F8A); vertical-align:middle; }
 .tx h2{ font-size:clamp(1.8rem,4vw,3.1rem); font-weight:700; line-height:1.2; margin:10px 0 6px; text-wrap:balance; }
@@ -75,7 +75,7 @@
 .bar{ display:flex; gap:3px; height:46px; margin-top:18px; }
 .bar button{ position:relative; flex-grow:var(--w); flex-basis:0; min-width:10px; border:0; border-radius:8px; cursor:pointer; background:color-mix(in srgb,var(--c) 38%,var(--bg2)); transition:background .3s, transform .3s var(--ease); }
 .bar button:hover{ background:color-mix(in srgb,var(--c) 70%,var(--bg2)); }
-.bar button.on{ background:var(--c); transform:scaleY(1.18); box-shadow:0 8px 18px -8px var(--c); }
+.bar button.on{ background:var(--c); transform:scaleY(1.18); box-shadow:none; }
 .ticks{ position:relative; height:22px; margin-top:10px; font-size:.82rem; color:var(--tx3); }
 .ticks span{ position:absolute; top:0; transform:translateX(50%); white-space:nowrap; }
 .ticks span:first-child{ transform:none; } .ticks span:last-child{ transform:none; }

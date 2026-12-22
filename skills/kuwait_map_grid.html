@@ -20,7 +20,7 @@
 
   .map-area{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;}
   .map-frame{position:relative;max-width:100%;}
-  .map-frame img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 20px 50px -15px rgba(0,0,0,.6);}
+  .map-frame img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:none;}
   svg.overlay{position:absolute;inset:0;width:100%;height:100%;}
 
   .gline{cursor:pointer;}
@@ -36,7 +36,7 @@
   .infocard{
     position:absolute; bottom:14px; left:50%; transform:translateX(-50%) translateY(130%);
     background:#fff; border-radius:18px; padding:16px 20px; max-width:380px; width:88%;
-    box-shadow:0 20px 50px -15px rgba(0,0,0,.5); transition:transform .35s cubic-bezier(.25,.8,.3,1);
+    box-shadow:none; transition:transform .35s cubic-bezier(.25,.8,.3,1);
     z-index:20; text-align:right;
   }
   .infocard.show{transform:translateX(-50%) translateY(0);}
@@ -63,14 +63,14 @@ header p{ color:var(--jm-mut) !important; }
 .back{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; font-weight:800; }
 .back:hover{ border-color:var(--jm-blue) !important; }
 .tab{ border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; color:var(--jm-mut) !important; }
-.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:0 10px 20px -10px rgba(245,183,46,.9); }
+.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:none; }
 .question-banner{ background:color-mix(in srgb,var(--jm-gold) 16%,var(--jm-card)) !important; border:1.5px solid color-mix(in srgb,var(--jm-gold) 55%,transparent) !important; }
 .question-banner p{ color:var(--jm-ink) !important; }
 .question-banner b{ color:var(--jm-ink) !important; background:color-mix(in srgb,var(--jm-gold) 40%,transparent); padding:0 .25em; border-radius:6px; }
-.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:0 18px 38px -22px rgba(6,34,43,.34) !important; }
+.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:none!important; }
 html[data-theme="dark"] .card,html[data-theme="dark"] .ecard{ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035)), #0F3E4A !important; color:var(--jm-ink) !important; }
 html[data-theme="dark"] .card h3,html[data-theme="dark"] .card p,html[data-theme="dark"] .ecard .ename,html[data-theme="dark"] .ecard .edate{ color:var(--jm-ink) !important; }
-.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 24px -10px rgba(6,34,43,.5); }
+.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:none; }
 h1,h2,h3{ font-family:'Tajawal',sans-serif; }
 .legend,.legend .litem,.legend-list,.source-note,.hint-bottom,.progress-hint,.note,.qtop{ color:var(--jm-mut) !important; }
 .reset-btn,.btn.reset{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; }
@@ -99,8 +99,10 @@ html[data-theme="dark"] .grp summary{color:#FFF3DC !important}
 html[data-theme="dark"] .plist button{background:rgba(255,255,255,.08) !important;color:#FFF3DC !important;border-color:rgba(255,255,255,.22) !important}
 html[data-theme="dark"] .placeholder{color:#B9CFCB !important}
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=b8e8fe2c">
+<link rel="stylesheet" href="../css/museum-inner.css?v=54b93f0b">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
+<style id="phone-flow">@media (max-width:760px){ html,body{ overflow:auto !important; height:auto !important; min-height:100%; } .wrap{ position:static !important; display:block !important; min-height:100dvh; } .main{ overflow:visible !important; padding-bottom:16px !important; } .source-note{ position:static !important; padding:4px 16px 84px !important; text-align:center; } .map-area{ display:block !important; padding:18px 12px 0 !important; overflow:visible !important; } .map-frame{ margin:0 auto; } .infocard, .infocard.show{ position:static !important; transform:none !important; visibility:visible !important; width:auto !important; max-width:none !important; margin:16px 12px 8px !important; min-height:150px; } .infocard:not(.show) > *{ display:none; } .infocard:not(.show)::before{ content:"اضغط على أي خط في الخريطة وتظهر لك قيمته هنا"; display:grid; place-items:center; min-height:110px; text-align:center; font-weight:700; font-size:1.05rem; color:var(--jm-mut,#4C686B); } }</style>
+<style id="wide-card">@media (min-width:761px){ .infocard{ left:18px !important; bottom:50% !important; width:min(300px,23vw) !important; transform:translate(-120%,50%) !important; } .infocard.show{ transform:translate(0,50%) !important; } } @media (min-width:761px) and (orientation:portrait){ .infocard{ left:50% !important; bottom:70px !important; width:min(440px,80vw) !important; transform:translate(-50%,160%) !important; } .infocard.show{ transform:translate(-50%,0) !important; } }</style>
 </head>
 <body>
 <div class="wrap">

@@ -21,7 +21,7 @@
   .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start;}
   .stick{position:sticky;top:12px;min-width:0}
   .side{display:flex;flex-direction:column;gap:14px;min-width:0;}
-  .card{background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:0 20px 50px -20px rgba(0,0,0,.55);}
+  .card{background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px;box-shadow:none;}
   .card h3{font-family:'Tajawal',sans-serif;font-weight:800;margin:0 0 6px;font-size:1.15rem;}
   .card p{margin:0;font-size:.92rem;color:var(--sub);line-height:1.75;}
   .ph{color:rgba(38,50,74,.5);text-align:center;font-size:.95rem;padding:14px 4px;}
@@ -32,7 +32,7 @@
   .nb button{display:flex;align-items:center;gap:10px;text-align:right;font-family:'Tajawal',sans-serif;font-weight:800;font-size:.95rem;padding:10px 14px;border-radius:14px;border:2px solid #dbe3ec;background:#f8fafc;color:#06222B;cursor:pointer;transition:all .15s;}
   .nb button i{font-style:normal;font-size:1.3rem}
   .nb button small{display:block;font-weight:500;color:#64748b;font-size:.78rem}
-  .nb button.on{border-color:var(--c);background:#fff;box-shadow:0 8px 20px -10px var(--c);}
+  .nb button.on{border-color:var(--c);background:#fff;box-shadow:none;}
   .facts{display:grid;gap:7px;margin:0;padding:0;list-style:none;font-size:.88rem;color:var(--sub);line-height:1.65;}
   .facts li{padding-right:18px;position:relative;}
   .facts li::before{content:"";position:absolute;right:2px;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--gold);}
@@ -80,14 +80,14 @@ header p{ color:var(--jm-mut) !important; }
 .back{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; font-weight:800; }
 .back:hover{ border-color:var(--jm-blue) !important; }
 .tab{ border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; color:var(--jm-mut) !important; }
-.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:0 10px 20px -10px rgba(245,183,46,.9); }
+.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:none; }
 .question-banner{ background:color-mix(in srgb,var(--jm-gold) 16%,var(--jm-card)) !important; border:1.5px solid color-mix(in srgb,var(--jm-gold) 55%,transparent) !important; }
 .question-banner p{ color:var(--jm-ink) !important; }
 .question-banner b{ color:var(--jm-ink) !important; background:color-mix(in srgb,var(--jm-gold) 40%,transparent); padding:0 .25em; border-radius:6px; }
-.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:0 18px 38px -22px rgba(6,34,43,.34) !important; }
+.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:none!important; }
 html[data-theme="dark"] .card,html[data-theme="dark"] .ecard{ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035)), #0F3E4A !important; color:var(--jm-ink) !important; }
 html[data-theme="dark"] .card h3,html[data-theme="dark"] .card p,html[data-theme="dark"] .ecard .ename,html[data-theme="dark"] .ecard .edate{ color:var(--jm-ink) !important; }
-.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 24px -10px rgba(6,34,43,.5); }
+.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:none; }
 h1,h2,h3{ font-family:'Tajawal',sans-serif; }
 .legend,.legend .litem,.legend-list,.source-note,.hint-bottom,.progress-hint,.note,.qtop{ color:var(--jm-mut) !important; }
 .reset-btn,.btn.reset{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; }
@@ -116,7 +116,7 @@ html[data-theme="dark"] .grp summary{color:#FFF3DC !important}
 html[data-theme="dark"] .plist button{background:rgba(255,255,255,.08) !important;color:#FFF3DC !important;border-color:rgba(255,255,255,.22) !important}
 html[data-theme="dark"] .placeholder{color:#B9CFCB !important}
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=b8e8fe2c">
+<link rel="stylesheet" href="../css/museum-inner.css?v=54b93f0b">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <script src="../js/flat-icons.js?v=3e1e1ce1"></script>
 </head>
@@ -159,7 +159,7 @@ html[data-theme="dark"] .placeholder{color:#B9CFCB !important}
   <section id="challenge" hidden><div class="qwrap" id="qhost"></div></section>
   <p class="note">المصدر: كتاب الاجتماعيات للصف العاشر، الوحدة الرابعة، الدرس الأول (ص ٩٢–٩٣).</p>
 </div>
-<script src="../js/kmap.js?v=32f98ed2"></script>
+<script src="../js/kmap.js?v=caf6afc6"></script>
 <script>
 (function(){
   var K = KMAP, NS = 'http://www.w3.org/2000/svg';

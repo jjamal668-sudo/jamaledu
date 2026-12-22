@@ -7,7 +7,7 @@
 <style>
   :root{
     --ink:#06222B; --sub:#4C686B; --gold:#C9A227; --blue:#1B4F72; --coral:#B3552F; --white:#fff;
-    --seg1:#E67E22; --seg2:#1B4F72;
+    --seg1:#C2461A; --seg2:#0F7780;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;width:100%;height:100%;font-family:'Tajawal',sans-serif;background:#06222B;color:var(--ink);overflow:hidden;}
@@ -40,7 +40,7 @@
   .center-hint{font-family:'Tajawal',sans-serif;font-size:13px;fill:rgba(255,255,255,.5);text-anchor:middle;pointer-events:none;}
 
   .info-panel{width:min(360px,90vw);}
-  .info-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 20px 50px -15px rgba(0,0,0,.5);min-height:180px;display:flex;flex-direction:column;justify-content:center;}
+  .info-card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:none;min-height:180px;display:flex;flex-direction:column;justify-content:center;}
   .info-card .placeholder{color:rgba(38,50,74,.4);font-size:.95rem;text-align:center;}
   .info-card .cat{font-size:.75rem;font-weight:700;margin-bottom:6px;}
   .info-card h3{font-family:'Tajawal',sans-serif;font-weight:800;font-size:1.2rem;margin:0 0 8px;}
@@ -70,14 +70,14 @@ header p{ color:var(--jm-mut) !important; }
 .back{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; font-weight:800; }
 .back:hover{ border-color:var(--jm-blue) !important; }
 .tab{ border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; color:var(--jm-mut) !important; }
-.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:0 10px 20px -10px rgba(245,183,46,.9); }
+.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:none; }
 .question-banner{ background:color-mix(in srgb,var(--jm-gold) 16%,var(--jm-card)) !important; border:1.5px solid color-mix(in srgb,var(--jm-gold) 55%,transparent) !important; }
 .question-banner p{ color:var(--jm-ink) !important; }
 .question-banner b{ color:var(--jm-ink) !important; background:color-mix(in srgb,var(--jm-gold) 40%,transparent); padding:0 .25em; border-radius:6px; }
-.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:0 18px 38px -22px rgba(6,34,43,.34) !important; }
+.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:none!important; }
 html[data-theme="dark"] .card,html[data-theme="dark"] .ecard{ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035)), #0F3E4A !important; color:var(--jm-ink) !important; }
 html[data-theme="dark"] .card h3,html[data-theme="dark"] .card p,html[data-theme="dark"] .ecard .ename,html[data-theme="dark"] .ecard .edate{ color:var(--jm-ink) !important; }
-.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 24px -10px rgba(6,34,43,.5); }
+.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:none; }
 h1,h2,h3{ font-family:'Tajawal',sans-serif; }
 .legend,.legend .litem,.legend-list,.source-note,.hint-bottom,.progress-hint,.note,.qtop{ color:var(--jm-mut) !important; }
 .reset-btn,.btn.reset{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; }
@@ -106,9 +106,10 @@ html[data-theme="dark"] .grp summary{color:#FFF3DC !important}
 html[data-theme="dark"] .plist button{background:rgba(255,255,255,.08) !important;color:#FFF3DC !important;border-color:rgba(255,255,255,.22) !important}
 html[data-theme="dark"] .placeholder{color:#B9CFCB !important}
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=b8e8fe2c">
+<link rel="stylesheet" href="../css/museum-inner.css?v=54b93f0b">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <script src="../js/flat-icons.js?v=3e1e1ce1"></script>
+<style id="phone-flow">@media (max-width:760px){ html,body{ overflow:auto !important; height:auto !important; min-height:100%; } .wrap{ position:static !important; display:block !important; min-height:100dvh; } .main{ overflow:visible !important; padding-bottom:16px !important; } .source-note{ position:static !important; padding:4px 16px 84px !important; text-align:center; } }</style>
 </head>
 <body>
 <div class="wrap">

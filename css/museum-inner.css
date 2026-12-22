@@ -230,3 +230,26 @@ html.mu-g body .app > header.top h1{ font-size:clamp(1.9rem,3.4vw,2.9rem) !impor
 .modal,.gmodal{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:rgba(4,33,42,.82) !important; }
 .btn{ color:var(--v-bg); }
 html[data-theme] .sc.turn, html[data-theme] #scTurn{ background:#0B626D !important; color:#FFF3DC !important; }
+/* ===== تكملة الهوية داخل المهارات والألعاب ===== */
+html.mu-s .go, html.mu-s .kr-btn{ background:#FFC24A !important; color:#06222B !important; -webkit-text-fill-color:#06222B !important; border:0 !important; border-radius:10px !important; box-shadow:none !important; }
+html.mu-s .map-frame img, html.mu-s .km-svg, html.mu-s .info-card, html.mu-s .infocard, html.mu-s .kr, html.mu-s .stage3, html.mu-s .viewer{ box-shadow:none !important; }
+.wlabel{ stroke:none !important; font-family:var(--f) !important; } .wlabel.dk{ fill:#06222B !important; }
+.info-card{ background:var(--v-card) !important; border:0 !important; box-shadow:0 0 0 2px var(--v-ln) !important; border-radius:16px !important; } .info-card h3{ color:var(--v-ink) !important; }
+.infocard:not(.show){ visibility:hidden; } .infocard{ transition:transform .35s cubic-bezier(.25,.8,.3,1), visibility .35s !important; }
+@media (max-width:700px){ .map-area{ align-items:center !important; } body > .wrap .source-note{ position:static !important; text-align:center; padding:6px 60px 14px; } }
+/* الدامة: قطع مسطّحة بحلقات */
+.pc.h{ background:radial-gradient(circle,#C98A1C 0 13%,#FFC24A 14% 40%,#C98A1C 41% 48%,#FFC24A 49%) !important; border:0 !important; box-shadow:0 3px 0 #9A6210 !important; }
+.pc.b{ background:radial-gradient(circle,#0F7780 0 13%,#06222B 14% 40%,#0F7780 41% 48%,#06222B 49%) !important; border:0 !important; box-shadow:0 3px 0 #02141A !important; }
+.sc i.h{ background:#FFC24A !important; } .sc i.b{ background:#06222B !important; box-shadow:0 0 0 1.5px #0F7780; }
+.sq, .cell{ background-image:none !important; } html .board, html .xoboard{ background-image:none !important; }
+html body .card, html body .qcard, html body .gopt, html body .gs, html body .les, html body .opt, html body .modalbox, html body .gmodal .box{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+html[data-theme="dark"] body .qcard, html[data-theme="dark"] body .modalbox, html[data-theme="dark"] body .gmodal .box{ background:#0F3E4A !important; } html body .qcard{ background-image:none !important; box-shadow:0 0 0 2px var(--v-ln) !important; border:0 !important; }
+html body :is(.gopt,.gs,.gbanner,.rndchip,.names input,.tm,.pcb){ box-shadow:0 0 0 2px var(--v-ln) !important; } html body .gbanner{ box-shadow:none !important; border-radius:14px !important; } html body .gs.on{ box-shadow:0 0 0 4px var(--gc) !important; }
+/* الدامة: القطعة ترسمها ::before و::after */
+html .pc{ filter:none !important; } html .pc::before{ background:var(--ring) !important; box-shadow:none !important; } html .pc::after{ box-shadow:none !important; } html .pc.h{ --ring:#9A6210; } html .pc.b{ --ring:#0F7780; }
+html .pc.h::after{ background:radial-gradient(circle,#C98A1C 0 14%,#FFC24A 15% 42%,#C98A1C 43% 50%,#FFC24A 51%) !important; } html .pc.b::after{ background:radial-gradient(circle,#1C9AA0 0 14%,#06222B 15% 42%,#1C9AA0 43% 50%,#06222B 51%) !important; } html .pc.h, html .pc.b{ box-shadow:none !important; }
+html .pc.k.h::after{ background:#FFC24A !important; } html .pc.k.b::after{ background:#06222B !important; }
+@media (min-width:761px){ html.mu-s body > .wrap > .source-note{ right:78px !important; } }
+html[data-theme="dark"] .infocard h3{ color:#FFF3DC !important; } html[data-theme="dark"] .infocard p{ color:#C9DAD6 !important; }
+html body .backrow, html body .backrow a{ flex:none !important; white-space:nowrap !important; width:auto !important; max-width:none !important; overflow:visible !important; }
+html body a.mu-back{ display:inline-flex !important; align-items:center; min-height:44px !important; padding:8px 16px !important; }

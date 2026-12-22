@@ -40,7 +40,7 @@ button{font-family:inherit}
 .mode.on{border-color:var(--gold);background:rgba(245,183,46,.14)}
 .mode:focus-visible{outline:3px solid var(--gold)}
 .start-row{display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:0;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.1rem;padding:.7em 1.6em;border-radius:999px;background:var(--gold);color:#14130F;box-shadow:0 10px 26px -8px rgba(245,183,46,.6);transition:transform .15s}
+.btn{border:0;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.1rem;padding:.7em 1.6em;border-radius:999px;background:var(--gold);color:#14130F;box-shadow:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);box-shadow:none}
 
@@ -48,7 +48,7 @@ button{font-family:inherit}
 .board{display:flex;gap:6px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}
 .board i{width:30px;height:8px;border-radius:99px;background:rgba(255,255,255,.14)}
 .board i.ok{background:#3BB273}.board i.half{background:var(--gold)}.board i.no{background:#E0525A}.board i.cur{background:#fff}
-.case{position:relative;background:var(--paper);color:var(--ink);border-radius:6px 22px 22px 22px;padding:30px clamp(18px,4vw,40px) 26px;transition:padding .3s;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.05);
+.case{position:relative;background:var(--paper);color:var(--ink);border-radius:6px 22px 22px 22px;padding:30px clamp(18px,4vw,40px) 26px;transition:padding .3s;box-shadow:none;
   background-image:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%),repeating-linear-gradient(0deg,transparent 0 37px,rgba(120,90,40,.10) 37px 38px);margin-top:26px}
 .case::before{content:"";position:absolute;top:-24px;right:0;width:200px;height:26px;background:var(--paper2);border-radius:14px 14px 0 0;box-shadow:inset 0 -2px 0 rgba(0,0,0,.05)}
 .case .tab{position:absolute;top:-20px;right:18px;font-family:'Cairo',sans-serif;font-weight:900;font-size:.9rem;color:#5B4A22}
@@ -89,7 +89,7 @@ button{font-family:inherit}
 .msg{margin-top:10px;font-weight:700;line-height:1.8;min-height:1.6em}
 .msg.bad{color:#FF9EA3}.msg.good{color:#8EE6B5}
 
-.verdict{margin-top:16px;background:#FFFDF6;color:var(--ink);border-radius:22px;padding:18px clamp(16px,3vw,26px);box-shadow:0 24px 50px -24px rgba(0,0,0,.6);animation:up .45s ease both;border-top:8px solid var(--vc,var(--navy))}
+.verdict{margin-top:16px;background:#FFFDF6;color:var(--ink);border-radius:22px;padding:18px clamp(16px,3vw,26px);box-shadow:none;animation:up .45s ease both;border-top:8px solid var(--vc,var(--navy))}
 @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .verdict h3{margin:0 0 .5rem;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.25rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .verdict .tag{font-size:.82rem;color:#fff;background:var(--vc);padding:.15em .8em;border-radius:999px}
@@ -102,7 +102,7 @@ button{font-family:inherit}
 
 /* الدليل */
 .hb{position:fixed;inset:0;z-index:50;background:rgba(5,9,22,.72);display:grid;place-items:center;padding:16px}
-.hb .in{background:#FFFDF6;color:var(--ink);border-radius:24px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:22px clamp(16px,3vw,28px);box-shadow:0 40px 80px -20px rgba(0,0,0,.7)}
+.hb .in{background:#FFFDF6;color:var(--ink);border-radius:24px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:22px clamp(16px,3vw,28px);box-shadow:none}
 .hb h2{font-family:'Cairo',sans-serif;font-weight:900;margin:0 0 .3rem}
 .hb .q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:.8rem 0;border-top:1px dashed rgba(0,0,0,.14)}
 .hb .q i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font-style:normal;font-family:'Cairo',sans-serif;font-weight:900}
@@ -145,6 +145,8 @@ button{font-family:inherit}
 <link rel="stylesheet" href="../css/fonts-alias.css?v=1db703cb">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <style>@font-face{ font-family:"Rakkas"; src:url(../fonts/rakkas-ar.woff2) format("woff2"); font-display:swap; } .hero h2{ font-family:"Rakkas","Lalezar",serif !important; line-height:1.2 !important; text-shadow:none !important; } .btn,.pill,.mode,.ms{ border-radius:10px !important; box-shadow:none !important; } .badge-art,.seal{ filter:none; }</style>
+<style>.hero{ padding-top:26px !important; } .badge-art,.seal{ max-width:420px !important; aspect-ratio:5/4 !important; } .case,.desk,.card,.board{ box-shadow:none !important; }</style>
+<script src="../js/art.js?v=c7a0866b"></script>
 </head>
 <body>
 <div class="page">
@@ -170,16 +172,7 @@ button{font-family:inherit}
           <button class="btn ghost" id="goItems" type="button">تحدّي: هل يُسرق؟</button>
         </div>
       </div>
-      <svg class="badge-art" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1C2A6B"/><stop offset="1" stop-color="#0E1630"/></linearGradient></defs>
-        <circle cx="100" cy="100" r="92" fill="url(#bg1)" stroke="#F5B72E" stroke-width="3"/>
-        <circle cx="100" cy="100" r="80" fill="none" stroke="#F5B72E" stroke-opacity=".35" stroke-dasharray="3 7"/>
-        <g transform="translate(46 44)" fill="none" stroke="#F6EBCF" stroke-width="5" stroke-linecap="round">
-          <circle cx="44" cy="44" r="34" fill="rgba(245,183,46,.12)"/><path d="M69 69l34 34"/>
-        </g>
-        <g transform="translate(78 70)" fill="#F5B72E"><path d="M12 4l3 8 8 .5-6 5.3 2 8-7-4.5-7 4.5 2-8L1 12.5 9 12z"/></g>
-        <text x="100" y="168" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="15" fill="#F5B72E">ملفات القضايا</text>
-      </svg>
+      <jm-art class="badge-art" src="../img/art/magnify.svg"></jm-art>
     </div>
   </section>
 

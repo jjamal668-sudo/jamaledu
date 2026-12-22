@@ -20,7 +20,7 @@ button{font-family:inherit}
 .pill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.86rem;color:#FFF7E6;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);padding:.45em .95em;border-radius:999px;text-decoration:none;cursor:pointer}
 .pill svg{width:18px;height:18px}
 .pill b{font-family:'Cairo';color:var(--gold)}
-.btn{border:0;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.08rem;padding:.7em 1.6em;border-radius:999px;background:var(--gold);color:#241A0E;box-shadow:0 10px 26px -8px rgba(245,183,46,.6);transition:transform .15s}
+.btn{border:0;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:900;font-size:1.08rem;padding:.7em 1.6em;border-radius:999px;background:var(--gold);color:#241A0E;box-shadow:none;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:#FFF7E6;border:2px solid rgba(255,255,255,.3);box-shadow:none}
 
@@ -39,7 +39,7 @@ button{font-family:inherit}
 .seal{max-width:340px;width:100%;margin:0 auto;display:block}
 
 /* الفرز */
-.desk{position:relative;background:var(--paper);color:var(--ink);border-radius:26px;padding:18px clamp(14px,3vw,26px) 20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);background-image:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.3px);background-size:18px 18px}
+.desk{position:relative;background:var(--paper);color:var(--ink);border-radius:26px;padding:18px clamp(14px,3vw,26px) 20px;box-shadow:none;background-image:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.3px);background-size:18px 18px}
 .dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .dhead h2{margin:0;font-family:'Cairo';font-weight:900;font-size:clamp(1.1rem,2.6vw,1.4rem);flex:1}
 .prog{display:flex;gap:4px}.prog i{width:14px;height:6px;border-radius:9px;background:rgba(0,0,0,.12)}.prog i.ok{background:var(--pri)}.prog i.no{background:#C0392B}.prog i.cur{background:var(--gold)}
@@ -47,7 +47,7 @@ button{font-family:inherit}
 .q{text-align:center;color:var(--sub);font-weight:700;margin:2px 0 10px;font-size:1rem}
 .q b{color:var(--ink)}
 .stage{position:relative;height:clamp(200px,30vw,250px);display:grid;place-items:center}
-.card{position:relative;width:min(260px,70vw);background:#FFFDF6;border-radius:18px;padding:16px 14px 14px;text-align:center;box-shadow:0 16px 30px -10px rgba(60,40,10,.45),0 0 0 1px rgba(0,0,0,.06);transform-origin:50% 100%}
+.card{position:relative;width:min(260px,70vw);background:#FFFDF6;border-radius:18px;padding:16px 14px 14px;text-align:center;box-shadow:none;transform-origin:50% 100%}
 .card::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(245,183,46,.55);transform:rotate(-3deg);border-radius:3px}
 .card svg{width:84px;height:84px;display:block;margin:0 auto 6px}
 .card b{display:block;font-family:'Cairo';font-weight:900;font-size:1.3rem}
@@ -76,7 +76,7 @@ button{font-family:inherit}
 .fb .nx{float:left;margin:-2px 0 0 0;padding:.35em 1.2em;font-size:.95rem}
 
 /* المهمة ٣ */
-.claim{background:#FFFDF6;border-radius:18px;padding:16px 18px;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:2;font-weight:700;box-shadow:0 12px 24px -12px rgba(60,40,10,.4);position:relative}
+.claim{background:#FFFDF6;border-radius:18px;padding:16px 18px;font-size:clamp(1.15rem,2.6vw,1.4rem);line-height:2;font-weight:700;box-shadow:none;position:relative}
 .claim .who{display:block;font-size:.9rem;color:var(--sub);font-weight:800}
 .claim .p{cursor:pointer;border-radius:6px;padding:0 .12em;background:rgba(245,183,46,.18);box-shadow:inset 0 -2px 0 rgba(160,110,10,.5)}
 .claim .p:hover{background:rgba(245,183,46,.38)}
@@ -100,7 +100,7 @@ button{font-family:inherit}
 /* النهاية */
 .end{text-align:center}
 .end h2{font-family:'Lalezar';font-weight:400;font-size:clamp(2rem,6vw,3.2rem);color:var(--gold);margin:.3rem 0}
-.cert{max-width:620px;margin:10px auto 0;background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);border:6px double #B88A2E}
+.cert{max-width:620px;margin:10px auto 0;background:var(--paper);color:var(--ink);border-radius:20px;padding:20px 22px;box-shadow:none;border:6px double #B88A2E}
 .cert .stars{font-size:2rem;color:#D49A12;letter-spacing:6px}
 .cert p{margin:.4rem 0;line-height:1.9;font-weight:600}
 .lib{max-width:620px;margin:14px auto 0;text-align:right;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px 16px;line-height:1.95;color:#F1E3C4}
@@ -124,6 +124,8 @@ button{font-family:inherit}
 <link rel="icon" type="image/png" href="../img/icon-192.png">
 <script src="../js/flat-icons.js?v=3e1e1ce1"></script>
 <style>@font-face{ font-family:"Rakkas"; src:url(../fonts/rakkas-ar.woff2) format("woff2"); font-display:swap; } .hero h2{ font-family:"Rakkas","Lalezar",serif !important; line-height:1.2 !important; text-shadow:none !important; } .btn,.pill,.mode,.ms{ border-radius:10px !important; box-shadow:none !important; } .badge-art,.seal{ filter:none; }</style>
+<style>.hero{ padding-top:26px !important; } .badge-art,.seal{ max-width:420px !important; aspect-ratio:5/4 !important; } .case,.desk,.card,.board{ box-shadow:none !important; }</style>
+<script src="../js/art.js?v=c7a0866b"></script>
 </head>
 <body>
 <div class="page">
@@ -143,13 +145,7 @@ button{font-family:inherit}
     <div class="missions" id="missions"></div>
     <button class="btn" id="goAll" type="button">ابدأ من المهمة الأولى</button>
    </div>
-   <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="100" r="92" fill="#3D2A1A" stroke="#F5B72E" stroke-width="3"/>
-    <circle cx="100" cy="100" r="80" fill="none" stroke="#F5B72E" stroke-opacity=".35" stroke-dasharray="3 7"/>
-    <g transform="translate(46 30)"><rect x="0" y="34" width="108" height="62" rx="6" fill="#B88A4E"/><path d="M0 40l10-30h88l10 30" fill="#D9AE6E"/><rect x="40" y="52" width="28" height="12" rx="3" fill="#3D2A1A"/>
-     <path d="M22 30c0-14 8-26 18-26s10 10 6 18" fill="none" stroke="#F7EDD5" stroke-width="6" stroke-linecap="round"/><rect x="58" y="2" width="30" height="36" rx="2" fill="#F7EDD5" transform="rotate(12 73 20)"/><circle cx="32" cy="22" r="9" fill="#F5B72E"/></g>
-    <text x="100" y="166" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="15" fill="#F5B72E">مصادر دراسة التاريخ</text>
-   </svg>
+   <jm-art class="seal" src="../img/art/box.svg"></jm-art>
   </div>
  </section>
 
