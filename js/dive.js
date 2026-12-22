@@ -39,8 +39,8 @@
       for(i = 0; i < 3; i++){ var gw = (W > H ? 210 : 120) - i * 44; x.globalAlpha = .85 - i * .12; x.beginPath(); x.roundRect ? x.roundRect(sx - gw / 2 + Math.sin(t * 1.4 + i) * 12, y + 12 + i * 10 + swell(sx, 0) * .7, gw, 3.5, 2) : x.rect(sx - gw / 2, y + 12 + i * 10, gw, 3.5); x.fill(); } x.globalAlpha = 1;
       bv += (tx - bx) * .00022 * dt; bv *= Math.pow(.984, dt); bx += bv * dt;
       var bw = Math.min(330, W * (W > H ? .56 : .47), H * (W > H ? .36 : .24)), a = at(bx - bw * .22) + swell(bx - bw * .22, 0), b = at(bx + bw * .22) + swell(bx + bw * .22, 0);
-      if(ship.complete && ship.naturalWidth){ var bh = bw * ship.naturalHeight / ship.naturalWidth; x.save(); x.translate(bx, y + (a + b) / 2); x.rotate(Math.max(-.34, Math.min(.34, Math.atan2(b - a, bw * .44) * .8 + bv * .02))); x.drawImage(ship, -bw / 2, -bh * .875, bw, bh); x.restore(); }
-      layer(y + 13, 1.1, .9, col.front, .8);
+      if(ship.complete && ship.naturalWidth){ var bh = bw * ship.naturalHeight / ship.naturalWidth; x.save(); x.translate(bx, y + (a + b) / 2); x.rotate(Math.max(-.34, Math.min(.34, Math.atan2(b - a, bw * .44) * .8 + bv * .02))); x.drawImage(ship, -bw / 2, -bh * .97, bw, bh); x.restore(); }
+      layer(y + 9, 1.1, .9, col.front, .8);
       x.fillStyle = col.back; drops = drops.filter(function(p){ p.vy += .28 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if(p.y > y + 14 && p.vy > 0){ return false; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); return true; });
     }
     function loop(ms){ if(!on){ return; } frame(ms); requestAnimationFrame(loop); }

@@ -63,7 +63,7 @@
   function bars(el, labels, vals, opt){
     var W = 720, H = 220, pl = 34, pb = 26, pt = 12, n = vals.length, mx = Math.max(1, Math.max.apply(null, vals));
     var step = Math.pow(10, Math.floor(Math.log10(mx))); var top = Math.ceil(mx / step) * step; if(top / step > 6){ step *= 2; top = Math.ceil(mx / step) * step; }
-    var bw = (W - pl - 8) / n, g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.title) + '"><defs><linearGradient id="stG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF5E7E"/></linearGradient></defs>';
+    var bw = (W - pl - 8) / n, g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opt.title) + '"><defs><linearGradient id="stG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F7780"/><stop offset="1" stop-color="#0F7780"/></linearGradient></defs>';
     for(var y = 0; y <= top; y += step){ var yy = pt + (H - pt - pb) * (1 - y / top); g += '<line class="gl" x1="' + pl + '" x2="' + W + '" y1="' + yy + '" y2="' + yy + '"/><text class="ax" x="' + (pl - 6) + '" y="' + (yy + 4) + '" text-anchor="end">' + ar(y) + '</text>'; }
     vals.forEach(function(v, i){
       var x = W - 8 - (i + 1) * bw, h = (H - pt - pb) * v / top; /* من اليمين لليسار */

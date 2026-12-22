@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خريطة اتجاهات الرياح في دولة الكويت</title>
 <style>
-  :root{ --ink:#1B2430; --sub:#4A5A6E; --gold:#C9A227; --bg:#12232E; --card:#fff; }
+  :root{ --ink:#06222B; --sub:#4C686B; --gold:#C9A227; --bg:#06222B; --card:#fff; }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;font-family:'Tajawal',sans-serif;background:var(--bg);color:#fff;}
   body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(46,125,155,.28),transparent 60%),radial-gradient(800px 500px at 0% 110%,rgba(201,162,39,.16),transparent 60%),var(--bg);}
@@ -17,7 +17,7 @@
   .back:hover{border-color:#fff;color:#fff;}
   .tabs{display:flex;gap:8px;margin-bottom:14px;}
   .tab{font-family:'Tajawal',sans-serif;font-weight:800;font-size:.98rem;padding:.6em 1.3em;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8);cursor:pointer;transition:all .2s;}
-  .tab.on{background:var(--gold);border-color:var(--gold);color:#1B2430;}
+  .tab.on{background:var(--gold);border-color:var(--gold);color:#06222B;}
   .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start;}
   .stick{position:sticky;top:12px;min-width:0}
   .side{display:flex;flex-direction:column;gap:12px;min-width:0;}
@@ -25,7 +25,7 @@
   .card h3{font-family:'Tajawal',sans-serif;font-weight:800;margin:0 0 6px;font-size:1.1rem;}
   .card p{margin:0;font-size:.92rem;color:var(--sub);line-height:1.75;}
   .ph{color:rgba(38,50,74,.5);text-align:center;font-size:.95rem;padding:10px 4px;}
-  .wc{display:flex;align-items:center;gap:12px;width:100%;text-align:right;font-family:'Tajawal',sans-serif;background:#fff;color:#1B2430;border:2px solid transparent;border-radius:16px;padding:11px 14px;cursor:pointer;box-shadow:0 10px 26px -16px rgba(0,0,0,.6);transition:all .2s;border-right:8px solid var(--c);}
+  .wc{display:flex;align-items:center;gap:12px;width:100%;text-align:right;font-family:'Tajawal',sans-serif;background:#fff;color:#06222B;border:2px solid transparent;border-radius:16px;padding:11px 14px;cursor:pointer;box-shadow:0 10px 26px -16px rgba(0,0,0,.6);transition:all .2s;border-right:8px solid var(--c);}
   .wc:hover{transform:translateX(-3px)}
   .wc.on{border-color:var(--c);background:#fffdf5;transform:translateX(-4px) scale(1.01);}
   .wc .ic{font-size:1.7rem;flex:0 0 auto}
@@ -37,17 +37,17 @@
   .route span{background:#f1f5f9;border-radius:999px;padding:3px 12px}
   .route i{font-style:normal;color:var(--c)}
   .seasons{display:flex;gap:8px;margin-top:10px}
-  .seasons button{flex:1;font-family:'Tajawal',sans-serif;font-weight:800;font-size:.88rem;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer;}
-  .seasons button.on{background:#1B2430;color:#fff;border-color:#1B2430}
+  .seasons button{flex:1;font-family:'Tajawal',sans-serif;font-weight:800;font-size:.88rem;padding:8px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#4C686B;cursor:pointer;}
+  .seasons button.on{background:#06222B;color:#fff;border-color:#06222B}
   .why{font-size:.86rem;color:var(--sub);line-height:1.8}
-  .why b{color:#1B2430}
+  .why b{color:#06222B}
   .sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;}
-  .sw label{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:700;color:#334155;cursor:pointer;}
+  .sw label{display:inline-flex;align-items:center;gap:7px;font-size:.88rem;font-weight:700;color:#4C686B;cursor:pointer;}
   .sw input{width:18px;height:18px;accent-color:#C9A227;}
   .note{font-size:.72rem;color:rgba(255,255,255,.45);margin-top:16px;line-height:1.8;text-align:center;}
   .setup{max-width:640px;margin:0 auto;}
   .setup h3{text-align:center;font-size:1.25rem}
-  .go{display:block;margin:20px auto 4px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,#C9A227,#e8743b);color:#1B2430;border:0;border-radius:16px;padding:14px 38px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(232,116,59,.8);transition:transform .15s;}
+  .go{display:block;margin:20px auto 4px;font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,#C9A227,#e8743b);color:#06222B;border:0;border-radius:16px;padding:14px 38px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(232,116,59,.8);transition:transform .15s;}
   .go:hover{transform:translateY(-2px) scale(1.02)}
   .chwrap{max-width:760px;margin:0 auto;}
   [hidden]{display:none!important}
@@ -56,32 +56,32 @@
 
 <style id="jm-skin">
 /* jm-skin: صفحات الخرائط والمهارات بهوية المنصة (فاتح/ليلي) */
-:root{ --jm-paper:#F4F2EC; --jm-card:#fff; --jm-ink:#101B33; --jm-mut:#56627A; --jm-blue:#3355D6; --jm-gold:#F5B72E; --jm-edge:rgba(16,27,51,.13); --jm-edge2:rgba(16,27,51,.22); --bg:#F4F2EC; }
-html[data-theme="dark"]{ --jm-paper:#080D1C; --jm-card:#141F39; --jm-ink:#EEF2FA; --jm-mut:#9AA8C6; --jm-blue:#6B8FFF; --jm-gold:#F8C957; --jm-edge:rgba(255,255,255,.14); --jm-edge2:rgba(255,255,255,.22); --bg:#080D1C; }
+:root{ --jm-paper:#F4F2EC; --jm-card:#fff; --jm-ink:#06222B; --jm-mut:#4C686B; --jm-blue:#0B626D; --jm-gold:#F5B72E; --jm-edge:rgba(6,34,43,.13); --jm-edge2:rgba(6,34,43,.22); --bg:#F4F2EC; }
+html[data-theme="dark"]{ --jm-paper:#06222B; --jm-card:#0F3E4A; --jm-ink:#FFF3DC; --jm-mut:#B9CFCB; --jm-blue:#FFC24A; --jm-gold:#F8C957; --jm-edge:rgba(255,255,255,.14); --jm-edge2:rgba(255,255,255,.22); --bg:#06222B; }
 html,body{ background:var(--jm-paper) !important; color:var(--jm-ink) !important; }
-body{ background:radial-gradient(rgba(16,27,51,.07) 1.2px,transparent 1.3px) 0 0/24px 24px, radial-gradient(760px 520px at 92% -6%, rgba(245,183,46,.22), transparent 62%), radial-gradient(820px 640px at -8% 24%, rgba(51,85,214,.14), transparent 62%), var(--jm-paper) !important; background-attachment:scroll,fixed,fixed,scroll !important; }
-html[data-theme="dark"] body{ background:radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px) 0 0/24px 24px, radial-gradient(760px 520px at 92% -6%, rgba(255,170,90,.20), transparent 62%), radial-gradient(820px 640px at -8% 22%, rgba(110,130,255,.26), transparent 62%), radial-gradient(800px 600px at 10% 96%, rgba(168,100,255,.16), transparent 64%), linear-gradient(180deg,#080D1C,#0C1130 48%,#110E2B) !important; background-attachment:scroll,fixed,fixed,fixed,fixed !important; }
+body{ background:radial-gradient(rgba(6,34,43,.07) 1.2px,transparent 1.3px) 0 0/24px 24px, radial-gradient(760px 520px at 92% -6%, rgba(245,183,46,.22), transparent 62%), radial-gradient(820px 640px at -8% 24%, rgba(51,85,214,.14), transparent 62%), var(--jm-paper) !important; background-attachment:scroll,fixed,fixed,scroll !important; }
+html[data-theme="dark"] body{ background:radial-gradient(rgba(255,255,255,.05) 1.2px,transparent 1.3px) 0 0/24px 24px, radial-gradient(760px 520px at 92% -6%, rgba(255,170,90,.20), transparent 62%), radial-gradient(820px 640px at -8% 22%, rgba(110,130,255,.26), transparent 62%), radial-gradient(800px 600px at 10% 96%, rgba(168,100,255,.16), transparent 64%), linear-gradient(180deg,#06222B,#06222B 48%,#06222B) !important; background-attachment:scroll,fixed,fixed,fixed,fixed !important; }
 header{ background:transparent !important; }
 header h1{ color:var(--jm-ink) !important; font-family:'Tajawal',sans-serif !important; }
 header p{ color:var(--jm-mut) !important; }
 .back{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; font-weight:800; }
 .back:hover{ border-color:var(--jm-blue) !important; }
 .tab{ border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; color:var(--jm-mut) !important; }
-.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#101B33 !important; box-shadow:0 10px 20px -10px rgba(245,183,46,.9); }
+.tab.on{ background:var(--jm-gold) !important; border-color:var(--jm-gold) !important; color:#06222B !important; box-shadow:0 10px 20px -10px rgba(245,183,46,.9); }
 .question-banner{ background:color-mix(in srgb,var(--jm-gold) 16%,var(--jm-card)) !important; border:1.5px solid color-mix(in srgb,var(--jm-gold) 55%,transparent) !important; }
 .question-banner p{ color:var(--jm-ink) !important; }
 .question-banner b{ color:var(--jm-ink) !important; background:color-mix(in srgb,var(--jm-gold) 40%,transparent); padding:0 .25em; border-radius:6px; }
-.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:0 18px 38px -22px rgba(16,27,51,.34) !important; }
-html[data-theme="dark"] .card,html[data-theme="dark"] .ecard{ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035)), #101A33 !important; color:var(--jm-ink) !important; }
+.card,.ecard{ border:1.5px solid var(--jm-edge) !important; box-shadow:0 18px 38px -22px rgba(6,34,43,.34) !important; }
+html[data-theme="dark"] .card,html[data-theme="dark"] .ecard{ background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.035)), #0F3E4A !important; color:var(--jm-ink) !important; }
 html[data-theme="dark"] .card h3,html[data-theme="dark"] .card p,html[data-theme="dark"] .ecard .ename,html[data-theme="dark"] .ecard .edate{ color:var(--jm-ink) !important; }
-.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 24px -10px rgba(16,27,51,.5); }
+.jm-tg{ position:fixed; z-index:50; bottom:14px; inset-inline-start:14px; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--jm-edge2); background:var(--jm-card); color:var(--jm-ink); font-size:1.15rem; cursor:pointer; display:grid; place-items:center; box-shadow:0 10px 24px -10px rgba(6,34,43,.5); }
 h1,h2,h3{ font-family:'Tajawal',sans-serif; }
 .legend,.legend .litem,.legend-list,.source-note,.hint-bottom,.progress-hint,.note,.qtop{ color:var(--jm-mut) !important; }
 .reset-btn,.btn.reset{ color:var(--jm-ink) !important; border:1.5px solid var(--jm-edge2) !important; background:var(--jm-card) !important; }
 .reset-btn:hover,.btn.reset:hover{ border-color:var(--jm-blue) !important; color:var(--jm-ink) !important; }
-.ph,.placeholder{ color:#56627A !important; }
-button.close,.close{ color:#56627A !important; }
-.ruler-photo{ color:#56627A !important; }
+.ph,.placeholder{ color:#4C686B !important; }
+button.close,.close{ color:#4C686B !important; }
+.ruler-photo{ color:#4C686B !important; }
 .chevron{ color:#8F6B0E !important; }
 html[data-theme="dark"] .chevron{ color:#8F6B0E !important; }
 
@@ -93,18 +93,19 @@ document.addEventListener("DOMContentLoaded",function(){var b=document.createEle
 .ph{color:rgba(38,50,74,.72) !important}
 .center-hint{fill:rgba(255,255,255,.92) !important;font-weight:700}
 .btn.check:disabled{opacity:.6 !important}
-html[data-theme="dark"] .ph{color:#AEB9D2 !important}
-html[data-theme="dark"] .card :is(.facts li,.why,.sw label){color:#C9D3EA !important}
+html[data-theme="dark"] .ph{color:#B9CFCB !important}
+html[data-theme="dark"] .card :is(.facts li,.why,.sw label){color:#FFF3DC !important}
 html[data-theme="dark"] .card .why b{color:#FFFFFF !important}
-html[data-theme="dark"] .chip{background:rgba(255,255,255,.08) !important;color:#E6ECF8 !important;border-color:rgba(255,255,255,.22) !important}
+html[data-theme="dark"] .chip{background:rgba(255,255,255,.08) !important;color:#FFF3DC !important;border-color:rgba(255,255,255,.22) !important}
 html[data-theme="dark"] .chip.off{opacity:.5 !important}
 html[data-theme="dark"] .grp{border-top-color:rgba(255,255,255,.16) !important}
-html[data-theme="dark"] .grp summary{color:#E6ECF8 !important}
-html[data-theme="dark"] .plist button{background:rgba(255,255,255,.08) !important;color:#E6ECF8 !important;border-color:rgba(255,255,255,.22) !important}
-html[data-theme="dark"] .placeholder{color:#AEB9D2 !important}
+html[data-theme="dark"] .grp summary{color:#FFF3DC !important}
+html[data-theme="dark"] .plist button{background:rgba(255,255,255,.08) !important;color:#FFF3DC !important;border-color:rgba(255,255,255,.22) !important}
+html[data-theme="dark"] .placeholder{color:#B9CFCB !important}
 </style>
-<link rel="stylesheet" href="../css/museum-inner.css?v=f485f1e6">
+<link rel="stylesheet" href="../css/museum-inner.css?v=b8e8fe2c">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
+<script src="../js/flat-icons.js?v=3e1e1ce1"></script>
 </head>
 <body>
 <div class="page">
@@ -154,7 +155,7 @@ html[data-theme="dark"] .placeholder{color:#AEB9D2 !important}
   <div class="note">المصدر: كتاب الاجتماعيات — الصف العاشر، الدرس الثالث من الوحدة الرابعة (جدول أنواع الرياح وشكل ٢٣ ص ١٠١). الرياح الشمالية الشرقية ظهرت في الشكل باسمها فقط دون وصف في الجدول.</div>
 </div>
 
-<script src="../js/kmap.js?v=98aaf205"></script>
+<script src="../js/kmap.js?v=32f98ed2"></script>
 <script>
 (function(){
   var K = KMAP, W = K.WINDS, $ = function(id){ return document.getElementById(id); };

@@ -29,11 +29,11 @@
   }
   .slide.active{opacity:1;transform:translateX(0) scale(1);pointer-events:auto;}
 
-  .act-old{ background:radial-gradient(ellipse at 30% 10%, var(--board-old2), var(--board-old) 70%); }
+  .act-old{ background:var(--board-old); }
   .act-old::before{ content:""; position:absolute; inset:0; opacity:.25; pointer-events:none;
     background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 2px, transparent 2px 4px); }
-  .act-hyb{ background:radial-gradient(ellipse at 70% 90%, var(--board-hyb2), var(--board-hyb) 70%); }
-  .act-future{ background:linear-gradient(135deg, var(--future1), var(--future2) 55%, var(--future3)); }
+  .act-hyb{ background:var(--board-hyb); }
+  .act-future{ background:var(--future1); }
 
   .headline{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;font-weight:900;line-height:1.15;}
   .eyebrow-tape{
@@ -42,7 +42,7 @@
     box-shadow:var(--shadow); transform:rotate(-1.5deg); margin-bottom:1.3rem; display:inline-block;
   }
   .eyebrow-tape.blue{ background:var(--blue); }
-  .eyebrow-tape.future{ background:rgba(255,255,255,.18); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.4); }
+  .eyebrow-tape.future{ background:rgba(255,255,255,.18);  border:1px solid rgba(255,255,255,.4); }
 
   /* Paper clipping card */
   .clip{
@@ -158,10 +158,10 @@
   .report-story{ padding:1.6rem 2rem; margin-bottom:1.4rem; font-size:1rem; line-height:1.85; color:#DCE6F5; background:rgba(255,255,255,.06); border-radius:10px; border:1px solid rgba(255,255,255,.15); }
   .report-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
   .report-tag{ border-radius:10px; padding:1.1rem .9rem; cursor:pointer; color:#fff; text-align:center; box-shadow:var(--shadow); }
-  .report-tag.orange{ background:linear-gradient(155deg,#C47A2F,#8f5a1f); }
-  .report-tag.blue{ background:linear-gradient(155deg,#2F6FA8,#1f4d78); }
-  .report-tag.pink{ background:linear-gradient(155deg,#B04A7A,#7a2f52); }
-  .report-tag.green{ background:linear-gradient(155deg,#3f8a5a,#296b40); }
+  .report-tag.orange{ background:#A8621F; }
+  .report-tag.blue{ background:#2F6FA8; }
+  .report-tag.pink{ background:#9A3F69; }
+  .report-tag.green{ background:#2F7549; }
   .report-tag .raicon{ font-size:1.5rem; }
   .report-tag .rtitle{ font-family:'Cairo','IBM Plex Sans Arabic',sans-serif; font-weight:800; font-size:.95rem; margin-top:.3rem; }
   .report-tag .rbody{ font-size:.8rem; line-height:1.55; margin-top:.6rem; display:none; background:rgba(255,255,255,.14); border-radius:8px; padding:.5rem; }
@@ -174,7 +174,7 @@
     opacity:.95;
   }
   .recap-row{ display:flex; gap:1.4rem; justify-content:center; flex-wrap:wrap; z-index:2; }
-  .recap-chip{ background:rgba(255,255,255,.14); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.35);
+  .recap-chip{ background:rgba(255,255,255,.14);  border:1px solid rgba(255,255,255,.35);
     border-radius:16px; padding:1.2rem 1.6rem; text-align:center; color:#fff; min-width:200px; }
   .recap-chip .rcicon{ font-size:1.8rem; }
   .recap-chip .rctitle{ font-family:'Cairo','IBM Plex Sans Arabic',sans-serif; font-weight:800; margin-top:.4rem; }
@@ -182,7 +182,7 @@
   .nav-hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:.6rem;z-index:50;}
   .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s ease;}
   .dot.active{background:#fff;width:28px;border-radius:8px;}
-  .fs-btn{position:fixed;top:22px;left:22px;z-index:70;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.25rem;backdrop-filter:blur(8px);}
+  .fs-btn{position:fixed;top:22px;left:22px;z-index:70;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.25rem;}
   .date-widget{position:fixed;top:34px;left:84px;z-index:50;font-size:.82rem;color:rgba(255,255,255,.92);}
   .slide-tag{position:fixed;top:26px;right:26px;z-index:50;font-weight:700;font-size:.82rem;color:rgba(255,255,255,.92);letter-spacing:.05em;}
   .progress{position:fixed;top:0;right:0;left:0;height:5px;z-index:60;background:rgba(255,255,255,.12);}
@@ -236,6 +236,7 @@ html.bigscreen .fs-btn{ width:clamp(40px,3.6vw,60px); height:clamp(40px,3.6vw,60
 .hint{color:#6E6047 !important}
 </style>
 <link rel="icon" type="image/png" href="../img/icon-192.png">
+<script src="../js/flat-icons.js?v=3e1e1ce1"></script>
 </head>
 <body>
 
@@ -642,7 +643,7 @@ html.bigscreen .fs-btn{ width:clamp(40px,3.6vw,60px); height:clamp(40px,3.6vw,60
   },true);
 })();
 </script>
-<script src="../js/lesson-frame.js?v=69bcbf3a" defer></script>
+<script src="../js/lesson-frame.js?v=d650a282" defer></script>
 <script src="../js/hit.js?v=7b4abf04" defer></script>
 </body>
 </html>

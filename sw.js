@@ -3,7 +3,7 @@ var V = 'jm-v6';
 var CORE = [
   'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
   'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css', 'css/sea.css', 'css/hub.css', 'css/dive.css',
-  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js', 'js/result-card.js', 'js/dive.js', 'js/breath-q.js',
+  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js', 'js/result-card.js', 'js/dive.js', 'js/breath-q.js', 'js/flat-icons.js',
   'js/vendor/gsap.min.js', 'js/vendor/ScrollTrigger.min.js',
   'fonts/plex-ar-400.woff2', 'fonts/plex-ar-500.woff2', 'fonts/plex-ar-600.woff2', 'fonts/plex-ar-700.woff2', 'fonts/plex-la-400.woff2', 'fonts/plex-la-600.woff2', 'fonts/rakkas-ar.woff2',
   'img/icon-192.png', 'img/hero/obj/book.webp', 'img/hero/obj/car.webp', 'img/hero/obj/checkers.webp', 'img/hero/obj/compass.webp', 'img/hero/obj/dhow.webp', 'img/hero/obj/dice.webp', 'img/hero/obj/hourglass.webp', 'img/hero/obj/pearl.webp', 'img/hero/obj/watch.webp', 'manifest.webmanifest',

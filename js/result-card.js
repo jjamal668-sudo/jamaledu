@@ -51,6 +51,7 @@
 
   /* ---------- الرسم ---------- */
   var W = 1080, H = 1350, F = '"Plex Ar","IBM Plex Sans Arabic",Tahoma,sans-serif';
+  var FD = 'Rakkas,' + F, SHIP = new Image(); SHIP.src = 'img/hero/obj/dhow.webp';
   function font(w, s){ return w + ' ' + s + 'px ' + F; }
   function rr(x, y, w, h, r){ var c = this; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function wrap(c, text, maxW, maxLines){
@@ -61,72 +62,49 @@
     return lines;
   }
   function fit(c, text, w, size, min, maxW){ var s = size; c.font = font(w, s); while(c.measureText(text).width > maxW && s > min){ s -= 2; c.font = font(w, s); } return s; }
-  function blob(c, x, y, r, col, a){ var g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.globalAlpha = 1; }
-  function lvColors(p){ return p >= 80 ? ['#2DD4BF', '#84CC16'] : (p >= 50 ? ['#FFB547', '#FF8A4C'] : ['#FF5E7E', '#F472B6']); }
 
   function draw(d){
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     var c = cv.getContext('2d'); c.rr = rr;
     c.direction = 'rtl'; c.textBaseline = 'alphabetic';
-    /* الخلفية */
-    c.fillStyle = '#07080C'; c.fillRect(0, 0, W, H);
-    blob(c, 940, 120, 560, '#FF5E7E', .34); blob(c, 120, 260, 520, '#8B5CF6', .34);
-    blob(c, 980, 1240, 560, '#3B82F6', .26); blob(c, 80, 1200, 420, '#FFB547', .18);
-    /* حبيبات خفيفة */
-    c.globalAlpha = .035; c.fillStyle = '#fff';
-    for(var i = 0; i < 2600; i++){ c.fillRect(Math.random() * W, Math.random() * H, 1.4, 1.4); }
-    c.globalAlpha = 1;
+    /* الغروب: السماء والشمس والبحر، ألوان مصمتة */
+    var SEA = 800, CX = W / 2, L = 76, R = W - 76, INK = '#5A1712', CR = '#FFF3DC';
+    c.fillStyle = '#E2622B'; c.fillRect(0, 0, W, H);
+    /* الشمس تحمل النسبة، والحلقة حولها بقدر النتيجة */
+    var cy = 560, r = 196;
+    c.beginPath(); c.arc(CX, cy, r, 0, Math.PI * 2); c.fillStyle = '#FFC24A'; c.fill();
+    c.beginPath(); c.arc(CX, cy, r + 30, 0, Math.PI * 2); c.lineWidth = 14; c.strokeStyle = 'rgba(90,23,18,.22)'; c.stroke();
+    if(d.pct > 0){ c.beginPath(); c.arc(CX, cy, r + 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(d.pct, 100) / 100); c.strokeStyle = CR; c.stroke(); }
+    function sea(y, amp, col, sh){ c.beginPath(); c.moveTo(0, y); for(var x = 0; x <= W; x += 12){ c.lineTo(x, y + Math.sin(x / 74 + sh) * amp); } c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fillStyle = col; c.fill(); }
+    sea(SEA, 12, '#1C9AA0', 0);
+    if(SHIP.complete && SHIP.naturalWidth){ var sw = 230, sh2 = sw * SHIP.naturalHeight / SHIP.naturalWidth; c.drawImage(SHIP, 96, SEA + 26 - sh2, sw, sh2); }
+    sea(SEA + 16, 12, '#0F7780', 1.7); sea(SEA + 346, 14, '#09545F', .6);
 
-    /* البطاقة الزجاجية */
-    var X = 70, Y = 70, CW = W - 140, CH = H - 140;
-    c.rr(X, Y, CW, CH, 56); c.fillStyle = 'rgba(22,24,34,.62)'; c.fill();
-    var eg = c.createLinearGradient(X, Y, X + CW, Y + CH); eg.addColorStop(0, 'rgba(255,255,255,.34)'); eg.addColorStop(.45, 'rgba(255,255,255,.05)'); eg.addColorStop(1, 'rgba(255,255,255,.2)');
-    c.lineWidth = 2; c.strokeStyle = eg; c.stroke();
-
-    var R = X + CW - 64, L = X + 64, CX = W / 2;
-    /* الرأس: الشعار والاسم */
-    var brand = c.createLinearGradient(R - 64, 120, R, 184); brand.addColorStop(0, '#FFB547'); brand.addColorStop(.4, '#FF5E7E'); brand.addColorStop(.75, '#8B5CF6'); brand.addColorStop(1, '#3B82F6');
-    c.beginPath(); c.arc(R - 32, 152, 32, 0, Math.PI * 2); c.fillStyle = brand; c.fill();
-    c.fillStyle = '#fff'; c.font = font(700, 34); c.textAlign = 'center'; c.fillText('ج', R - 32, 164);
-    c.textAlign = 'right'; c.fillStyle = '#F5F5F7'; c.font = font(700, 30); c.fillText('منصة جمال التعليمية', R - 80, 148);
-    c.fillStyle = '#A1A1AA'; c.font = font(400, 22); c.fillText('نتيجة «اختبر نفسك»', R - 80, 180);
-    /* التاريخ يسار الرأس */
-    c.textAlign = 'left'; c.fillStyle = '#A1A1AA'; c.font = font(500, 22); c.direction = 'rtl';
-    c.textAlign = 'left'; c.fillText(dateAr(d.date), L, 148); c.fillText(timeAr(d.date), L, 180);
+    /* الرأس: الشعار والاسم والتاريخ */
+    c.beginPath(); c.arc(R - 34, 112, 34, 0, Math.PI * 2); c.fillStyle = INK; c.fill();
+    c.fillStyle = CR; c.font = '400 40px ' + FD; c.textAlign = 'center'; c.fillText('ج', R - 34, 122);
+    c.textAlign = 'right'; c.fillStyle = INK; c.font = '400 42px ' + FD; c.fillText('منصة جمال التعليمية', R - 84, 112);
+    c.font = font(600, 23); c.fillText('نتيجة «اختبر نفسك»', R - 84, 148);
+    c.textAlign = 'left'; c.font = font(600, 23); c.fillText(dateAr(d.date), L, 112); c.fillText(timeAr(d.date), L, 146);
 
     /* الطالب */
     c.textAlign = 'center';
-    var ns = fit(c, d.name, 700, 64, 40, CW - 120); c.fillStyle = '#F5F5F7'; c.fillText(d.name, CX, 300);
-    if(d.cls){ c.font = font(500, 28); c.fillStyle = '#A1A1AA'; c.fillText(d.cls, CX, 300 + Math.round(ns * .3) + 34); }
+    fit(c, d.name, 700, 62, 38, W - 180); c.fillStyle = CR; c.fillText(d.name, CX, 250);
+    if(d.cls){ c.font = font(600, 28); c.fillText(d.cls, CX, 298); }
 
-    /* الحلقة */
-    var cy = 560, r = 150, col = lvColors(d.pct);
-    c.lineCap = 'round';
-    c.beginPath(); c.arc(CX, cy, r, 0, Math.PI * 2); c.lineWidth = 26; c.strokeStyle = 'rgba(255,255,255,.08)'; c.stroke();
-    var rg = c.createLinearGradient(CX - r, cy - r, CX + r, cy + r); rg.addColorStop(0, col[0]); rg.addColorStop(1, col[1]);
-    if(d.pct > 0){ c.beginPath(); c.arc(CX, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(d.pct, 100) / 100); c.strokeStyle = rg; c.stroke(); }
-    c.shadowColor = col[0]; c.shadowBlur = 40;
-    c.fillStyle = '#F5F5F7'; c.font = font(700, 104); c.fillText(arn(d.pct) + '٪', CX, cy + 36); c.shadowBlur = 0;
-
-    /* الحكم والتفاصيل */
-    c.font = font(700, 50); var vg = c.createLinearGradient(CX - 180, 0, CX + 180, 0); vg.addColorStop(0, col[1]); vg.addColorStop(1, col[0]);
-    c.fillStyle = vg; c.fillText(d.verdict, CX, 800);
-    c.font = font(500, 30); c.fillStyle = '#D4D4D8';
-    c.fillText('الإجابات الكاملة: ' + arn(d.full) + ' من ' + arn(d.n), CX, 856);
+    /* النسبة والحكم */
+    c.fillStyle = INK; c.font = '400 170px ' + FD; c.fillText(arn(d.pct) + '٪', CX, cy + 52);
+    c.fillStyle = CR; c.font = '400 76px ' + FD; c.fillText(d.verdict, CX, 938);
+    c.font = font(600, 30); c.fillText('الإجابات الكاملة: ' + arn(d.full) + ' من ' + arn(d.n), CX, 994);
 
     /* الدرس أو الوحدة */
-    var bx = L, bw = CW - 128, by = 910, bh = 190;
-    c.rr(bx, by, bw, bh, 32); c.fillStyle = 'rgba(255,255,255,.05)'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = 'rgba(255,255,255,.1)'; c.stroke();
-    c.font = font(600, 24); c.fillStyle = '#A1A1AA'; c.fillText(d.kick, CX, by + 52);
-    c.font = font(700, 36); c.fillStyle = '#F5F5F7';
-    var tl = wrap(c, d.title, bw - 80, 2);
-    tl.forEach(function(t, k){ c.fillText(t, CX, by + (tl.length > 1 ? 106 : 124) + k * 50); });
+    c.font = font(600, 25); c.fillStyle = '#FFC24A'; c.fillText(d.kick, CX, 1062);
+    c.font = font(700, 36); c.fillStyle = CR;
+    wrap(c, d.title, W - 220, 1).forEach(function(t){ c.fillText(t, CX, 1112); });
 
     /* التذييل */
-    c.font = font(500, 24); c.fillStyle = '#8B8B95';
-    c.fillText('jamaledu.com', CX, H - 150);
-    c.font = font(400, 19); c.fillStyle = 'rgba(161,161,170,.7)';
-    c.direction = 'ltr'; c.fillText(d.code, CX, H - 112); c.direction = 'rtl';
+    c.font = font(700, 30); c.fillStyle = CR; c.fillText('jamaledu.com', CX, H - 110);
+    c.font = font(600, 24); c.direction = 'ltr'; c.fillText(d.code, CX, H - 68); c.direction = 'rtl';
     return cv;
   }
 
@@ -135,25 +113,25 @@
   function getMe(){ try{ var o = JSON.parse(localStorage.getItem(ST) || '{}'); return o && typeof o === 'object' ? o : {}; }catch(e){ return {}; } }
   function setMe(o){ try{ localStorage.setItem(ST, JSON.stringify(o)); }catch(e){} }
   var css = '\
-.rc-back{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s;font-family:var(--f)}\
+.rc-back{position:fixed;inset:0;z-index:200;background:rgba(4,33,42,.78);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s;font-family:var(--f)}\
 .rc-back.on{opacity:1}\
-.rc-sh{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--bg2);color:var(--tx);border-radius:30px 30px 0 0;padding:22px max(20px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.35);transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}\
+.rc-sh{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--bg2);color:var(--tx);border-radius:18px 18px 0 0;padding:22px max(20px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(30px);transition:transform .35s cubic-bezier(.2,.8,.2,1)}\
 .rc-back.on .rc-sh{transform:none}\
-@media (min-width:700px){.rc-back{align-items:center}.rc-sh{border-radius:30px}}\
+@media (min-width:700px){.rc-back{align-items:center}.rc-sh{border-radius:18px}}\
 .rc-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}\
 .rc-hd h3{margin:0;font-size:1.15rem;font-weight:700}\
 .rc-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg3);color:var(--tx);font-size:1.3rem;cursor:pointer;box-shadow:0 0 0 1px var(--ln)}\
 .rc-f{display:grid;gap:12px}\
 .rc-f label{display:grid;gap:6px;font-weight:600;font-size:.92rem;min-width:0}\
 .rc-f input{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;outline:none}\
-.rc-f input:focus{border-color:#8B5CF6;box-shadow:0 0 0 3px rgba(139,92,246,.25)}\
+.rc-f input:focus{border-color:var(--tx);box-shadow:0 0 0 3px var(--sun)}\
 .rc-err{color:#F43F5E;font-size:.88rem;min-height:1.2em}\
 .rc-pv{display:block;width:100%;height:auto;border-radius:18px;margin:4px 0 12px;box-shadow:0 0 0 1px var(--ln)}\
 .rc-bt{display:flex;flex-wrap:wrap;gap:10px}\
-.rc-b{flex:1 1 160px;min-height:50px;border-radius:99px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;background:var(--tx);color:var(--bg);text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}\
+.rc-b{flex:1 1 160px;min-height:50px;border-radius:10px;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:1rem;background:var(--tx);color:var(--bg);text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}\
 .rc-b.alt{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--ln)}\
 .rc-hint{font-size:.85rem;color:var(--tx3);line-height:1.8;margin:10px 0 0;text-align:center}\
-.rc-open{background:var(--g-brand) !important;color:#fff !important}';
+.rc-open{background:#C2461A !important;color:#fff !important}';
   function addCss(){ if(document.getElementById('rc-css')){ return; } var s = document.createElement('style'); s.id = 'rc-css'; s.textContent = css; document.head.appendChild(s); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]; }); }
 

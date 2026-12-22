@@ -65,3 +65,4 @@ body[data-page="games"] .gm .im{ display:block; min-height:0; } body[data-page="
 body:has(.off) .nav-in{ background:var(--dk); }
 #view-quiz#view-quiz .qz-opt.ok,#view-quiz#view-quiz .qz-opt.no,#view-quiz#view-quiz .qz-opt.correct,#view-quiz#view-quiz .qz-opt.wrong{ color:#fff !important; -webkit-text-fill-color:#fff !important; }
 html[data-theme="dark"] body #view-quiz#view-quiz .qz-chip{ background:var(--card-2); }
+.phead .kick{ margin-bottom:12px !important; }

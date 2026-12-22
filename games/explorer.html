@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0F1622" id="metaTheme">
 <style>
 :root{ --ink:#1B2430; --ink2:#26324A; --sand:#F5EFE0; --paper:#FFFFFF; --gold:#C9A227; --gold2:#E5C75A; --teal:#2E7D6B; --coral:#B3552F; --line:rgba(27,36,48,.12); --soft:rgba(27,36,48,.06); --glass:rgba(16,22,34,.62); --muted:rgba(38,50,74,.7); --sat:env(safe-area-inset-top,0px); --sar:env(safe-area-inset-right,0px); --sab:env(safe-area-inset-bottom,0px); --sal:env(safe-area-inset-left,0px); }
-html[data-theme="dark"]{ color-scheme:dark; --ink:#EDEAE0; --ink2:#D8D4C8; --sand:#0F1620; --paper:#18222F; --line:rgba(255,255,255,.16); --soft:rgba(255,255,255,.08); --muted:rgba(237,234,224,.72); }
+html[data-theme="dark"]{ color-scheme:dark; --ink:#EDEAE0; --ink2:#D8D4C8; --sand:#0F1620; --paper:#0F3E4A; --line:rgba(255,255,255,.16); --soft:rgba(255,255,255,.08); --muted:rgba(237,234,224,.72); }
 *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{ margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#0F1622; overscroll-behavior:none; }
 body{ font-family:'Tajawal','Segoe UI','Noto Sans Arabic','Geeza Pro',Arial,sans-serif; color:var(--ink); -webkit-text-size-adjust:100%; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; position:fixed; left:0; top:0; }
@@ -30,7 +30,7 @@ button{ font-family:inherit; color:inherit; cursor:pointer; -webkit-appearance:n
 /* ---------- الشريط العلوي (شاشة الاختيار) ---------- */
 .top{ position:fixed; z-index:6; left:0; right:0; top:0; display:flex; align-items:center; gap:10px; padding:calc(10px + var(--sat)) calc(14px + var(--sar)) 8px calc(14px + var(--sal)); pointer-events:none; }
 .top > *{ pointer-events:auto; }
-.top .mark{ width:44px; height:44px; border-radius:14px; background:linear-gradient(145deg,#26324A,#141C2A); color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.35rem; box-shadow:0 10px 22px -8px rgba(0,0,0,.55); flex:0 0 44px; border:1px solid rgba(255,255,255,.14); }
+.top .mark{ width:44px; height:44px; border-radius:14px; background:#FFF3DC; color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.35rem; box-shadow:0 10px 22px -8px rgba(0,0,0,.55); flex:0 0 44px; border:1px solid rgba(255,255,255,.14); }
 .top h1{ margin:0; font-size:1.3rem; font-weight:900; line-height:1.2; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.5); } .top p{ margin:.15rem 0 0; font-size:.8rem; color:rgba(255,255,255,.86); text-shadow:0 1px 8px rgba(0,0,0,.6); line-height:1.5; }
 .top .sp{ margin-inline-start:auto; display:flex; gap:8px; }
 .backrow{ position:fixed; z-index:7; left:calc(12px + var(--sal)); bottom:calc(10px + var(--sab)); } .backrow a{ display:inline-block; font-weight:800; font-size:.82rem; color:#fff; text-decoration:none; background:rgba(16,22,34,.55); padding:8px 14px; border-radius:100px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
@@ -62,12 +62,12 @@ html[data-theme="dark"] .namein{ background:rgba(255,255,255,.08); color:#EDEAE0
 @media (max-width:700px){ .hint-line{ padding-bottom:46px; } }
 
 /* ---------- شاشة التحميل ---------- */
-#loading{ position:fixed; left:0; top:0; right:0; bottom:0; z-index:50; background:radial-gradient(circle at 50% 38%,#2B3E5C,#0F1622 70%); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; transition:opacity .6s ease; }
+#loading{ position:fixed; left:0; top:0; right:0; bottom:0; z-index:50; background:#063C47; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; padding:24px; transition:opacity .6s ease; }
 #loading.off{ opacity:0; pointer-events:none; }
-#loading .mk{ width:78px; height:78px; border-radius:24px; background:linear-gradient(145deg,#26324A,#141C2A); color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:2.4rem; box-shadow:0 18px 40px -12px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.14) inset; margin-bottom:16px; animation:floaty 2.6s ease-in-out infinite; }
+#loading .mk{ width:78px; height:78px; border-radius:24px; background:#FFF3DC; color:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:2.4rem; box-shadow:0 18px 40px -12px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.14) inset; margin-bottom:16px; animation:floaty 2.6s ease-in-out infinite; }
 @keyframes floaty{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-7px); } }
 #loading h2{ margin:0 0 4px; font-size:1.7rem; font-weight:900; } #loading p{ margin:0 0 20px; color:rgba(255,255,255,.75); font-weight:600; }
-.ldbar{ width:min(320px,80%); height:8px; border-radius:100px; background:rgba(255,255,255,.14); overflow:hidden; } .ldbar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:100px; transition:width .25s ease; }
+.ldbar{ width:min(320px,80%); height:8px; border-radius:100px; background:rgba(255,255,255,.14); overflow:hidden; } .ldbar i{ display:block; height:100%; width:0%; background:#FFC24A; border-radius:100px; transition:width .25s ease; }
 #ldStep{ margin-top:12px; font-size:.86rem; color:rgba(255,255,255,.7); font-weight:700; min-height:1.4em; } #ldFact{ margin-top:22px; max-width:440px; font-size:.95rem; line-height:1.9; color:#FFE9A8; font-weight:700; min-height:3.8em; }
 #nogl{ position:fixed; left:0; top:0; right:0; bottom:0; z-index:60; display:none; align-items:center; justify-content:center; text-align:center; padding:24px; background:#0F1622; color:#fff; line-height:2; } #nogl.on{ display:flex; } #nogl .box{ max-width:440px; } #nogl a{ display:inline-block; margin-top:14px; }
 
@@ -182,6 +182,10 @@ html[data-theme="dark"] .banner.good{ color:#8FE0C3; } html[data-theme="dark"] .
 
 <link rel="stylesheet" href="../css/fonts-alias.css?v=1db703cb">
 <link rel="icon" type="image/png" href="../img/icon-192.png">
+<script src="../js/flat-icons.js?v=3e1e1ce1"></script>
+<style>@font-face{ font-family:"Rakkas"; src:url(../fonts/rakkas-ar.woff2) format("woff2"); font-display:swap; }
+:root{ --gold:#FFC24A; --gold2:#FFC24A; --coral:#C2461A; --ink2:#0B626D; --glass:rgba(6,34,43,.82); } #loading .mk,.top .mark{ border-radius:50%; color:#06222B; box-shadow:none; font-family:"Rakkas"; font-weight:400; } #loading h2,.top h1{ font-family:"Rakkas","Cairo",sans-serif !important; font-weight:400 !important; text-shadow:none; } #loading h2{ font-size:3rem; line-height:1.2; } .top h1{ font-size:1.9rem; } #ldFact{ color:#FFF3DC; }
+.selpanel{ border-radius:16px; background:#FFFBF2; border:0; -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; } html[data-theme="dark"] .selpanel{ background:#0A2E39; } .btn,.help,.backrow a{ border-radius:10px; box-shadow:none; } .charcard{ border-radius:14px; } .charcard.on{ box-shadow:none; }</style>
 </head>
 <body>
 <canvas id="gl"></canvas>

@@ -123,7 +123,7 @@ var CSS = [
 '.kr-st{display:inline-flex;gap:8px;align-items:center}',
 '.kr-fire{display:inline-block;font-size:1.15rem;animation:kmBob .8s ease-in-out infinite}',
 '.kr-bar{height:8px;border-radius:99px;background:#e5e7eb;overflow:hidden}',
-'.kr-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a227,#e8743b);border-radius:99px;transition:width .5s cubic-bezier(.3,1.2,.5,1)}',
+'.kr-bar i{display:block;height:100%;width:0;background:#FFC24A;border-radius:99px;transition:width .5s cubic-bezier(.3,1.2,.5,1)}',
 '.kr-q{font:800 1.1rem Cairo,Tajawal,sans-serif;line-height:1.6;margin:0;text-align:center}',
 '.kr-fb{border-radius:14px;padding:11px 14px;font:700 .95rem Tajawal,sans-serif;animation:kmPop .35s ease both}',
 '.kr-fb small{display:block;font-weight:500;margin-top:4px;line-height:1.6;opacity:.9}',

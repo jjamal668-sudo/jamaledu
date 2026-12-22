@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>اسأل الكتاب — منصة جمال التعليمية</title>
 <meta name="description" content="مساعد يجيب عن أسئلتك من كتاب الاجتماعيات للصف العاشر مع رقم الصفحة والدرس.">
-<meta name="theme-color" content="#07080C">
+<meta name="theme-color" content="#06222B">
 <script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/v2.css?v=6bbb155c">
+<link rel="stylesheet" href="css/sea.css?v=2f670556">
+<link rel="preload" href="fonts/rakkas-ar.woff2" as="font" type="font/woff2" crossorigin>
+
 
 <link rel="icon" type="image/png" href="img/icon-192.png">
 
@@ -76,6 +79,14 @@ body::before{ content:""; position:fixed; z-index:-1; width:70vmax; height:50vma
 :focus-visible{ outline:2px solid #8B5CF6; outline-offset:2px; }
 @media (max-width:560px){ .top{ gap:8px; height:56px; } .top .back{ padding:8px 8px; font-size:.85rem; } .top p{ display:none; } .box select{ display:none; } .hero{ padding-top:36px; } }
 @media (prefers-reduced-motion:reduce){ *{ animation:none!important; transition:none!important; } }
+</style>
+<style>
+:root{ --acc:#0B626D; --accg:#C2461A; --mark:#FFE2A6; } :root[data-theme="dark"]{ --acc:#FFC24A; --mark:#7A5A12; }
+body::before{ display:none; } .wrap{ padding-top:0; }
+.top{ top:0; height:auto; min-height:64px; padding:calc(env(safe-area-inset-top,0px) + 8px) 0 8px; border-radius:0; background:var(--dk); color:var(--cream); -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 0 0 100vmax var(--dk); clip-path:inset(0 -100vmax); } .top::before,.box::before{ display:none; }
+.top h1{ font-family:var(--fd); font-weight:400; font-size:1.6rem; } .top p{ color:#C9DAD5; } .top .back,.top .back:hover{ color:var(--cream); border-radius:10px; box-shadow:inset 0 0 0 2px rgba(255,243,220,.4); background:none; } .ic{ background:var(--cream); color:var(--dk); box-shadow:none; }
+.hero h2{ font-family:var(--fd); font-weight:400; font-size:clamp(2.8rem,9vw,5rem); } .hero h2 em{ background:none; color:var(--accg); -webkit-text-fill-color:currentColor; } :root[data-theme="dark"] .hero h2 em{ color:var(--sun); }
+.chip{ border-radius:10px; box-shadow:none; } .q{ border-radius:14px 14px 14px 4px; box-shadow:none; color:#FFF3DC; } .a{ border-radius:14px; } .bar{ background:var(--bg); } .box{ border-radius:14px; background:var(--bg2); -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 0 0 2px var(--ln); } .box:focus-within{ box-shadow:0 0 0 3px var(--sun); } .box button{ border-radius:10px; } .send{ box-shadow:none; color:#FFF3DC; } .qa{ background:var(--bg2); box-shadow:none; }
 </style>
 </head>
 <body>
@@ -195,7 +206,7 @@ function answerLocal(q,scope,nf){
   if(r.it==='list'&&P[best.i+1]&&P[best.i+1].l===p.l&&sentences(ans).length<3&&/(\(\d\)|:|●)/.test(ans)){ var nx=sentences(P[best.i+1].x).slice(0,3-sentences(ans).length).join(' '); ans+=' '+nx; }
   if(nf){ strong=false; } h+='<div class="lab'+(strong?'':' warn')+'">'+(nf?'الكتاب لا يجيب عن سؤالك مباشرة — هذا أقرب نص وجدته':(strong?'الجواب من كتابك':'أقرب ما وجدته في كتابك'))+'</div>';
   h+='<p class="ans" data-say="'+esc(ans)+'">'+hl(ans,qt)+'</p>';
-  h+='<div class="src"><span class="tag">📘 '+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div>';
+  h+='<div class="src"><span class="tag">'+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div>';
   h+='<div class="full" hidden>'+hl(p.x,qt)+'</div>';
   var others=top.slice(1).filter(function(d){ return d._s>best._s*.55; }).slice(0,2);
   if(false&&others.length){ h+='<div class="more"><small style="color:var(--ink2);font-weight:800;font-size:.78rem">قد يفيدك أيضًا</small>'+others.map(function(d){ var pp=P[d.i]; return '<button type="button" class="it" data-p="'+d.i+'"><small>'+lessonTag(pp.l,pp.p)+'</small>'+esc(bestSentences(pp.x,qt,r.it).slice(0,160))+'…</button>'; }).join('')+'</div>'; }
@@ -213,8 +224,8 @@ function answer(q,scope){
    .then(function(j){ clearTimeout(tm); wait.remove(); var t=String(j.answer||''); if(!t||/لم أجد الجواب في الفقرات/.test(t)){ dbg(t?'AI: not in passages':'AI: empty'); return answerLocal(q,scope,!!t); }
      var m=t.match(/\[المصدر:\s*([\d٠-٩]+)\]/), n=m?parseInt(m[1].replace(/[٠-٩]/g,function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }),10):1; if(!(n>=1&&n<=top.length)){ n=1; }
      var clean=t.replace(/\s*\[المصدر:[^\]]*\]/g,'').trim(), p=P[top[n-1].i], l=L[p.l];
-     var h='<div class="lab">✨ جواب مصاغ من كتابك بالذكاء الاصطناعي</div><p class="ans" data-say="'+esc(clean)+'">'+esc(clean)+'</p>'+
-       '<div class="src"><span class="tag">📘 '+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div><div class="full" hidden>'+esc(p.x)+'</div>';
+     var h='<div class="lab">جواب مصاغ من كتابك بالذكاء الاصطناعي</div><p class="ans" data-say="'+esc(clean)+'">'+esc(clean)+'</p>'+
+       '<div class="src"><span class="tag">'+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div><div class="full" hidden>'+esc(p.x)+'</div>';
      var el=add(h,'a'); bindA(el,r.qt); })
    .catch(function(e){ clearTimeout(tm); wait.remove(); dbg('AI error: '+e); answerLocal(q,scope); });
 }
@@ -223,7 +234,7 @@ function bindA(el,qt){
   [].forEach.call(el.querySelectorAll('[data-act]'),function(b){ b.onclick=function(){ var a=b.getAttribute('data-act');
     if(a==='full'){ var f=el.querySelector('.full'); f.hidden=!f.hidden; b.textContent=f.hidden?'الفقرة كاملة':'إخفاء الفقرة'; }
     if(a==='say'){ say(el.querySelector('.ans').getAttribute('data-say')||el.querySelector('.ans').textContent,b); } }; });
-  [].forEach.call(el.querySelectorAll('.it[data-p]'),function(b){ b.onclick=function(){ var pp=P[+b.getAttribute('data-p')]; var x=add('<div class="lab">من كتابك</div><p class="ans" data-say="'+esc(pp.x)+'">'+hl(pp.x,qt||[])+'</p><div class="src"><span class="tag">📘 '+lessonTag(pp.l,pp.p)+'</span><a class="go" href="lessons/'+L[pp.l].f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button></div>','a'); bindA(x,qt); scrollEnd(x); }; });
+  [].forEach.call(el.querySelectorAll('.it[data-p]'),function(b){ b.onclick=function(){ var pp=P[+b.getAttribute('data-p')]; var x=add('<div class="lab">من كتابك</div><p class="ans" data-say="'+esc(pp.x)+'">'+hl(pp.x,qt||[])+'</p><div class="src"><span class="tag">'+lessonTag(pp.l,pp.p)+'</span><a class="go" href="lessons/'+L[pp.l].f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button></div>','a'); bindA(x,qt); scrollEnd(x); }; });
   scrollEnd(el);
 }
 /* ---------- النطق ---------- */
