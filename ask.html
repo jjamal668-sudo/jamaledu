@@ -143,30 +143,48 @@ var NP=DOCS.length;
 Q.forEach(function(q,i){ addDoc({k:'q',i:i,l:q.l},q.q+' '+q.a); });
 AVG/=DOCS.length;
 function idf(w){ var n=DF[w]||0; return Math.log(1+(DOCS.length-n+.5)/(n+.5)); }
-function bm25(d,qt){ var s=0, k1=1.25, b=.72; for(var i=0;i<qt.length;i++){ var f=d.tf[qt[i]]; if(!f){ continue; } s+=idf(qt[i])*f*(k1+1)/(f+k1*(1-b+b*d.len/AVG)); } return s; }
+function bm25(d,qt){ var s=0, k1=1.25, b=.72; for(var i=0;i<qt.length;i++){ var w=qt[i], f=d.tf[w], wt=1;
+    /* صيغة قريبة من نفس الجذر: هجرة ↔ هاجر */
+    if(!f){ var v=VAR(w); if(v&&d.tf[v]){ f=d.tf[v]; w=v; wt=.8; } }
+    if(!f){ continue; } s+=wt*idf(w)*f*(k1+1)/(f+k1*(1-b+b*d.len/AVG)); } return s; }
+function VAR(w){ if(w.length===3){ return w.charAt(0)+'ا'+w.slice(1); } if(w.length===4&&w.charAt(1)==='ا'){ return w.charAt(0)+w.slice(2); } return ''; }
+/* كلمات تحدد نوع السؤال لا موضوعه: تُستبعد من البحث وتُستخدم لتفضيل الفقرة التي فيها الجواب */
+var IWORDS={'اسباب':'why','سبب':'why','عوامل':'why','دوافع':'why','لماذا':'why','ليش':'why','نتايج':'res','نتيجه':'res','اثار':'res','ترتب':'res'};
 /* ---------- نوع السؤال ---------- */
 function intent(q){ var n=norm(q);
   if(/(المقصود|يقصد|مفهوم|تعريف|عرف|ما معني|معني)/.test(n)||/^(ما|وش|شنو) (هو|هي) /.test(n)){ return 'def'; }
-  if(/(متي|اي عام|اي سنه|في عام كم|تاريخ)/.test(n)){ return 'when'; }
-  if(/(لماذا|ليش|علل|سبب|اسباب|بسبب)/.test(n)){ return 'why'; }
-  if(/(اذكر|عدد|انواع|اشكال|صور|اهميه|خصائص|اركان|مصادر|خطوات|عناصر|وظايف|ادوار|مظاهر)/.test(n)){ return 'list'; }
+  if(/(نتايج|نتيجه|اثار|ترتب علي|ماذا ترتب)/.test(n)){ return 'res'; }
+  if(/(لماذا|ليش|علل|سبب|اسباب|بسبب|عوامل|دوافع)/.test(n)){ return 'why'; }
+  if(/(متي|اي عام|اي سنه|في عام كم|(ما|في اي) تاريخ)/.test(n)){ return 'when'; }
+  if(/(اذكر|عدد|انواع|اشكال|صور|اهميه|خصايص|اركان|مصادر|خطوات|عناصر|وظايف|ادوار|مظاهر)/.test(n)){ return 'list'; }
   if(/^(من|مين) /.test(n)){ return 'who'; }
   return 'gen'; }
-var CUE={ when:/(\d{3,4}|عام|سنه|القرن)/, why:/(بسبب|لان|نتيجه|ادي|يعود|اسباب|اسهم|ساعد|ادت|دفع)/, def:/(هو|هي|يقصد|يعرف|:)/, who:/(الشيخ|الحاكم|الامير|ال صباح)/ };
+var CUE={ when:/(\d{3,4}|عام|سنه|القرن)/, why:/(بسبب|لان|نتيجه|ادي|يعود|اسباب|اسهم|ساعد|ادت|دفع|بحثا عن|عوامل)/, res:/(ادي|ادت|نتج|نتيجه|اسفر|ترتب|اسهم|اثر|ساعد)/, def:/(هو|هي|يقصد|يعرف|:)/, who:/(الشيخ|الحاكم|الامير|ال صباح)/ };
+/* أقوى دليل: جملة واحدة فيها الموضوع كله مع كلمة سبب (بسبب، بحثًا عن…) أو نتيجة (أدى، نتج…) */
+var STRONG={ why:/(بسبب|لان |يعود الي|بحثا عن|نتيجه ل|دفعت?هم|من اسباب|اسباب|عوامل|دوافع)/, res:/(ادي الي|ادت الي|نتج عن|نتج|اسفر|ترتب علي|من نتايج|اثار)/ };
+function causeBoost(x,qt,it){ var best=1, ss=sentences(x);
+  for(var i=0;i<ss.length;i++){ var n=' '+norm(ss[i])+' ', t=toks(ss[i]), hit=0;
+    qt.forEach(function(w){ if(t.indexOf(w)>=0||(VAR(w)&&t.indexOf(VAR(w))>=0)){ hit++; } });
+    if(STRONG[it].test(n)){ best=Math.max(best, hit===qt.length?2.2:(hit>0?1.4:1.1)); }
+    else if(CUE[it]&&CUE[it].test(n)&&hit===qt.length){ best=Math.max(best,1.2); } }
+  return best; }
 function sentences(x){ var a=x.match(/[^.؟!]+[.؟!]?/g)||[x]; return a.map(function(s){ return s.trim(); }).filter(Boolean); }
 function hl(text,qt){ var words=text.split(/(\s+)/); return words.map(function(w){ if(/^\s+$/.test(w)){ return w; } var n=norm(w); if(!n){ return esc(w); } var s=stem(n.split(' ')[0]); return qt.indexOf(s)>=0&&s.length>=2?'<mark>'+esc(w)+'</mark>':esc(w); }).join(''); }
 function lessonTag(li,p){ var l=L[li]; return 'الوحدة '+UN[l.u]+' · الدرس '+LN[l.n]+(p?' · صفحة '+ar(p):''); }
 function search(q,scope){
-  var qt=toks(q).filter(function(w){ return !QWORDS[w]; }); if(!qt.length){ qt=toks(q); }
+  var qt0=toks(q).filter(function(w){ return !QWORDS[w]; }), qt=qt0.filter(function(w){ return !IWORDS[w]; }); if(!qt.length){ qt=qt0.length?qt0:toks(q); }
   var uniq=[]; qt.forEach(function(w){ if(uniq.indexOf(w)<0){ uniq.push(w); } }); qt=uniq;
   var nq=norm(q).split(' ').filter(function(w){ return w&&!STOP[w]&&!QWORDS[w]; }), phr=[];
   for(var i=0;i<nq.length-1;i++){ phr.push(' '+nq[i]+' '+nq[i+1]+' '); }
   var it=intent(q), res=[];
   DOCS.forEach(function(d){ if(scope!==''&&L[d.l].u!==+scope){ return; } var s=bm25(d,qt); if(s<=0){ return; }
     phr.forEach(function(ph){ if(d.n.indexOf(ph)>=0){ s+=2.2; } });
-    var cov=0; qt.forEach(function(w){ if(d.tf[w]){ cov++; } }); s*=.55+.45*cov/qt.length;
+    var cov=0; qt.forEach(function(w){ if(d.tf[w]||(VAR(w)&&d.tf[VAR(w)])){ cov++; } }); s*=.55+.45*cov/qt.length;
     if(d.k==='p'&&it==='def'){ var m=d.n; qt.forEach(function(w){ if(new RegExp(w+'[^ ]{0,3} ?(هو|هي|يقصد|:)').test(P[d.i].x.replace(/[ً-ْ]/g,'').replace(/[أإآ]/g,'ا'))){ s*=1.35; } }); }
-    if(d.pen){ s*=d.pen; } d._cov=cov/qt.length; d._s=s; res.push(d); });
+    /* سؤال «أسباب/لماذا» أو «نتائج»: الفقرة التي فيها كلمات السبب أو النتيجة أقرب للجواب */
+    if(d.k==='p'&&(it==='why'||it==='res')){ s*=causeBoost(P[d.i].x,qt,it); }
+    if(d.pen){ s*=d.pen; if(d.pen===.5&&/^(why|res|list)$/.test(it)){ s*=.7; } } /* الأنشطة تسأل ولا تجيب */
+    if(d.k==='p'&&/^(why|res|list)$/.test(it)&&/\(1\)|\(٢\)|\(2\)/.test(P[d.i].x)){ s*=1.15; } d._cov=cov/qt.length; d._s=s; res.push(d); });
   res.sort(function(a,b){ return b._s-a._s; });
   return {qt:qt,it:it,res:res};
 }
