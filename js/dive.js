@@ -15,7 +15,6 @@
   /* ---------- البحر: سطح ماء حقيقي (نوابض) يتفاعل مع اللمس، والسفينة تطفو فوقه ---------- */
   (function(){
     var top = $('top'), cv = $('sea'), x = cv.getContext('2d'), W, H, D, n, h, v, on = true, t = 0, last = 0, drops = [], stars = [], col = {};
-    var ship = new Image(); ship.src = BASE + 'img/hero/obj/dhow.webp'; ship.onload = function(){ if(calm){ frame(0); } };
     var bx = -1, tx = 0, bv = 0, STEP = 10;
     function level(){ return H * (W > H ? .69 : .62); }
     function colors(){ var l = R.getAttribute('data-theme') === 'light'; col = { back: l ? '#1C9AA0' : '#12566A', mid: l ? '#14878F' : '#0F6672', front: css('--s1'), glint: l ? '#FFC24A' : '#8FB4E0', night: !l }; }
@@ -39,7 +38,7 @@
       for(i = 0; i < 3; i++){ var gw = (W > H ? 210 : 120) - i * 44; x.globalAlpha = .85 - i * .12; x.beginPath(); x.roundRect ? x.roundRect(sx - gw / 2 + Math.sin(t * 1.4 + i) * 12, y + 12 + i * 10 + swell(sx, 0) * .7, gw, 3.5, 2) : x.rect(sx - gw / 2, y + 12 + i * 10, gw, 3.5); x.fill(); } x.globalAlpha = 1;
       bv += (tx - bx) * .00022 * dt; bv *= Math.pow(.984, dt); bx += bv * dt;
       var bw = Math.min(330, W * (W > H ? .56 : .47), H * (W > H ? .36 : .24)), a = at(bx - bw * .22) + swell(bx - bw * .22, 0), b = at(bx + bw * .22) + swell(bx + bw * .22, 0);
-      if(ship.complete && ship.naturalWidth){ var bh = bw * ship.naturalHeight / ship.naturalWidth; x.save(); x.translate(bx, y + (a + b) / 2); x.rotate(Math.max(-.34, Math.min(.34, Math.atan2(b - a, bw * .44) * .8 + bv * .02))); x.drawImage(ship, -bw / 2, -bh * .97, bw, bh); x.restore(); }
+      x.save(); x.translate(bx, y + (a + b) / 2); x.rotate(Math.max(-.3, Math.min(.3, Math.atan2(b - a, bw * .44) * .8 + bv * .02))); window.JMDhow(x, bw * .93, calm ? 1 : t * 1.3, bv / 6); x.restore();
       layer(y + 9, 1.1, .9, col.front, .8);
       x.fillStyle = col.back; drops = drops.filter(function(p){ p.vy += .28 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if(p.y > y + 14 && p.vy > 0){ return false; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); return true; });
     }
@@ -66,7 +65,7 @@
       var p = u.title.split(':'), a = p[0].trim(), b = (p[1] || '').trim(), got = u.lessons.filter(function(l){ return seen[l.url]; }).length;
       html += '<section class="z" id="u' + u.id + '" style="--c:var(' + DEEP[i % 5] + ')"><div class="w in"><div class="un-h"><span class="nm">' + esc(u.name) + '</span><h2 class="big">' + esc(a) + '</h2>' + (b ? '<p>' + esc(b) + '</p>' : '') +
         '<span class="pearls" aria-label="فتحت ' + AR(got) + ' من ' + AR(u.lessons.length) + '">' + u.lessons.map(function(l){ return '<i' + (seen[l.url] ? ' class="on"' : '') + '></i>'; }).join('') + '</span></div><ul class="sh">' +
-        u.lessons.map(function(l){ var s = seen[l.url]; return '<li><a href="' + BASE + l.url + '" data-u="' + l.url + '"><span class="i">' + (s ? '<img src="' + BASE + 'img/hero/obj/pearl.webp" alt="" width="78" height="55" loading="lazy">' : SHELL) + '</span><span><span class="tg">' + esc(l.tag) + (s ? ' · فتحته' : '') + '</span><span class="tt">' + esc(l.title) + '</span></span></a></li>'; }).join('') +
+        u.lessons.map(function(l){ var s = seen[l.url]; return '<li><a href="' + BASE + l.url + '" data-u="' + l.url + '"><span class="i">' + (s ? '<img src="' + BASE + 'img/art/pearl.svg" alt="" width="78" height="60" loading="lazy">' : SHELL) + '</span><span><span class="tg">' + esc(l.tag) + (s ? ' · فتحته' : '') + '</span><span class="tt">' + esc(l.title) + '</span></span></a></li>'; }).join('') +
         '</ul>' + (SOLS[u.id] ? '<a class="sol" href="' + BASE + SOLS[u.id] + '#unit=' + u.id + '">حلول الوحدة من الكتاب</a>' : '') + '</div></section>';
     });
     $('units').innerHTML = html;
@@ -92,8 +91,8 @@
 
   /* ---------- الألعاب: النرد يختار ---------- */
   (function(){
-    var X = { 'games/explorer.html':['--s3', 'compass', 'تجوال حر، لاعب واحد'], 'games/race.html':['#5A1712', 'car', 'سباق، لاعب واحد'], 'games/bank.html':['--s1', 'dice', 'لوحة ونرد وأراضٍ'], 'games/groups.html':['#C2461A', 'hourglass', 'مجموعات على شاشة الفصل'], 'games/auction.html':['--dk', 'pearl', 'مجموعات تتزايد على الكنوز'], 'games/dama.html':['#7A3A12', 'checkers', 'ضد المعلم أو صديقك'], 'games/xo.html':['--s2', '', 'لاعبان على جهاز واحد'] };
-    $('gg').innerHTML = G.map(function(g){ var m = X[g.u] || ['--s2', '', '']; return '<li><a href="' + BASE + esc(g.u) + '" style="--a:' + (m[0][0] === '#' ? m[0] : 'var(' + m[0] + ')') + '"><b>' + esc(g.t) + '</b><small>' + m[2] + '</small>' + (m[1] ? '<img src="' + BASE + 'img/hero/obj/' + m[1] + '.webp" alt="" loading="lazy" decoding="async">' : '<svg viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke-width="13"><path stroke="#FFF3DC" d="M10 34l40 44M50 34L10 78"/><circle cx="88" cy="36" r="22" stroke="#FFC24A"/></svg>') + '</a></li>'; }).join('');
+    var X = { 'games/explorer.html':['--s3', 'pin', 'تجوال حر، لاعب واحد'], 'games/race.html':['#5A1712', 'car', 'سباق، لاعب واحد'], 'games/bank.html':['--s1', 'dice', 'لوحة ونرد وأراضٍ'], 'games/groups.html':['#C2461A', 'hourglass', 'مجموعات على شاشة الفصل'], 'games/auction.html':['--dk', 'gavel', 'مجموعات تتزايد على الكنوز'], 'games/dama.html':['#7A3A12', 'checkers', 'ضد المعلم أو صديقك'], 'games/xo.html':['--s2', 'xo', 'لاعبان على جهاز واحد'] };
+    $('gg').innerHTML = G.map(function(g){ var m = X[g.u] || ['--s2', '', '']; return '<li><a href="' + BASE + esc(g.u) + '" style="--a:' + (m[0][0] === '#' ? m[0] : 'var(' + m[0] + ')') + '"><b>' + esc(g.t) + '</b><small>' + m[2] + '</small>' + (m[1] ? '<img src="' + BASE + 'img/art/' + m[1] + '.svg" alt="" loading="lazy" decoding="async">' : '<svg viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke-width="13"><path stroke="#FFF3DC" d="M10 34l40 44M50 34L10 78"/><circle cx="88" cy="36" r="22" stroke="#FFC24A"/></svg>') + '</a></li>'; }).join('');
     var dc = $('dc'), nm = $('gn'), ds = $('gd'), go = $('gp'), cur = 0, busy = false;
     function show(i){ cur = i; nm.textContent = G[i].t; ds.textContent = G[i].d; go.href = BASE + G[i].u; }
     function roll(){ if(busy || G.length < 2){ return; } var to; do{ to = Math.random() * G.length | 0; }while(to === cur); if(calm){ show(to); return; } busy = true; dc.classList.remove('go'); dc.offsetWidth; dc.classList.add('go'); var k = 0, tm = setInterval(function(){ nm.textContent = G[(cur + ++k) % G.length].t; }, 85); setTimeout(function(){ clearInterval(tm); show(to); busy = false; }, 880); }

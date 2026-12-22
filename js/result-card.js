@@ -51,7 +51,7 @@
 
   /* ---------- الرسم ---------- */
   var W = 1080, H = 1350, F = '"Plex Ar","IBM Plex Sans Arabic",Tahoma,sans-serif';
-  var FD = 'Rakkas,' + F, SHIP = new Image(); SHIP.src = 'img/hero/obj/dhow.webp';
+  var FD = 'Rakkas,' + F;
   function font(w, s){ return w + ' ' + s + 'px ' + F; }
   function rr(x, y, w, h, r){ var c = this; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function wrap(c, text, maxW, maxLines){
@@ -77,7 +77,7 @@
     if(d.pct > 0){ c.beginPath(); c.arc(CX, cy, r + 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(d.pct, 100) / 100); c.strokeStyle = CR; c.stroke(); }
     function sea(y, amp, col, sh){ c.beginPath(); c.moveTo(0, y); for(var x = 0; x <= W; x += 12){ c.lineTo(x, y + Math.sin(x / 74 + sh) * amp); } c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fillStyle = col; c.fill(); }
     sea(SEA, 12, '#1C9AA0', 0);
-    if(SHIP.complete && SHIP.naturalWidth){ var sw = 230, sh2 = sw * SHIP.naturalHeight / SHIP.naturalWidth; c.drawImage(SHIP, 96, SEA + 26 - sh2, sw, sh2); }
+    if(window.JMDhow){ c.save(); c.translate(204, SEA + 14); window.JMDhow(c, 240, 1, 0); c.restore(); }
     sea(SEA + 16, 12, '#0F7780', 1.7); sea(SEA + 346, 14, '#09545F', .6);
 
     /* الرأس: الشعار والاسم والتاريخ */
