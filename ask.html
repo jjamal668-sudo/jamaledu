@@ -254,21 +254,32 @@ function answerLocal(q,scope,nf){
   var el=add(h,'a'); bindA(el,qt);
 }
 function dbg(){}
+/* الجواب: إذا البحث متأكد يطلع على طول. وإذا متردد أو السؤال صعب، يطلع أقرب نص من الكتاب فورًا
+   ثم نطلب من الذكاء الاصطناعي صياغة الجواب من نفس فقرات الكتاب فقط (بدون إنترنت) */
+var HARD=/(قارن|الفرق بين|اوجه الشبه|العلاقه بين|كيف يوثر|كيف اثر|ناقش|فسر|حلل|استنتج|ما رايك|برايك|ما دور|ما اثر)/;
+function confident(q,r){ var p=r.res.filter(function(d){ return d.k==='p'; }), b=p[0]; if(!b){ return false; }
+  if(HARD.test(norm(q))){ return false; }
+  if(b._cov<1||b._s<8){ return false; }
+  if((r.it==='why'||r.it==='res')&&causeBoost(P[b.i].x,r.qt,r.it)<1.4){ return false; }
+  return true; }
 function answer(q,scope){
   var r=search(q,scope), top=r.res.filter(function(d){ return d.k==='p'; }).slice(0,6);
-  if(!top.length||top[0]._s<1.4||!window.fetch||location.protocol==='file:'){ return answerLocal(q,scope); }
-  var wait=add('<span class="typing"><i></i><i></i><i></i></span>','a'); var done=false;
-  var ctl=window.AbortController?new AbortController():null; var tm=setTimeout(function(){ if(ctl){ ctl.abort(); } },16000);
-  var pas=top.map(function(d){ var p=P[d.i]; return {x:p.x,tag:lessonTag(p.l,p.p)}; });
+  if(!top.length||top[0]._s<1.4||confident(q,r)||!window.fetch||location.protocol==='file:'){ return answerLocal(q,scope); }
+  answerLocal(q,scope);
+  var wait=add('<div class="lab">أتأكد من الجواب من كتابك…</div><span class="typing"><i></i><i></i><i></i></span>','a');
+  var ctl=window.AbortController?new AbortController():null; var tm=setTimeout(function(){ if(ctl){ ctl.abort(); } },12000);
+  var pas=top.map(function(d){ var p=P[d.i]; return {x:answerText(d.i,r.qt,r.it)+' '+p.x,tag:lessonTag(p.l,p.p)}; });
   fetch('/.netlify/functions/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q,passages:pas}),signal:ctl?ctl.signal:undefined})
    .then(function(x){ if(!x.ok){ throw ('HTTP '+x.status); } return x.json(); })
-   .then(function(j){ clearTimeout(tm); wait.remove(); var t=String(j.answer||''); if(!t||/لم أجد الجواب في الفقرات/.test(t)){ dbg(t?'AI: not in passages':'AI: empty'); return answerLocal(q,scope,!!t); }
-     var m=t.match(/\[المصدر:\s*([\d٠-٩]+)\]/), n=m?parseInt(m[1].replace(/[٠-٩]/g,function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }),10):1; if(!(n>=1&&n<=top.length)){ n=1; }
+   .then(function(j){ clearTimeout(tm); wait.remove(); var t=String(j.answer||'');
+     if(!t||/لم أجد الجواب في الفقرات/.test(t)){ return; }
+     var m=t.match(/\[المصدر:\s*([\d٠-٩]+)\]/); if(!m){ return; } /* بدون مصدر من الكتاب = لا نعرضه */
+     var n=parseInt(m[1].replace(/[٠-٩]/g,function(c){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }),10); if(!(n>=1&&n<=top.length)){ return; }
      var clean=t.replace(/\s*\[المصدر:[^\]]*\]/g,'').trim(), p=P[top[n-1].i], l=L[p.l];
      var h='<div class="lab">جواب مصاغ من كتابك بالذكاء الاصطناعي</div><p class="ans" data-say="'+esc(clean)+'">'+esc(clean)+'</p>'+
        '<div class="src"><span class="tag">'+lessonTag(p.l,p.p)+'</span><a class="go" href="lessons/'+l.f[0]+'.html">افتح عرض الدرس ←</a><button type="button" class="mini say" data-act="say">'+SPK+'استمع</button><button type="button" class="mini" data-act="full">الفقرة كاملة</button></div><div class="full" hidden>'+esc(p.x)+'</div>';
      var el=add(h,'a'); bindA(el,r.qt); })
-   .catch(function(e){ clearTimeout(tm); wait.remove(); dbg('AI error: '+e); answerLocal(q,scope); });
+   .catch(function(e){ clearTimeout(tm); wait.remove(); dbg('AI error: '+e); });
 }
 function qaBox(d,qt){ var q=Q[d.i]; var a=q.t==='tf'?(q.a==='صح'||q.a==='صحيحة'?'العبارة صحيحة':'العبارة خاطئة'):q.a; return '<div class="qa"><span class="k">سؤال مشابه من بنك أسئلة المنصة · '+lessonTag(q.l)+'</span>'+hl(q.q,qt)+'<br><b>الجواب: '+esc(a)+'</b></div>'; }
 function bindA(el,qt){
