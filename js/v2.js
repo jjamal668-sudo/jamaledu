@@ -1,7 +1,7 @@
 /* منصة جمال — زر الوضع الليلي/العادي (يحفظ الاختيار نفسه المستخدم في كل المنصة) */
 (function(){
   var R=document.documentElement;
-  function meta(){ var m=document.querySelector('meta[name="theme-color"]'); if(m){ m.setAttribute('content', R.getAttribute('data-theme')==='light' ? '#FFFFFF' : '#07080C'); } }
+  function meta(){ var m=document.querySelector('meta[name="theme-color"]'); if(m){ m.setAttribute('content', '#06222B'); } }
   function sync(){ var b=document.getElementById('tbtn'); if(b){ var l=R.getAttribute('data-theme')==='light'; b.setAttribute('aria-label', l?'تفعيل الوضع الليلي':'تفعيل الوضع العادي'); b.setAttribute('title', l?'الوضع الليلي':'الوضع العادي'); } meta(); }
   document.addEventListener('click',function(e){
     var b=e.target.closest && e.target.closest('#tbtn'); if(!b){ return; }

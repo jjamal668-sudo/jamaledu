@@ -21,17 +21,19 @@ ICONS = {
 TABS = [('home', 'index.html', 'الرئيسية'), ('lessons', 'lessons.html', 'الدروس'), ('quiz', 'quiz.html', 'اختبر'),
         ('skills', 'skills.html', 'المهارات'), ('games', 'games.html', 'الألعاب')]
 
-HEAD = '''<meta name="theme-color" content="#07080C">
+HEAD = '''<meta name="theme-color" content="#06222B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="منصة جمال">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m&&t==="light")m.setAttribute("content","#FFFFFF")})();</script>
+<script>(function(){var t;try{t=localStorage.getItem("jamalTheme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');})();</script>
+<link rel="preload" href="fonts/rakkas-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="css/sea.css">
 <script src="js/search.js" defer></script>
 <script src="js/hit.js" defer></script>'''
 

@@ -1,4 +1,6 @@
 /* منصة جمال — عدّاد زيارات خفيف: بلا كوكيز ولا بيانات شخصية */
+/* الدرس المفتوح يصبح لؤلؤة في الصفحة الرئيسية (يُحفظ على جهاز الطالب فقط) */
+(function(){ try{ var m = /^\/lessons\/(lesson\d+(?:_s\d)?)/.exec(location.pathname); if(!m){ return; } var u = 'lessons/' + m[1] + '.html', s = JSON.parse(localStorage.getItem('jmDive') || '{}') || {}; s[u] = 1; localStorage.setItem('jmDive', JSON.stringify(s)); localStorage.setItem('jmLast', u); }catch(e){} })();
 (function(){
   try{
     if(navigator.webdriver || location.protocol === 'file:' || /^(localhost|127\.)/.test(location.hostname)){ return; }
