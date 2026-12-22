@@ -1,10 +1,8 @@
 /* ===== منصة جمال — هوية «الغوص»: ألوان مسطّحة كملصق مطبوع، بلا زجاج ولا تدرّجات =====
    تُحمَّل بعد v2.css وتعيد تعريف القيم المشتركة فقط */
 @font-face{ font-family:"Rakkas"; src:url(../fonts/rakkas-ar.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+0660-0669; }
-/* العناوين: خط واضح (بلكس عريض) بدل الرقعة، والرقعة تبقى للشعار والعناوين الكبيرة فقط */
-@font-face{ font-family:"JM Head"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
 :root{
-  --fd:"JM Head","Plex Ar",Tahoma,sans-serif; --fr:"Rakkas","Plex Ar",Tahoma,sans-serif;
+  --fd:"Rakkas","Plex Ar",Tahoma,sans-serif;
   --cream:#FFF3DC; --dk:#06222B; --sun:#FFC24A; --kor:#E2622B; --sand:#EDB955;
   --u1:#FFC24A; --u1t:#06222B; --u2:#C2461A; --u2t:#FFF3DC; --u3:#5A1712; --u3t:#FFF3DC; --u4:#06222B; --u4t:#FFF3DC; --u5:#FFF3DC; --u5t:#06222B;
   --s1:#0F7780; --s2:#0B626D; --s3:#09545F; --s3b:#084854; --s4:#063C47; --s5:#052D37; --s6:#04212A;
@@ -90,7 +88,5 @@ body[data-page="games"] .nav:not(.scrolled) .nav-links a[aria-current]{ border-b
 
 @media (max-width:820px){ .tabbar{ grid-template-columns:repeat(6,minmax(0,1fr)) !important; } }
 
-/* الرقعة للشعار والعنوان الكبير لكل صفحة فقط */
-.nav-logo,.nav-logo:hover,.ft-logo span,.top h1,body:not([data-page="quiz"]) .phead h1{ font-family:var(--fr) !important; font-weight:400 !important; }
 /* ست روابط في القائمة على الشاشات المتوسطة */
 @media (min-width:821px) and (max-width:1060px){ .nav-logo span{ display:none; } }
