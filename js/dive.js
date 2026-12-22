@@ -79,9 +79,9 @@
   (function(){
     var ol = $('skl'), fr = $('skf'), ds = $('skd'), cur = -1;
     ol.innerHTML = S.map(function(s){ return '<li><a href="' + BASE + esc(s.u) + '">' + esc(s.t) + '</a></li>'; }).join('');
-    fr.innerHTML = S.map(function(s, i){ return '<img ' + (i < 2 ? 'src' : 'data-src') + '="' + BASE + esc(s.i) + '" alt="" decoding="async">'; }).join('');
+    fr.innerHTML = S.map(function(s, i){ var v = /\.svg$/.test(s.i); return '<' + (v ? 'jm-art wide ' : 'img ') + (i < 2 ? 'src' : 'data-src') + '="' + BASE + esc(s.i) + '"' + (v ? '></jm-art>' : ' alt="" decoding="async">'); }).join('');
     var li = [].slice.call(ol.children), im = [].slice.call(fr.children);
-    function load(i){ var m = im[i]; if(m && m.dataset.src){ m.src = m.dataset.src; delete m.dataset.src; } }
+    function load(i){ var m = im[i]; if(m && m.dataset.src){ m.setAttribute('src', m.dataset.src); delete m.dataset.src; } }
     function set(i){ if(i === cur){ return; } if(cur >= 0){ li[cur].classList.remove('on'); im[cur].classList.remove('on'); } cur = i; load(i); load(i + 1); load(i + 2); li[i].classList.add('on'); im[i].classList.add('on'); ds.textContent = S[i].d || ''; }
     set(0);
     li.forEach(function(l, i){ l.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse'){ set(i); } }); l.addEventListener('focusin', function(){ set(i); }); });
@@ -92,7 +92,7 @@
   /* ---------- الألعاب: النرد يختار ---------- */
   (function(){
     var X = { 'games/explorer.html':['--s3', 'pin', 'تجوال حر، لاعب واحد'], 'games/race.html':['#5A1712', 'car', 'سباق، لاعب واحد'], 'games/bank.html':['--s1', 'dice', 'لوحة ونرد وأراضٍ'], 'games/groups.html':['#C2461A', 'hourglass', 'مجموعات على شاشة الفصل'], 'games/auction.html':['--dk', 'gavel', 'مجموعات تتزايد على الكنوز'], 'games/dama.html':['#7A3A12', 'checkers', 'ضد المعلم أو صديقك'], 'games/xo.html':['--s2', 'xo', 'لاعبان على جهاز واحد'] };
-    $('gg').innerHTML = G.map(function(g){ var m = X[g.u] || ['--s2', '', '']; return '<li><a href="' + BASE + esc(g.u) + '" style="--a:' + (m[0][0] === '#' ? m[0] : 'var(' + m[0] + ')') + '"><b>' + esc(g.t) + '</b><small>' + m[2] + '</small>' + (m[1] ? '<img src="' + BASE + 'img/art/' + m[1] + '.svg" alt="" loading="lazy" decoding="async">' : '<svg viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke-width="13"><path stroke="#FFF3DC" d="M10 34l40 44M50 34L10 78"/><circle cx="88" cy="36" r="22" stroke="#FFC24A"/></svg>') + '</a></li>'; }).join('');
+    $('gg').innerHTML = G.map(function(g){ var m = X[g.u] || ['--s2', '', '']; return '<li><a href="' + BASE + esc(g.u) + '" style="--a:' + (m[0][0] === '#' ? m[0] : 'var(' + m[0] + ')') + '"><b>' + esc(g.t) + '</b><small>' + m[2] + '</small>' + (m[1] ? '<jm-art src="' + BASE + 'img/art/' + m[1] + '.svg"></jm-art>' : '<svg viewBox="0 0 120 90" aria-hidden="true" fill="none" stroke-width="13"><path stroke="#FFF3DC" d="M10 34l40 44M50 34L10 78"/><circle cx="88" cy="36" r="22" stroke="#FFC24A"/></svg>') + '</a></li>'; }).join('');
     var dc = $('dc'), nm = $('gn'), ds = $('gd'), go = $('gp'), cur = 0, busy = false;
     function show(i){ cur = i; nm.textContent = G[i].t; ds.textContent = G[i].d; go.href = BASE + G[i].u; }
     function roll(){ if(busy || G.length < 2){ return; } var to; do{ to = Math.random() * G.length | 0; }while(to === cur); if(calm){ show(to); return; } busy = true; dc.classList.remove('go'); dc.offsetWidth; dc.classList.add('go'); var k = 0, tm = setInterval(function(){ nm.textContent = G[(cur + ++k) % G.length].t; }, 85); setTimeout(function(){ clearInterval(tm); show(to); busy = false; }, 880); }

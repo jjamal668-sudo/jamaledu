@@ -49,14 +49,15 @@
 .sk p{ font-size:.93rem; color:var(--tx2); line-height:1.75; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 @media (hover:none){ .sk .im .go{ opacity:1; transform:none; } }
 </style>
-<link rel="stylesheet" href="css/hub.css?v=6b3998fc">
+<link rel="stylesheet" href="css/hub.css?v=9f86bb65">
+<script src="js/art.js?v=c7a0866b"></script>
 </head>
 <body data-page="skills">
 <!--NAV--><header class="nav" id="nav"><div class="nav-in"><a class="nav-logo" href="index.html" aria-label="منصة جمال التعليمية — الرئيسية"><i>ج</i><span>منصة جمال التعليمية</span></a><nav class="nav-links" aria-label="الأقسام"><a href="lessons.html">الدروس</a><a href="quiz.html">اختبر نفسك</a><a href="skills.html" aria-current="page">المهارات</a><a href="games.html">الألعاب</a></nav><button type="button" class="tbtn" id="tbtn" aria-label="تبديل الوضع"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div></header><!--/NAV-->
 
 <main>
 <section class="phead" style="--g:var(--g-skills); --uc:#12A08A"><div class="wrap">
-  <img class="obj" src="img/art/compass.svg" alt="" width="400" height="320">
+  <jm-art class="obj" src="img/art/compass.svg"></jm-art>
   <span class="kick">المهارات والخرائط</span>
   <h1>المهارات</h1>
   <p>خرائط تتفاعل معها، ومجسمات ثلاثية الأبعاد، ودوائر بيانية ترسمها، وقضايا تحكم فيها.</p>
@@ -98,7 +99,7 @@
       var sec=document.createElement('div'); sec.className='grp fade'; sec.style.setProperty('--uc',g.c);
       sec.innerHTML='<h2><svg viewBox="0 0 24 24" aria-hidden="true">'+g.ic+'</svg>'+g.t+' <small>'+AR(items.length)+'</small></h2>';
       var rows=document.createElement('div'); rows.className='sg';
-      items.forEach(function(x){ var a=document.createElement('a'); a.className='sk'; a.href=x.s.u; a.innerHTML='<div class="im"><img src="'+x.s.i+'" alt="" loading="lazy" decoding="async" width="560" height="350"><span class="kd">'+esc(x.kind)+'</span><span class="go" aria-hidden="true">'+arrow+'</span></div><h3>'+esc(x.s.t)+'</h3><p>'+esc(x.s.d)+'</p>'; rows.appendChild(a); });
+      items.forEach(function(x){ var a=document.createElement('a'); a.className='sk'; a.href=x.s.u; a.innerHTML='<div class="im">'+(/\.svg$/.test(x.s.i)?'<jm-art wide src="'+x.s.i+'"></jm-art>':'<img src="'+x.s.i+'" alt="" loading="lazy" decoding="async" width="560" height="350">')+'<span class="kd">'+esc(x.kind)+'</span><span class="go" aria-hidden="true">'+arrow+'</span></div><h3>'+esc(x.s.t)+'</h3><p>'+esc(x.s.d)+'</p>'; rows.appendChild(a); });
       sec.appendChild(rows); list.appendChild(sec);
     });
     [].forEach.call(filt.children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-g')===cur); });
