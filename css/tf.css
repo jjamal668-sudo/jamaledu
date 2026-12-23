@@ -23,7 +23,7 @@
 .tank .chips button:not(:first-child)::before{ content:""; width:10px; height:10px; border-radius:50%; flex:none; box-shadow:0 0 0 1.5px rgba(255,243,220,.5); }
 .tank .chips button:nth-child(2)::before{ background:var(--u1); } .tank .chips button:nth-child(3)::before{ background:var(--u2); } .tank .chips button:nth-child(4)::before{ background:var(--u3); } .tank .chips button:nth-child(5)::before{ background:var(--u4); } .tank .chips button:nth-child(6)::before{ background:var(--u5); }
 .tfw{ padding:24px 0 120px; }
-.tfw .tank{ min-height:min(560px,74svh); max-width:760px; margin:0 auto; }
+.tfw .tank{ min-height:min(420px,60svh); max-width:760px; margin:0 auto; }
 .tank .b{ background:var(--cream); color:var(--dk); }
 .tank .b.ln{ background:transparent; color:var(--cream); }
 .tfr{ max-width:760px; margin:18px auto 0; display:grid; gap:6px; color:var(--tx2); font-size:1rem; line-height:1.8; }

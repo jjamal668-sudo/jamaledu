@@ -17,16 +17,16 @@
   });
 
   var h = '<div class="pg-sum">' +
-    '<div><b>' + AR(gotL) + '<small> من ' + AR(totL) + '</small></b><span>درس فتحته</span></div>' +
-    '<div><b>' + AR(tests) + '</b><span>مرة اختبرت فيها درسًا</span></div>' +
-    '<div><b>' + AR(best) + '</b><span>أفضل نتيجة في تحدي صح وخطأ</span></div></div>';
+    (gotL ? '<div><b>' + AR(gotL) + '<small> من ' + AR(totL) + '</small></b><span>درس فتحته</span></div>' : '<div class="z0"><b>ما بديت للحين</b><span>عندك ' + AR(totL) + ' درسًا</span></div>') +
+    (tests ? '<div><b>' + AR(tests) + '</b><span>مرة اختبرت فيها درسًا</span></div>' : '<div class="z0"><b>ما اختبرت للحين</b><span>اختبر نفسك</span></div>') +
+    (best ? '<div><b>' + AR(best) + '</b><span>أفضل نتيجة في تحدي صح وخطأ</span></div>' : '<div class="z0"><b>ما لعبت للحين</b><span>تحدي صح وخطأ</span></div>') + '</div>';
 
   h += '<h2 class="pg-t">الوحدات</h2><ul class="pg-u">' + units.map(function(x){
     var p = x.n ? Math.round(x.got / x.n * 100) : 0, title = x.u.title.split(':')[0];
     return '<li style="--uc:var(--u' + x.u.id + ');--ut:var(--u' + x.u.id + 't)">' +
       '<span class="pg-b">الوحدة ' + NAMES[x.u.id] + '</span><h3>' + esc(title) + '</h3>' +
       '<div class="pg-bar" role="img" aria-label="فتحت ' + AR(x.got) + ' من ' + AR(x.n) + ' دروس"><i style="width:' + p + '%"></i></div>' +
-      '<p>فتحت ' + AR(x.got) + ' من ' + AR(x.n) + ' · ' + (x.score == null ? 'ما اختبرت فيها للحين' : 'آخر نتيجة في اختبر نفسك <b>' + AR(x.score) + '٪</b>') + '</p></li>';
+      '<p>' + (x.got ? 'فتحت ' + AR(x.got) + ' من ' + AR(x.n) : 'ما فتحت دروسها للحين') + ' · ' + (x.score == null ? 'ما اختبرت فيها للحين' : 'آخر نتيجة في اختبر نفسك <b>' + AR(x.score) + '٪</b>') + '</p></li>';
   }).join('') + '</ul>';
 
   h += '<h2 class="pg-t">أسئلة غلطت فيها</h2>';

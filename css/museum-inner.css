@@ -180,9 +180,11 @@ html[data-theme="dark"] .game, html[data-theme="dark"] .app{ --cell:#1E2130; }
 /* =====================================================================
    هوية «الغوص» من الداخل: ألوان مصمتة، عنوان ملصق، بلا زجاج ولا تدرّجات
    ===================================================================== */
+@font-face{ font-family:"JM Head"; src:url(../fonts/plex-ar-700.woff2) format("woff2"); font-weight:100 900; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+0660-0669; }
+@font-face{ font-family:"JM Head"; src:url(../fonts/plex-la-700.woff2) format("woff2"); font-weight:100 900; font-display:swap; unicode-range:U+0000-024F,U+2000-206F; }
 @font-face{ font-family:"Rakkas"; src:url(../fonts/rakkas-ar.woff2) format("woff2"); font-weight:400; font-display:swap; unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+0660-0669; }
 :root:root{
-  --fd:"Rakkas","Plex Ar",Tahoma,sans-serif; --cream:#FFF3DC; --dk:#06222B; --sun:#FFC24A;
+  --fd:"JM Head","Plex Ar",Tahoma,sans-serif; --fl:"Rakkas","Plex Ar",Tahoma,sans-serif; --cream:#FFF3DC; --dk:#06222B; --sun:#FFC24A;
   --hero:#C2461A; --herotx:#FFF3DC;
   --acc:#C2461A; --acc2:#A86A00; --accg:#C2461A; --accon:#FFFFFF;
   --mu-navy:#06222B; --mu-navy2:#0B626D; --mu-paper:#FFFBF2; --mu-card:#FFFFFF; --mu-ink:#06222B; --mu-mut:#4C686B; --mu-frame:rgba(6,34,43,.16);
@@ -199,9 +201,9 @@ html[data-theme="dark"] .game, html[data-theme="dark"] .app{ --cell:#1E2130; }
 :root:root[data-theme="dark"].mu-s{ --hero:#0B626D; --acc:#6FD0D0; }
 html body :where(.app > header.top, .page > header, .wrap > header) h1{ font-family:var(--fd) !important; }
 .app > header.top, .page > header, .wrap > header{ background:var(--hero) !important; color:var(--herotx) !important; box-shadow:0 0 0 100vmax var(--hero) !important; clip-path:inset(-100vmax -100vmax 0) !important; padding:22px 0 24px !important; margin-bottom:26px !important; }
-html body .app > header.top h1, html body .page > header h1, html body .wrap > header h1{ font-family:var(--fd) !important; font-weight:400 !important; font-size:clamp(2.3rem,5.4vw,4.2rem) !important; line-height:1.2 !important; color:var(--herotx) !important; -webkit-text-fill-color:var(--herotx) !important; }
+html body .app > header.top h1, html body .page > header h1, html body .wrap > header h1{ font-family:var(--fd) !important; font-weight:400 !important; font-size:clamp(1.45rem,3.2vw,2.5rem) !important; line-height:1.4 !important; color:var(--herotx) !important; -webkit-text-fill-color:var(--herotx) !important; }
 .app > header.top p, .page > header p, .wrap > header p, .wrap > header .legend span{ color:var(--herotx) !important; -webkit-text-fill-color:var(--herotx) !important; opacity:.92; }
-.app > header.top .mark{ background:var(--cream) !important; color:var(--dk) !important; -webkit-text-fill-color:var(--dk) !important; border-radius:50% !important; box-shadow:none !important; font-family:var(--fd) !important; font-weight:400 !important; }
+.app > header.top .mark{ background:var(--cream) !important; color:var(--dk) !important; -webkit-text-fill-color:var(--dk) !important; border-radius:50% !important; box-shadow:none !important; font-family:var(--fl) !important; font-weight:400 !important; }
 html body .app > header.top .help, html body .app > header.top button, .page > header .back, .page > header a, .page > header button, .page > header .tg, .wrap > header a, .wrap > header button, html body .mu-backlink{ color:var(--herotx) !important; -webkit-text-fill-color:var(--herotx) !important; border:2px solid rgba(255,243,220,.45) !important; border-radius:10px !important; }
 html body .app > header.top .help:hover, .page > header .back:hover, .page > header a:hover, .wrap > header a:hover, .mu-backlink:hover{ background:rgba(255,243,220,.16) !important; }
 .btn:not(.ghost):not(.bk-roll), .btn.ghost, .tabs .tab{ border-radius:10px !important; }

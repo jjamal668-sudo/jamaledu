@@ -191,3 +191,39 @@ a{ color:inherit; text-decoration:none; } img{ max-width:100%; display:block; } 
 /* ٨ ألعاب: صفان من ثلاث بعد أول صف */
 @media (min-width:821px){ .gg li:nth-child(6),.gg li:nth-child(7){ grid-column:span 2; } }
 .qz .pgl{ margin-top:16px; font-weight:700; } .qz .pgl a{ border-bottom:2px solid var(--sun); padding-bottom:2px; }
+
+/* ===== الكمبيوتر والآيباد العريض: صفحة أقصر بلا فراغات كبيرة ===== */
+@media (min-width:1000px){
+  .w{ width:min(1240px,100%); }
+  .z{ padding-block:72px; }
+  /* اسأل الكتاب + اختبر نفسك على نفس الحافة */
+  #ask{ padding-block:8px 0; } #breath{ padding-block:44px 64px; }
+  .askf{ padding:32px 40px; }
+  .qz{ max-width:none; width:min(1240px,100%); display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:60px; align-items:center; }
+  .qz h2{ grid-column:1; } .qz .lead{ grid-column:1; margin-top:4px; max-width:40em; } .qz .pgl{ grid-column:1; margin-top:10px; }
+  .qz .row2{ grid-column:2; grid-row:1 / 4; margin-top:0; flex-direction:column; } .qz .row2 .b{ min-width:270px; }
+  /* الوحدة: الرسمة والعنوان يمين، والدروس جنبها */
+  #units .w{ display:grid; grid-template-columns:minmax(0,4fr) minmax(0,9fr); column-gap:clamp(36px,4vw,64px); align-items:center; }
+  #units .un-h{ flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:18px; margin-bottom:0; }
+  #units .un-h > div{ flex:none; width:100%; }
+  #units .un-h jm-art{ width:200px; }
+  #units .un-h h2{ font-size:clamp(1.9rem,2.5vw,2.5rem) !important; padding-bottom:0; }
+  #units .un-h p{ font-size:1.12rem; }
+  .sh{ gap:0 36px; } .sh a{ min-height:78px; padding:9px 0; }
+  .sh .tt{ font-size:1.1rem; }
+  .sol{ margin-top:12px; }
+  /* المهارات: عمودان جنب الصورة */
+  .sk .lead{ margin-bottom:22px; }
+  .lamp{ grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:48px; }
+  .lamp ol{ columns:2; column-gap:32px; } .lamp li{ break-inside:avoid; }
+  .lamp li a{ font-size:1.22rem; padding:11px 0; } .lamp li a::after{ font-size:.85em; }
+  .scr{ top:96px; } .scr p{ min-height:0; }
+  /* الألعاب: صفّان من أربع */
+  .roll{ margin:10px 0 28px; } .roll .dc{ width:170px; } .roll p{ min-height:3.4em; max-width:46em; } .roll .nm{ min-height:0; }
+  .gg li:nth-child(n){ grid-column:auto; } .gg{ grid-template-columns:repeat(4,minmax(0,1fr)); } .gg a{ min-height:216px; } .gg b{ font-size:1.6rem; }
+  .up{ padding-top:36px; } .up button{ min-height:54px; padding:8px 28px; font-size:1.1rem; font-family:var(--f); font-weight:700; }
+  .gg small{ max-width:50%; line-height:1.5; } .gg :is(img,jm-art),.gg a > svg{ height:52%; max-width:42%; inset-inline-end:12px; }
+  .lamp{ grid-template-columns:minmax(0,8fr) minmax(0,5fr); gap:36px; } .lamp li.on a{ transform:none; } .lamp li a{ font-size:clamp(.84rem,1.4vw,1.25rem) !important; white-space:nowrap; }
+  .qz .lead,.roll p,.askf p{ text-wrap:pretty; }
+  .ft-in{ width:min(1240px,100%); }
+}

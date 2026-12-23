@@ -54,7 +54,7 @@
 /* التذييل */
 .ft{ background:var(--s6); color:#A9C2BE; border-top:0; }
 .ft a,.ft-brand p{ color:#C9DAD5; } .ft a:hover{ color:var(--cream); }
-.ft-logo{ color:var(--cream) !important; font-family:var(--fl); font-weight:400; font-size:1.6rem; } .ft-logo i{ background:var(--cream); color:var(--dk); box-shadow:none; font-weight:400; padding-bottom:3px; }
+.ft-logo{ color:var(--cream) !important; font-family:var(--fl); font-weight:400; font-size:1.6rem; } .ft-logo i{ background:var(--cream); color:var(--dk); box-shadow:none; font-weight:400; font-size:1.3rem; line-height:1; padding-bottom:4px; }
 .ft-copy{ color:#A9C2BE; border-top-color:rgba(255,243,220,.18); }
 .shr{ background:var(--cream); color:var(--dk); box-shadow:none; border-radius:10px; }
 

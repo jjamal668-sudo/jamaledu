@@ -20,3 +20,6 @@
 .pg-go{ display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 14px; }
 @media (max-width:620px){ .pg-sum{ grid-template-columns:minmax(0,1fr); } }
 .pg-bar{ display:flex; direction:rtl; } .pg-bar i{ flex:none; }
+
+.pg-sum .z0 b{ font-size:1.5rem; line-height:1.5; }
+@media (min-width:1000px){ .pg-u{ grid-template-columns:repeat(5,minmax(0,1fr)); } .pg-u li{ padding:16px; } .pg-u h3{ font-size:1.15rem; min-height:2.8em; } .pg{ padding-bottom:70px; } }

@@ -84,3 +84,23 @@ html body .ts-card .ts-share, html body .ts-card button{ background:transparent 
 #view-quiz .qz-fb.ok{ background:#DDF3E4 !important; color:#0E5A35 !important; } #view-quiz .qz-fb.bad{ background:#FBE1D9 !important; color:#8A2A14 !important; } #view-quiz .qz-fb.part{ background:#FFEBBE !important; color:#5E4200 !important; } #view-quiz .qz-fb small{ color:inherit !important; }
 :root[data-theme="dark"] #view-quiz .qz-fb.ok{ background:#12533A !important; color:#D9F7E4 !important; } :root[data-theme="dark"] #view-quiz .qz-fb.bad{ background:#6A2618 !important; color:#FFE3DA !important; } :root[data-theme="dark"] #view-quiz .qz-fb.part{ background:#5A4310 !important; color:#FFEBBE !important; }
 .sbtn kbd{ background:#06222B !important; color:#FFF3DC !important; }
+
+/* ===== الكمبيوتر والآيباد العريض ===== */
+@media (min-width:1000px){
+  body[data-page] .wrap{ width:min(1240px,100%); }
+  body[data-page] .phead{ padding-bottom:58px; }
+  /* الألعاب: لعبتان في الصف */
+  body[data-page="games"] #list{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  body[data-page="games"] .gm{ grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr); padding:28px 30px; gap:14px; align-items:center; }
+  body[data-page="games"] .gm .im{ height:180px; } .gm h2{ font-size:2rem !important; } body[data-page="games"] .gm p{ font-size:1rem; line-height:1.75; }
+  /* المهارات: أربع في الصف */
+  body[data-page="skills"] .sg{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 18px; }
+  /* الصفحات الضيقة (اقتراحات، تحقق): العنوان وتحته الشرح، بعرض النموذج */
+  body[data-page] .phead .wrap[style]{ display:block; } .phead .wrap[style] p{ margin-top:8px; max-width:none; }
+  .ft-in{ width:min(1240px,100%); } .phead p{ text-wrap:pretty; }
+  body[data-page="skills"] #list{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); column-gap:18px; } body[data-page="skills"] .grp{ grid-column:1 / -1; padding-top:36px; }
+  body[data-page="skills"] .grp:has(.sg > :nth-child(2):last-child),body[data-page="skills"] .grp:has(.sg > :only-child){ grid-column:span 2; } body[data-page="skills"] .grp:has(.sg > :nth-child(2):last-child) .sg,body[data-page="skills"] .grp:has(.sg > :only-child) .sg{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .list{ padding-bottom:80px; }
+  /* الاختبارات التجريبية: الصورة جنب التفاصيل */
+  .ts-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .ts-card{ flex-direction:row !important; } .ts-shot{ flex:0 0 42%; aspect-ratio:auto !important; } .ts-body{ flex:1; min-width:0; align-content:center; }
+}
