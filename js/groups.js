@@ -1,4 +1,4 @@
-/* تحدّي المجموعات — سباق بين مجموعات الفصل: لوحة مواضيع ونقاط، وسائل مساعدة، وسؤال أخير بالرهان */
+/* تحدّي المجموعات — سباق بين مجموعات الفصل: لوحة أرقام، وسائل مساعدة، وسؤال أخير بالرهان */
 (function(){
 'use strict';
 var D=window.GQ, app=document.getElementById('app'), $=function(id){ return document.getElementById(id); };
@@ -46,7 +46,7 @@ function setup(){
   for(var i=0;i<cfg.n;i++){ h+='<label style="--g:'+COL[i].c+'"><span class="nb">'+boat(i)+'</span><input data-i="'+i+'" maxlength="22" value="'+(cfg.names[i]===DEF[i]?'':esc(cfg.names[i]))+'" placeholder="'+DEF[i]+'" aria-label="اسم '+DEF[i]+'"></label>'; }
   h+='</div><h2>كم سؤال لكل مجموعة؟</h2>'+seg('r',[[3,'٣ أسئلة'],[4,'٤ أسئلة'],[6,'٦ أسئلة']])+'<h2>وقت الإجابة</h2>'+seg('timer',[[0,'بدون وقت'],[20,'٢٠ ثانية'],[30,'٣٠ ثانية'],[45,'٤٥ ثانية']])+'<h2>السؤال الأخير</h2>'+seg('final',[[1,'مع رهان بالنقاط'],[0,'بدون']])+'</section>';
   h+='<section class="cd"><h2>الأسئلة من</h2>'+seg('scope',[['all','الفصل كامل'],['unit','وحدات'],['les','دروس']]);
-  if(cfg.scope==='all'){ h+='<p class="sm">كل دروس الفصل الدراسي الأول: ٢٥ درسًا. اللعبة تختار مواضيع مختلفة من كل الوحدات كل مرة.</p>'; }
+  if(cfg.scope==='all'){ h+='<p class="sm">كل دروس الفصل الدراسي الأول: ٢٥ درسًا. اللعبة تختار أسئلة مختلفة من كل الوحدات كل مرة.</p>'; }
   else if(cfg.scope==='unit'){ h+='<div class="us">'+[1,2,3,4,5].map(function(u){ return '<button type="button" data-u="'+u+'" aria-pressed="'+(cfg.units.indexOf(u)>=0)+'" style="--c:var(--u'+u+');--t:var(--u'+u+'t)"><small>الوحدة '+UN[u]+'</small>'+UT[u]+'</button>'; }).join('')+'</div>'; }
   else { h+='<div class="ls">'+[1,2,3,4,5].map(function(u){ return '<div><h3>الوحدة '+UN[u]+'</h3>'+D.L.filter(function(l){ return l.u===u; }).map(function(l){ return '<button type="button" data-l="'+l.k+'" aria-pressed="'+(cfg.les.indexOf(l.k)>=0)+'">'+esc(l.s)+'</button>'; }).join('')+'</div>'; }).join('')+'</div>'; }
   h+='</section></div><div class="go"><p>'+(ok?'<b>'+ar(cfg.n*cfg.r)+' سؤالًا</b>'+(cfg.final?' + السؤال الأخير':'')+' · تقريبًا '+ar(mins)+' دقيقة':(have?'الأسئلة المختارة ما تكفي. اختر دروسًا أكثر أو قلّل عدد الأسئلة.':'اختر درسًا واحدًا على الأقل.'))+'</p><button type="button" class="bg" id="go"'+(ok?'':' disabled')+'>ابدأ السباق</button></div>';
@@ -83,14 +83,14 @@ function paintT(sec){ var t=$('tm'); if(!t){ return; } t.classList.toggle('low',
 function draw(){ stop(); if(!S){ return setup(); } document.body.className='g-'+S.mode; ({board:board,ask:ask,bet:bet,fin:fin,tie:fin,end:end})[S.mode](); tools(); persist(); window.scrollTo(0,0); }
 function who(i,t){ return '<div class="who" style="--g:'+COL[i].c+';--gt:'+COL[i].t+'">'+t+'</div>'; }
 function board(){
-  var t=S.turn, h=race()+who(t,'<b>'+esc(S.names[t])+'</b><span>اختاروا الموضوع والنقاط</span>');
-  h+='<section class="bd" style="--c:'+S.cols.length+';--r:'+S.R+'">'+S.cols.map(function(c,i){ return '<div class="cl"><h2'+(c.u?' style="--c:var(--u'+c.u+');--t:var(--u'+c.u+'t)"':'')+'>'+esc(c.t)+'</h2>'+c.cells.map(function(x,r){ return x.done?'<span class="ce x"'+(x.by>=0?' style="--g:'+COL[x.by].c+';--gt:'+COL[x.by].t+'"':'')+'>'+(x.by>=0?esc(S.names[x.by]):'ما انحل')+'</span>':'<button type="button" class="ce" data-c="'+i+'" data-r="'+r+'" aria-label="'+esc(c.t)+' بـ '+ar(x.p)+' نقطة">'+ar(x.p)+'</button>'; }).join('')+'</div>'; }).join('')+'</section>';
+  var t=S.turn, h=race()+who(t,'<b>دور '+esc(S.names[t])+'</b><span>اختاروا رقمًا من اللوحة</span>');
+  h+='<section class="bd" style="--c:'+S.cols.length+';--r:'+S.R+'">'+S.cols.map(function(c,i){ return '<div class="cl">'+c.cells.map(function(x,r){ return x.done?'<span class="ce x"'+(x.by>=0?' style="--g:'+COL[x.by].c+';--gt:'+COL[x.by].t+'"':'')+' role="img" aria-label="'+ar(x.p)+(x.by>=0?': جاوبتها '+esc(S.names[x.by]):': ما انحل')+'">'+(x.by>=0?'✓':'✕')+'</span>':'<button type="button" class="ce" data-c="'+i+'" data-r="'+r+'" aria-label="'+ar(x.p)+' نقطة">'+ar(x.p)+'</button>'; }).join('')+'</div>'; }).join('')+'</section>';
   app.innerHTML=h; sail();
 }
 function qBody(q,o){ return '<div class="q"><p class="qt'+(q.q.length>70?' lg':'')+'">'+esc(q.w?'من أنا؟':q.q)+'</p>'+(q.h?'<ul class="hn">'+q.h.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'')+'</div><div class="os'+(Math.max.apply(null,q.o.map(function(x){ return x.length; }))>34?' lo':'')+'">'+q.o.map(o).join('')+'</div>'; }
 function ask(){
   var c=S.cur, q=c.q, w=c.who, A=c.ph==='ask', L=S.life[w], fresh=A&&!c.tried.length, h='<div class="ak">';
-  h+=who(w,'<b>'+esc(S.names[w])+'</b><span>'+esc(c.t)+' · '+ar(val())+' نقطة'+(c.dbl&&w===c.own?' (مضاعفة)':'')+'</span>'+(S.timer&&A?'<div class="tm" id="tm"><b></b><u><i></i></u></div>':''));
+  h+=who(w,'<b>'+(A?'دور ':'')+esc(S.names[w])+'</b><span>'+ar(val())+' نقطة'+(c.dbl&&w===c.own?' (مضاعفة)':'')+'</span>'+(S.timer&&A?'<div class="tm" id="tm"><b></b><u><i></i></u></div>':''));
   if(c.note){ h+='<p class="nt">'+esc(c.note)+'</p>'; }
   h+=qBody(q,function(x,i){ var out=c.el.indexOf(i)>=0, right=!A&&i===q.a; return '<button type="button" class="op'+(right?' ok':'')+(out?' out':'')+(c.bad.indexOf(i)>=0?' no':'')+'" data-o="'+i+'"'+(A&&!out?'':' disabled')+'><i>'+LET[i]+'</i><span>'+esc(x)+'</span></button>'; });
   if(A){ h+='<div class="lf">'+(fresh?'<div class="me"><button type="button" data-life="half"'+(L.half&&q.o.length>3&&!c.half?'':' disabled')+'>حذف خيارين</button><button type="button" data-life="dbl"'+(L.dbl&&!c.dbl?'':' disabled')+'>مضاعفة النقاط</button><button type="button" data-life="swap">تغيير السؤال</button></div>':'')+
@@ -115,7 +115,7 @@ function next(){ snap(); S.cur=null; S.turn=(S.turn+1)%S.n; var open=S.cols.some
 /* ---------- السؤال الأخير بالرهان ---------- */
 function toBet(){ var q=fromPool(1)[0]; if(!q){ return finish(); } S.used.push(q.id); S.fq=prep(q); S.ft=LES[q.l]?LES[q.l].s:''; S.bet=S.names.map(function(){ return -1; }); S.pick=S.names.map(function(){ return -1; }); S.in=S.names.map(function(_,i){ return i; }); S.shown=0; S.mode='bet'; snd('turn'); draw(); }
 function opts(sc){ if(sc<200){ return [['بدون رهان',0],['١٠٠ نقطة',100]]; } var r=function(x){ return Math.max(50,Math.round(x/50)*50); }; return [['بدون رهان',0],['ربع النقاط',r(sc/4)],['نصف النقاط',r(sc/2)],['كل النقاط',sc]]; }
-function bet(){ var all=S.bet.every(function(b){ return b>=0; }), h=race('sm')+'<section class="fn"><h2>السؤال الأخير</h2><p>موضوع السؤال: <b>'+esc(S.ft)+'</b>. كل مجموعة تراهن بنقاطها: الإجابة الصحيحة تزيدها، والخاطئة تنقصها.</p><div class="bs">';
+function bet(){ var all=S.bet.every(function(b){ return b>=0; }), h=race('sm')+'<section class="fn"><h2>السؤال الأخير</h2><p>كل مجموعة تراهن بنقاطها: الإجابة الصحيحة تزيدها، والخاطئة تنقصها.</p><div class="bs">';
   S.names.forEach(function(n,i){ h+='<div class="br" style="--g:'+COL[i].c+';--gt:'+COL[i].t+'"><div class="bn"><b>'+esc(n)+'</b><span>معها '+ar(S.scores[i])+'</span></div><div class="bo">'+opts(S.scores[i]).map(function(o){ return '<button type="button" data-g="'+i+'" data-b="'+o[1]+'" aria-pressed="'+(S.bet[i]===o[1])+'">'+o[0]+(o[1]&&S.scores[i]>=200?'<small>'+ar(o[1])+'</small>':'')+'</button>'; }).join('')+'</div></div>'; });
   app.innerHTML=h+'</div><div class="go"><p>'+(all?'كل المجموعات اختارت.':'اختاروا رهان كل مجموعة.')+'</p><button type="button" class="bg" id="bgo"'+(all?'':' disabled')+'>اعرض السؤال</button></div></section>'; sail(); }
 function fin(){ var q=S.fq, tie=S.mode==='tie', all=S.in.every(function(i){ return S.pick[i]>=0; }), h='<div class="ak fnq"><div class="who f"><b>'+(tie?'سؤال فاصل':'السؤال الأخير')+'</b><span>'+(tie?'تعادل على المركز الأول: '+S.in.map(function(i){ return esc(S.names[i]); }).join(' و '):'كل مجموعة تكتب جوابها على ورقة، وبعدها تسجّلونه هنا')+'</span>'+(S.timer&&!S.shown?'<div class="tm" id="tm"><b></b><u><i></i></u></div>':'')+'</div>';
@@ -139,7 +139,7 @@ function burst(n){ n=n||26; var b=document.createElement('div'), c=['#FFC24A','#
 /* ---------- النوافذ ---------- */
 function dlg(h){ $('dlgB').innerHTML=h; $('dlg').hidden=false; var b=$('dlgB').querySelector('button'); if(b){ b.focus(); } }
 function shut(){ $('dlg').hidden=true; }
-var HELP='<h2>كيف نلعب؟</h2><ol><li>المجموعة صاحبة الدور تختار <b>موضوعًا ونقاطًا</b> من اللوحة. كل ما زادت النقاط صار السؤال أصعب.</li><li>الإجابة الصحيحة تقدّم قارب المجموعة في السباق.</li><li>إذا أخطأت، ينتقل السؤال للمجموعة التالية <b>بنصف النقاط</b>.</li><li>كل مجموعة عندها ثلاث وسائل، وكل وسيلة مرة واحدة: <b>حذف خيارين</b>، و<b>مضاعفة النقاط</b>، و<b>سرقة سؤال</b> من مجموعة ثانية قبل ما تجاوب.</li><li>في <b>السؤال الأخير</b> كل مجموعة تراهن بنقاطها، فالمتأخر يقدر يفوز.</li></ol><div class="dg"><button type="button" class="bg" data-x>فهمت</button></div>';
+var HELP='<h2>كيف نلعب؟</h2><ol><li>المجموعة صاحبة الدور تختار <b>رقمًا</b> من اللوحة، والرقم هو نقاط السؤال. كل ما زاد الرقم صار السؤال أصعب.</li><li>الإجابة الصحيحة تقدّم قارب المجموعة في السباق.</li><li>إذا أخطأت، ينتقل السؤال للمجموعة التالية <b>بنصف النقاط</b>.</li><li>كل مجموعة عندها ثلاث وسائل، وكل وسيلة مرة واحدة: <b>حذف خيارين</b>، و<b>مضاعفة النقاط</b>، و<b>سرقة سؤال</b> من مجموعة ثانية قبل ما تجاوب.</li><li>في <b>السؤال الأخير</b> كل مجموعة تراهن بنقاطها، فالمتأخر يقدر يفوز.</li></ol><div class="dg"><button type="button" class="bg" data-x>فهمت</button></div>';
 
 /* ---------- الأحداث ---------- */
 document.addEventListener('click',function(e){
