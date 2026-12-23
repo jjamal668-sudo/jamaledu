@@ -1,9 +1,9 @@
 /* منصة جمال — عامل الخدمة: يحفظ الصفحات والعروض لتعمل بدون إنترنت */
 var V = 'jm-v7';
 var CORE = [
-  'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'contact.html', 'offline.html',
+  'index.html', 'lessons.html', 'skills.html', 'games.html', 'quiz.html', 'ask.html', 'contact.html', 'offline.html',
   'css/v2.css', 'css/page.css', 'css/fonts.css', 'css/museum-inner.css', 'css/fonts-alias.css', 'css/sea.css', 'css/hub.css', 'css/dive.css', 'css/solutions.css', 'css/lesson-poster.css',
-  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js', 'js/result-card.js', 'js/dive.js', 'js/dhow.js', 'js/art.js', 'js/breath-q.js', 'js/flat-icons.js',
+  'js/v2.js', 'js/search.js', 'js/units.js', 'js/extras.js', 'js/lesson-frame.js', 'js/museum-icons.js', 'js/search-index.js', 'js/kmap.js', 'js/result-card.js', 'js/dive.js', 'js/dhow.js', 'js/art.js', 'js/breath-q.js', 'js/flat-icons.js', 'js/ask-core.js', 'js/ask-data.js',
   'js/vendor/gsap.min.js', 'js/vendor/ScrollTrigger.min.js',
   'fonts/plex-ar-400.woff2', 'fonts/plex-ar-500.woff2', 'fonts/plex-ar-600.woff2', 'fonts/plex-ar-700.woff2', 'fonts/plex-la-400.woff2', 'fonts/plex-la-600.woff2', 'fonts/rakkas-ar.woff2',
   'img/icon-192.png', 'img/art/book.svg', 'img/art/box.svg', 'img/art/caravan.svg', 'img/art/minaret.svg', 'img/art/amphora.svg', 'img/art/stamp.svg', 'img/art/flag.svg', 'img/art/magnify.svg', 'img/art/scales.svg', 'img/art/sheet.svg', 'img/art/car.svg', 'img/art/checkers.svg', 'img/art/compass.svg', 'img/art/dice.svg', 'img/art/gavel.svg', 'img/art/hourglass.svg', 'img/art/pearl.svg', 'img/art/pin.svg', 'img/art/watch.svg', 'img/art/xo.svg', 'manifest.webmanifest',
