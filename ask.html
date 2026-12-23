@@ -88,6 +88,21 @@ body::before{ display:none; } .wrap{ padding-top:0; }
 .top h1{ font-family:var(--fd); font-weight:400; font-size:1.6rem; } .top p{ color:#C9DAD5; } .top .back,.top .back:hover{ color:var(--cream); border-radius:10px; box-shadow:inset 0 0 0 2px rgba(255,243,220,.4); background:none; } .ic{ background:var(--cream); color:var(--dk); box-shadow:none; }
 .hero h2{ font-family:var(--fd); font-weight:400; font-size:var(--h2); line-height:1.35; } .hero h2 em{ background:none; color:var(--accg); -webkit-text-fill-color:currentColor; } :root[data-theme="dark"] .hero h2 em{ color:var(--sun); }
 .chip{ border-radius:10px; box-shadow:none; } .q{ border-radius:14px 14px 14px 4px; box-shadow:none; color:#FFF3DC; } .a{ border-radius:14px; } .bar{ background:var(--bg); } .box{ border-radius:14px; background:var(--bg2); -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:0 0 0 2px var(--ln); } .box:focus-within{ box-shadow:0 0 0 3px var(--sun); } .box button{ border-radius:10px; } .send{ box-shadow:none; color:#FFF3DC; } .qa{ background:var(--bg2); box-shadow:none; }
+/* موسوعة الكتاب */
+.wk-open{ display:flex; align-items:center; gap:14px; width:min(520px,100%); margin:26px auto 0; padding:14px 20px; border:0; border-radius:14px; background:var(--accg); color:#FFF3DC; cursor:pointer; text-align:start; font:inherit; } .wk-open b{ display:block; font-size:1.15rem; line-height:1.5; } .wk-open small{ font-size:.92rem; font-weight:600; } .wk-open svg{ width:30px; height:30px; flex:none; }
+.wk-open svg,.wk-b svg{ fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.wk-b{ display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:6px 12px; border:0; border-radius:10px; background:none; box-shadow:inset 0 0 0 2px rgba(255,243,220,.4); color:var(--cream); font:700 .92rem var(--f); cursor:pointer; margin-inline-start:auto; } .wk-b svg{ width:20px; height:20px; } .wk-b + .tbtn{ margin-inline-start:0; }
+.wk{ padding:4px 0 30px; } .wk-h{ display:flex; align-items:center; justify-content:space-between; gap:12px; } .wk-h h2{ font-family:var(--fd); font-size:var(--h2); line-height:1.35; }
+.wk-x{ min-height:44px; padding:6px 16px; border:0; border-radius:10px; background:var(--bg2); color:var(--tx); font:700 .95rem var(--f); cursor:pointer; }
+#wkq{ width:100%; min-height:52px; margin:12px 0; padding:0 16px; border:2px solid var(--ln); border-radius:12px; background:var(--sheet,var(--bg2)); color:var(--tx); font:500 16px var(--f); } #wkq:focus{ outline:none; border-color:var(--sun); }
+.wk-u{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin-bottom:16px; } .wk-u button{ min-height:78px; padding:10px 12px; border:3px solid transparent; border-radius:12px; background:var(--c); color:var(--t); font:700 .95rem/1.45 var(--f); text-align:start; cursor:pointer; box-shadow:0 0 0 1.5px var(--ln); } .wk-u button small{ display:block; font-size:.8rem; font-weight:600; } .wk-u button[aria-pressed=true]{ box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--sun); }
+.wl{ border-radius:14px; background:var(--bg2); margin-bottom:10px; } .wl > summary{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; min-height:60px; padding:10px 18px; cursor:pointer; list-style:none; } .wl > summary::-webkit-details-marker,.wq > summary::-webkit-details-marker{ display:none; } .wl > summary span{ font-size:.88rem; font-weight:700; color:var(--acc); } .wl > summary b{ font-size:1.05rem; line-height:1.5; } .wl > summary small{ color:var(--tx2); font-weight:600; } .wl .wk-g{ padding:0 12px 14px; }
+.wk-g{ display:grid; gap:8px; } .wk-c{ color:var(--tx2); font-weight:600; margin-bottom:10px; }
+.wq{ border-radius:10px; background:var(--sheet,var(--bg)); min-width:0; } .wq > summary{ position:relative; padding:12px 16px; padding-inline-end:44px; cursor:pointer; list-style:none; font-weight:700; line-height:1.7; } .wq > summary::after{ content:"+"; position:absolute; inset-inline-end:16px; top:50%; transform:translateY(-50%); font-size:1.4rem; line-height:1; color:var(--acc); } .wq[open] > summary::after{ content:"−"; }
+.wq .ans{ padding:0 16px; font-size:1.02rem; line-height:1.95; } .wq > .tag{ display:inline-block; margin:10px 16px 14px; }
+@media (min-width:1000px){ .wrap:has(.wk:not([hidden])){ max-width:1140px; } .wk-g{ grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; } }
+@media (max-width:760px){ .wk-u{ display:flex; overflow-x:auto; padding:6px; margin-inline:-6px; scrollbar-width:none; } .wk-u::-webkit-scrollbar{ display:none; } .wk-u button{ flex:0 0 150px; } .wl > summary{ grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; } .wl > summary b{ grid-column:1; } .wl > summary span{ grid-column:1; } .wl > summary small{ grid-column:2; grid-row:1 / 3; } .wk-b span{ display:none; } .wk-b{ padding:6px 11px; } }
+#wkq::placeholder{ color:var(--tx2); opacity:1; }
 </style>
 </head>
 <body>
@@ -96,12 +111,20 @@ body::before{ display:none; } .wrap{ padding-top:0; }
     <a class="back" href="index.html">→ المنصة</a>
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.6 9.3 4.8 12 6.5c2.7-1.7 5.5-1.9 8-1v13c-2.5-.9-5.3-.7-8 1-2.7-1.7-5.5-1.9-8-1z"/><path d="M12 6.5v13"/></svg></span>
     <div class="ttl"><h1>اسأل الكتاب</h1><p>إجابات من كتاب الاجتماعيات للصف العاشر فقط</p></div>
+    <button type="button" class="wk-b" data-wiki aria-label="موسوعة الكتاب: كل الأسئلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>الموسوعة</span></button>
     <button type="button" class="tbtn" id="tbtn" aria-label="تبديل الوضع"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   </header>
   <section class="hero" id="hero">
     <h2>عندك سؤال؟ <em>اسأل كتابك</em></h2>
     <p>اكتب سؤالك أو قله بصوتك، ونطلع لك الجواب من كتاب «دولة الكويت: المسيرة والكيان» مع رقم الصفحة والدرس.</p>
     <div class="chips" id="chips"></div>
+    <button type="button" class="wk-open" data-wiki><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><b>موسوعة الكتاب</b><small id="wkn">كل الأسئلة والأجوبة مرتبة حسب الدروس</small></span></button>
+  </section>
+  <section class="wk" id="wiki" hidden aria-label="موسوعة الكتاب">
+    <div class="wk-h"><h2>موسوعة الكتاب</h2><button type="button" class="wk-x" id="wkx">إغلاق ✕</button></div>
+    <input type="search" id="wkq" placeholder="ابحث في الموسوعة: كلمة أو اسم أو سنة" aria-label="ابحث في الموسوعة" autocomplete="off">
+    <div class="wk-u" id="wku" role="group" aria-label="الوحدات"></div>
+    <div id="wkl" aria-live="polite"></div>
   </section>
   <div class="feed" id="feed" aria-live="polite"></div>
   <p class="note">المساعد يعتمد على نص الكتاب المدرسي فقط، وقد يصوغ الجواب بالذكاء الاصطناعي. تأكد دائمًا من الفقرة الأصلية ومن معلمك.</p>
@@ -114,8 +137,8 @@ body::before{ display:none; } .wrap{ padding-top:0; }
     <button class="send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
   </form>
 </div>
-<script src="js/ask-data.js?v=8ba2a7bf" defer></script>
-<script src="js/ask-core.js?v=22bae4f1" defer></script>
+<script src="js/ask-data.js?v=10348621" defer></script>
+<script src="js/ask-core.js?v=a1cd8ed9" defer></script>
 <script>document.addEventListener('DOMContentLoaded',function(){
 'use strict';
 var A=AskCore.create(window.ASK), L=A.L, K=A.K, Q=A.Q;
@@ -140,7 +163,7 @@ function near(r,skip,min,max,cov){ var o=[]; r.top.forEach(function(t){ if(o.len
 function chips(el,title,list){ if(!list.length){ return; } var d=document.createElement('div'); d.className='near'; d.innerHTML='<small>'+title+'</small>'; list.forEach(function(q){ d.appendChild(chip(q)); }); el.appendChild(d); }
 function ask(q){
   q=String(q||'').trim().slice(0,300); if(!q){ return; } var id=++LAST;
-  $('hero').style.display='none'; var qm=add(esc(q),'q'); scrollEnd(qm);
+  $('hero').style.display='none'; closeWiki(); var qm=add(esc(q),'q'); scrollEnd(qm);
   var r=A.find(q,scopeSel.value), k;
   if(r.st==='ok'){ k=K[r.top[0].i]; chips(show('الجواب من كتابك',k.a,k.l,k.p),'أسئلة قريبة',near(r,r.top[0].i,.5,3)); return; }
   if(r.st==='bank'){ k=Q[r.q]; var v=k.t==='tf'?(/^صح/.test(k.a)?'العبارة صحيحة.':'العبارة خاطئة.'):k.a; chips(show('من بنك أسئلة المنصة',(A.norm(k.q)===A.norm(q)?'':k.q+'\n')+v,k.l,0),'أسئلة قريبة',near(r,-1,.55,3)); return; }
@@ -164,6 +187,24 @@ function ai(q,r,cb){
      if(!clean||digits(clean).some(function(d){ return d.length>1&&have.indexOf(d)<0; })){ return end(null); }
      end({t:clean,i:top[n-1].i}); }).catch(function(){ end(null); });
 }
+/* ---------- موسوعة الكتاب: كل الأسئلة والأجوبة مرتبة حسب الدروس ---------- */
+var W=$('wiki'), wu=1, UC=['','التاريخ','الكويت من الجذور إلى الدولة الحديثة','الجغرافيا','جغرافيا الكويت','النزاهة ومواجهة الجرائم المالية'];
+$('wkn').textContent=ar(K.length)+' سؤالًا وجوابًا مرتبة حسب الدروس';
+function item(k){ return '<details class="wq"><summary>'+esc(k.q[0])+'؟</summary><div class="ans">'+rich(k.a)+'</div><span class="tag">صفحة '+ar(k.p)+'</span></details>'; }
+function drawWiki(){
+  var t=A.norm($('wkq').value), h='';
+  [].forEach.call($('wku').children,function(b,i){ b.setAttribute('aria-pressed',!t&&i+1===wu); });
+  if(t){ var ws=t.split(' '), hit=K.filter(function(k){ var x=k._s||(k._s=A.norm(k.q.join(' ')+' '+k.a)); return ws.every(function(w){ return x.indexOf(w)>=0; }); });
+    var first=hit.filter(function(k){ return ws.every(function(w){ return A.norm(k.q[0]).indexOf(w)>=0; }); }), rest=hit.filter(function(k){ return first.indexOf(k)<0; }), all=first.concat(rest);
+    $('wkl').innerHTML='<p class="wk-c">'+(all.length?ar(all.length)+' نتيجة':'لا توجد نتيجة لهذه الكلمة. جرّب كلمة أخرى.')+'</p><div class="wk-g">'+all.slice(0,80).map(item).join('')+'</div>'; return; }
+  L.forEach(function(l,i){ if(l.u!==wu){ return; } var ks=K.filter(function(k){ return k.l===i; }); if(!ks.length){ return; }
+    h+='<details class="wl"'+(l.n===1?' open':'')+'><summary><span>الدرس '+LN[l.n]+'</span><b>'+esc(l.t)+'</b><small>'+ar(ks.length)+' سؤالًا</small></summary><div class="wk-g">'+ks.map(item).join('')+'</div></details>'; });
+  $('wkl').innerHTML=h; }
+function openWiki(){ W.hidden=false; $('hero').style.display='none'; feed.hidden=true; if(!$('wku').children.length){ [1,2,3,4,5].forEach(function(u){ var b=document.createElement('button'); b.type='button'; b.innerHTML='<small>الوحدة '+UN[u]+'</small>'+UC[u]; b.style.setProperty('--c','var(--u'+u+')'); b.style.setProperty('--t','var(--u'+u+'t)'); b.onclick=function(){ wu=u; $('wkq').value=''; drawWiki(); }; $('wku').appendChild(b); }); drawWiki(); } window.scrollTo(0,0); }
+function closeWiki(){ if(W.hidden){ return; } W.hidden=true; feed.hidden=false; if(!feed.children.length){ $('hero').style.display=''; } }
+[].forEach.call(document.querySelectorAll('[data-wiki]'),function(b){ b.onclick=function(){ if(W.hidden){ openWiki(); } else { closeWiki(); } }; });
+$('wkx').onclick=closeWiki; var wt=0; $('wkq').addEventListener('input',function(){ clearTimeout(wt); wt=setTimeout(drawWiki,140); });
+if(location.hash==='#wiki'){ openWiki(); }
 /* ---------- النطق ---------- */
 var synth=window.speechSynthesis, voice=null;
 function pickV(){ if(!synth){ return; } var vs=synth.getVoices()||[]; voice=vs.filter(function(v){ return /^ar/i.test(v.lang); })[0]||null; }

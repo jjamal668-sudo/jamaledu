@@ -104,3 +104,4 @@ html body .ts-card .ts-share, html body .ts-card button{ background:transparent 
   /* الاختبارات التجريبية: الصورة جنب التفاصيل */
   .ts-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } .ts-card{ flex-direction:row !important; } .ts-shot{ flex:0 0 42%; aspect-ratio:auto !important; } .ts-body{ flex:1; min-width:0; align-content:center; }
 }
+body[data-page="quiz"] .phead .kick{ opacity:1; }
